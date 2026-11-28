@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dth2hlscuslpi"]
+
+[ext_resource type="Script" uid="uid://bmidc64krm1hv" path="res://scenes/obstacle/falling_obstacle/knife/knife.gd" id="1_fv6lf"]
+[ext_resource type="PackedScene" uid="uid://lgxfpinhu6wk" path="res://scenes/obstacle/knife_model/knife_model.tscn" id="1_uxbui"]
+[ext_resource type="PackedScene" uid="uid://dxtmtebfqe5cj" path="res://scenes/common/components/3d/hitbox_3d/hitbox_3d.tscn" id="2_fv6lf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1xhu4"]
+bounce = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xhu4"]
+size = Vector3(0.3, 0.8, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mtw8d"]
+size = Vector3(0.4, 0.90000004, 0.2)
+
+[node name="Knife" type="RigidBody3D" unique_id=286913124]
+collision_layer = 0
+collision_mask = 2
+input_ray_pickable = false
+physics_material_override = SubResource("PhysicsMaterial_1xhu4")
+freeze = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_fv6lf")
+
+[node name="KnifeModel" parent="." unique_id=1853983746 instance=ExtResource("1_uxbui")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1289479358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_1xhu4")
+
+[node name="Hitbox3D" parent="." unique_id=206649358 instance=ExtResource("2_fv6lf")]
+
+[node name="HitboxShape" type="CollisionShape3D" parent="Hitbox3D" unique_id=385447594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_mtw8d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]

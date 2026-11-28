@@ -11,7 +11,7 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"1b40ef6c-ea68-4663-8540-301835b571d5",
+				"726e08f1-01ea-4de2-b7b9-1ac929111bba",
 				"34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
 				"543810c5-b7e2-459c-b7d6-978de215e952",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
@@ -30,6 +30,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"1b40ef6c-ea68-4663-8540-301835b571d5",
 				"021a9fd2-46d0-4f08-bc77-a558c6c82145",
 				"4bfcea5c-5bc8-4b41-a7ae-70070650dc27",
 				"beda107f-c28f-4748-a55f-705d42c25e1a",
@@ -342,15 +343,15 @@
 			"steps": [
 				{
 					"details": "Obstacle has projectiles",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Projectiles fall on floor and disappear",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Projectiles hurt player",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -449,6 +450,22 @@
 				},
 				{
 					"details": "Spawn point",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "726e08f1-01ea-4de2-b7b9-1ac929111bba",
+			"title": "[Feat] Life pickuppable",
+			"description": "A life can be picked up as a pickuppable.\n\nSmall floating head of Teddy.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Floats above ground",
+					"done": false
+				},
+				{
+					"details": "Adds life when picked up",
 					"done": false
 				}
 			]

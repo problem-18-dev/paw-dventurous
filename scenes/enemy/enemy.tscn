@@ -7,11 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://cfjgu7jniagm7" path="res://scenes/common/components/3d/hurtbox_3d/hurtbox_3d.tscn" id="4_cwlon"]
 [ext_resource type="PackedScene" uid="uid://cvejobxnu4ug1" path="res://scenes/common/components/node/state_machine/state_machine.tscn" id="5_4efjx"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nbhyu"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pk0bs"]
 radius = 0.4
 height = 1.3
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4efjx"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6wvmp"]
 radius = 0.4
 height = 1.3
 
@@ -105,13 +105,13 @@ metadata/_edit_group_ = true
 
 [node name="Shape" type="CollisionShape3D" parent="." unique_id=1456596784]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.65, 0)
-shape = SubResource("CapsuleShape3D_nbhyu")
+shape = SubResource("CapsuleShape3D_pk0bs")
 
 [node name="Hitbox3D" parent="." unique_id=206649358 instance=ExtResource("3_nbhyu")]
 
 [node name="HitboxShape" type="CollisionShape3D" parent="Hitbox3D" unique_id=952086879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -1)
-shape = SubResource("CapsuleShape3D_4efjx")
+shape = SubResource("CapsuleShape3D_6wvmp")
 debug_color = Color(1, 0, 0.015686275, 1)
 
 [node name="Hurtbox3D" parent="." unique_id=433787464 instance=ExtResource("4_cwlon")]

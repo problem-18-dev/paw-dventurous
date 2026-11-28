@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cn54q7pyjkrlt"]
+
+[ext_resource type="PackedScene" uid="uid://bmvtwked4dgwm" path="res://scenes/obstacle/falling_obstacle/falling_obstacle.tscn" id="1_n08x0"]
+[ext_resource type="PackedScene" uid="uid://coj7g664wteod" path="res://scenes/player/player.tscn" id="2_i400u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pkend"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8tjg2"]
+sky_material = SubResource("ProceduralSkyMaterial_pkend")
+
+[sub_resource type="Environment" id="Environment_mrik2"]
+background_mode = 2
+background_color = Color(0.2604522, 0.3508723, 0.37353516, 1)
+sky = SubResource("Sky_8tjg2")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="FallingObstacleTest" type="Node3D" unique_id=1331865688]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1439422950]
+environment = SubResource("Environment_mrik2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=278681034]
+transform = Transform3D(-0.18301266, -0.2379531, 0.9538789, 0.18301266, 0.9450598, 0.27086622, -0.96592593, 0.22414386, -0.12940946, 0, 0, 0)
+light_color = Color(0.9840792, 0.9607449, 0.9387668, 1)
+shadow_enabled = true
+shadow_opacity = 0.5
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1749468464]
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(5.5, 0.25, 10)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1456761141]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 4, 6.0000005)
+
+[node name="FallingObstacle" parent="." unique_id=201381457 instance=ExtResource("1_n08x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+min_drop_interval = 0.5
+max_drop_interval = 1.0
+
+[node name="Player" parent="." unique_id=1638800477 instance=ExtResource("2_i400u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6874999, 2.9149568)

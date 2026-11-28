@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://lgxfpinhu6wk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1dflu"]
+albedo_color = Color(0.38203198, 0.19863471, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c7ty8"]
+material = SubResource("StandardMaterial3D_1dflu")
+radius = 0.035
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vvj2p"]
+albedo_color = Color(0.78, 0.78, 0.78, 1)
+metallic = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_n340e"]
+material = SubResource("StandardMaterial3D_vvj2p")
+size = Vector3(0.3, 0.8, 0.1)
+
+[node name="KnifeModel" type="Node3D" unique_id=1853983746]
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=1259438016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.058884956, 0.90000004, 0)
+mesh = SubResource("CapsuleMesh_c7ty8")
+
+[node name="Blade" type="MeshInstance3D" parent="." unique_id=1219447758]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("BoxMesh_n340e")

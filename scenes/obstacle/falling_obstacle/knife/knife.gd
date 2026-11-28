@@ -1,0 +1,50 @@
+class_name Knife
+extends RigidBody3D
+
+@export var fade_duration := 0.75
+@export var active_on_ready := false
+
+## 90 degrees around Y-axis per second.
+const SPIN_VEL := Vector3.UP * deg_to_rad(90)
+
+@onready var knife_model: Node3D = $KnifeModel
+@onready var shape: CollisionShape3D = $Shape
+@onready var hitbox: Hitbox3D = $Hitbox3D
+
+
+func _ready() -> void:
+	if not active_on_ready:
+		return
+
+	activate()
+
+
+## Unfreezes and sets spinning velocity.
+func activate() -> void:
+	freeze = false
+	angular_velocity = SPIN_VEL * signf(randf() - 0.5)
+
+
+## Freezes and unsets spinning velocity.
+func deactivate() -> void:
+	freeze = true
+	linear_velocity = Vector3.ZERO
+
+
+func _disable() -> void:
+	hitbox.disable()
+
+
+func _fade_out() -> void:
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(knife_model, "scale", Vector3.ZERO, fade_duration)
+	tween.tween_callback(queue_free)
+
+
+func _on_body_entered(_body: Node) -> void:
+	_disable()
+
+
+func _on_sleeping_state_changed() -> void:
+	_fade_out()

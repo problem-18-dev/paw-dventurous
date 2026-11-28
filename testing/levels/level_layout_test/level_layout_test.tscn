@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bjubxeq2w2owc"]
+
+[ext_resource type="PackedScene" uid="uid://cisy15wku6uda" path="res://scenes/level/base_level.tscn" id="1_xpdlr"]
+[ext_resource type="PackedScene" uid="uid://ceaacb5dy6b65" path="res://scenes/level/common/level_camera_section/camera_section.tscn" id="2_1eryb"]
+[ext_resource type="Resource" uid="uid://gacut7kyrsn8" path="res://resources/camera_resource/default_camera_config.tres" id="3_1yexw"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_s5nfg"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_a5htd"]
+[ext_resource type="PackedScene" uid="uid://coj7g664wteod" path="res://scenes/player/player.tscn" id="6_a5htd"]
+[ext_resource type="PackedScene" uid="uid://cqt2brq32ejgc" path="res://scenes/triggers/door/door.tscn" id="6_odi7h"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n340e"]
+
+[sub_resource type="Sky" id="Sky_1xhu4"]
+sky_material = SubResource("ProceduralSkyMaterial_n340e")
+
+[sub_resource type="Environment" id="Environment_2mhdv"]
+background_mode = 2
+sky = SubResource("Sky_1xhu4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xhu4"]
+size = Vector3(13.5, 12, 16)
+
+[sub_resource type="Curve3D" id="Curve3D_1eryb"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 8, 0, 0, 0, 0, 0, 0, 0, 2, -8),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_odi7h"]
+script = ExtResource("5_a5htd")
+
+[node name="LevelLayoutTest" unique_id=592541545 instance=ExtResource("1_xpdlr")]
+
+[node name="WorldEnvironment" parent="." index="0" unique_id=688554430]
+environment = SubResource("Environment_2mhdv")
+
+[node name="Sun" parent="." index="1" unique_id=1856550816]
+transform = Transform3D(-4.2221945e-08, -0.25881907, 0.9659258, -1.1313339e-08, 0.9659258, 0.25881907, -1, -1.7763568e-15, -4.3711374e-08, 17, 0, 0)
+
+[node name="CameraSection" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_1eryb")]
+config_resource = ExtResource("3_1yexw")
+
+[node name="Area3D" type="Area3D" parent="Sections/CameraSection" index="0" unique_id=1959799878]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/CameraSection/Area3D" index="0" unique_id=439975975]
+shape = SubResource("BoxShape3D_1xhu4")
+debug_fill = false
+
+[node name="Path3D" type="Path3D" parent="Sections/CameraSection" index="1" unique_id=1298791585]
+curve = SubResource("Curve3D_1eryb")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Sections/CameraSection" index="2" unique_id=2012110639]
+script = ExtResource("4_s5nfg")
+tween_resource = SubResource("Resource_odi7h")
+tween_on_load = false
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="0" unique_id=1821893726]
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(5.5, 0.25, 14)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="1" unique_id=1023404738]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.1000001, -6.8999996)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(7, 0.25, 4.2000003)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="2" unique_id=1717335864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 0.25, 14)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="3" unique_id=217996945]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -2.9, 1.9999998, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4.2000003, 0.25, 14)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="4" unique_id=1653180554]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 2.9, 1.9999998, 0)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4.2000003, 0.25, 14)
+
+[node name="Door" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="5" unique_id=422188200 instance=ExtResource("6_odi7h")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.5, 0.87500006, -6.7650423)
+
+[node name="Player" parent="." index="9" unique_id=1638800477 instance=ExtResource("6_a5htd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5875, 5.8)

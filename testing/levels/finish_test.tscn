@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://by7m2f7fruxv"]
 
-[ext_resource type="PackedScene" uid="uid://dhwevqilw172s" path="res://scenes/level/level_finish/finish_area.tscn" id="2_gjagc"]
+[ext_resource type="PackedScene" uid="uid://dhwevqilw172s" path="res://scenes/level/common/level_finish/finish_area.tscn" id="2_gjagc"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_du1li"]
 [ext_resource type="PackedScene" uid="uid://coj7g664wteod" path="res://scenes/player/player.tscn" id="3_wekyf"]
 

@@ -2,6 +2,9 @@
 class_name BaseLevel
 extends Node3D
 
+const PLAY_AREA_WIDTH := 5.5
+const PLAY_AREA_HEIGHT := 4.0
+
 @onready var _spawn_marker: Marker3D = $SpawnMarker
 
 

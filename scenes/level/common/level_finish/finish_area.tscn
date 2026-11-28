@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhwevqilw172s"]
 
-[ext_resource type="Script" uid="uid://d0ejxv2fqi26p" path="res://scenes/level/level_finish/finish_area.gd" id="1_dkr74"]
+[ext_resource type="Script" uid="uid://d0ejxv2fqi26p" path="res://scenes/level/common/level_finish/finish_area.gd" id="1_dkr74"]
 [ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="1_vf0qh"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_pqhpe"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_28b0b"]
