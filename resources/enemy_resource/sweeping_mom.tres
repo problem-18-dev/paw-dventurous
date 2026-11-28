@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyResource" format=3 uid="uid://2mv8vos5i57u"]
+
+[ext_resource type="PackedScene" uid="uid://q6u6v5pp183v" path="res://scenes/enemy/enemy_model/mom/mom_model.tscn" id="1_pk0bs"]
+[ext_resource type="Script" uid="uid://bk58wm7iaaktw" path="res://resources/enemy_resource/enemy_resource.gd" id="2_6wvmp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6wvmp"]
+radius = 0.4
+height = 1.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pk0bs"]
+radius = 0.4
+height = 1.3
+
+[resource]
+script = ExtResource("2_6wvmp")
+model = ExtResource("1_pk0bs")
+shape = SubResource("CapsuleShape3D_pk0bs")
+shape_offset = Vector3(0, 0.65, 0)
+patrol_speed = 3.5
+hitbox_shape = SubResource("CapsuleShape3D_6wvmp")
+hitbox_offset = Vector3(0, 0.65, -1)
+metadata/_custom_type_script = "uid://bk58wm7iaaktw"

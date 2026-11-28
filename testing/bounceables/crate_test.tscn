@@ -44,11 +44,10 @@ bounce_offset = Vector3(0.1, -0.1, 0.1)
 
 [node name="TreatCrate" parent="." unique_id=1975157355 instance=ExtResource("3_ko2rn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 5.9604645e-08, -2.5)
-bounce_offset = Vector3(0.1, -0.1, 0.1)
 
 [node name="TreatCrate2" parent="." unique_id=1498927364 instance=ExtResource("3_ko2rn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.7500001, -2.5)
-bounce_offset = Vector3(0.1, -0.1, 0.1)
+bounces = 3
 
 [node name="NormalCrate" parent="." unique_id=1325033798 instance=ExtResource("4_aumt6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 5.9604645e-08, -2.5000002)

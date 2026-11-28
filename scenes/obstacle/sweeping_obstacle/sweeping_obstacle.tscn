@@ -21,15 +21,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4
 [node name="RightDoor" parent="." unique_id=1338925622 instance=ExtResource("1_xiv0n")]
 transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, 3.45, 0.875, -0.5)
 
-[node name="PatrollingEnemy" parent="." unique_id=1548095246 instance=ExtResource("2_wr1dm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12504774, 0)
+[node name="Mom" parent="." unique_id=1548095246 instance=ExtResource("2_wr1dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.12504774, 0)
 
-[node name="Marker3D" type="Marker3D" parent="PatrollingEnemy" unique_id=964950774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.27592772, 0)
+[node name="Marker3D" type="Marker3D" parent="Mom" unique_id=964950774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.12499988, 0)
 top_level = true
 
-[node name="Marker3D2" type="Marker3D" parent="PatrollingEnemy" unique_id=1569664958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.27592772, 0)
+[node name="Marker3D2" type="Marker3D" parent="Mom" unique_id=1569664958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.12499988, 0)
 top_level = true
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=470123520]

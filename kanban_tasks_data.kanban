@@ -12,7 +12,10 @@
 			"title": "Todo",
 			"tasks": [
 				"1b40ef6c-ea68-4663-8540-301835b571d5",
-				"c661f0a9-9d98-44d2-be3a-60e740f04de5",
+				"34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
+				"543810c5-b7e2-459c-b7d6-978de215e952",
+				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
+				"97b621f5-ab0e-4988-825f-3799dc71151f",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d"
 			]
@@ -20,15 +23,14 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": [
-				"021a9fd2-46d0-4f08-bc77-a558c6c82145"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"021a9fd2-46d0-4f08-bc77-a558c6c82145",
 				"4bfcea5c-5bc8-4b41-a7ae-70070650dc27",
 				"beda107f-c28f-4748-a55f-705d42c25e1a",
 				"92f6f8c2-b5d1-4d4c-bf8b-deff9b63ab8b",
@@ -316,7 +318,7 @@
 				},
 				{
 					"details": "Obstacle damages if player struck",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Obstacle re-uses turning enemy",
@@ -381,18 +383,75 @@
 			"steps": []
 		},
 		{
-			"uuid": "c661f0a9-9d98-44d2-be3a-60e740f04de5",
-			"title": "[Feat] Checkpoints",
-			"description": "",
-			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
-		},
-		{
 			"uuid": "16b9e90d-4cd8-49d8-b246-44555f290f84",
 			"title": "New task",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
+		},
+		{
+			"uuid": "34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
+			"title": "[Feat] Life system",
+			"description": "Lives are always displayed in the HUD. A life is used when the player dies (by enemy, falling, ...).\n\nWhen a player dies after a checkpoint had been reached, if lives > 0 -> respawn at that checkpoint.\nWhen a player dies anywhere, if lives == 0 -> respawn at beginning of level.\n\nCollecting a 100 treats results in an extra life.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Life counter in game manager",
+					"done": false
+				},
+				{
+					"details": "Life drops by 1 when dead",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "543810c5-b7e2-459c-b7d6-978de215e952",
+			"title": "[Feat] Score system",
+			"description": "1 treat = 1 score\n\nPicking up a treat adds 1 to the score. When 100 is reached, an extra life is given and score resets to 0.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Pick up treat -> add score",
+					"done": false
+				},
+				{
+					"details": "100 score -> add life",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
+			"title": "[Feat] Save system",
+			"description": "The game should auto-save the following:\n- Current level\n- Current level's data (unlockables, checkpoints, ...)\n- Lives\n- Score",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Save upon checkpoint",
+					"done": false
+				},
+				{
+					"details": "Save upon level completion",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "97b621f5-ab0e-4988-825f-3799dc71151f",
+			"title": "[Feat] Checkpoint system",
+			"description": "A checkpoint is a special crate, that when destroyed, flags itself as the checkpoint for the level it is in.\n\nA checkpoint should always have a defined spawn point of its own.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Special crate",
+					"done": false
+				},
+				{
+					"details": "Spawn point",
+					"done": false
+				}
+			]
 		}
 	],
 	"layout": {

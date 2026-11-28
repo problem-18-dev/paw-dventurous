@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://coj7g664wteod" path="res://scenes/player/player.tscn" id="1_bh0kd"]
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="2_w07ml"]
+[ext_resource type="Resource" uid="uid://dh5fvwqhafpag" path="res://resources/enemy_resource/normal_roomba.tres" id="3_w07ml"]
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="4_66uqg"]
 [ext_resource type="Resource" uid="uid://cvi2m2m7fd716" path="res://resources/enemy_resource/flippable_roomba.tres" id="5_w07ml"]
 
@@ -54,6 +55,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, 0.81495667)
 
 [node name="NormalEnemy" parent="." unique_id=1548095246 instance=ExtResource("2_w07ml")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.049753442, 0)
+data = ExtResource("3_w07ml")
 
 [node name="Marker3D" type="Marker3D" parent="NormalEnemy" unique_id=659208928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7000003, 0.049729034, -2.6000001)
