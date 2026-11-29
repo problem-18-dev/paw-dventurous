@@ -13,13 +13,12 @@ metadata/_custom_type_script = "uid://8umksf8e80fw"
 [node name="Camera" type="Node3D" unique_id=1712227048]
 script = ExtResource("1_tr5lh")
 
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1329167270 node_paths=PackedStringArray("follow_target")]
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1329167270]
 transform = Transform3D(0.9999995, 0, 0, 0, 0.90630776, 0.42261806, 0, -0.42261827, 0.90630734, 0, 0, 0)
 top_level = true
 script = ExtResource("2_j7bes")
 priority = 1
 follow_mode = 4
-follow_target = NodePath("")
 tween_resource = SubResource("Resource_je7p5")
 tween_on_load = false
 follow_damping_value = Vector3(0, 0, 0)

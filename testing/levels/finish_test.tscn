@@ -27,8 +27,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, -3.5596237)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999952, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=540944914]
-physics_interpolation_mode = 1
-transform = Transform3D(0.9999995, 0, 0, 0, 0.8660253, 0.49999973, 0, -0.49999997, 0.8660249, 0, 1.8499999, 2.2)
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2.175, -1.4096236)
 top_level = true
 fov = 80.0
 

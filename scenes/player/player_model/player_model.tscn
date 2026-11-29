@@ -91,13 +91,13 @@ node_connections = [&"output", 0, &"Attack", &"Attack", 0, &"Locomotion", &"Atta
 [node name="PlayerModel" unique_id=46767332 instance=ExtResource("1_54w00")]
 script = ExtResource("2_rrbr8")
 
-[node name="character-alien" parent="." index="0" unique_id=757828641]
+[node name="character-alien" parent="." index="0" unique_id=1670647658]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="body-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(1816303151) index="0" unique_id=796129559]
+[node name="body-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(1545431606) index="0" unique_id=1715143107]
 surface_material_override/0 = SubResource("StandardMaterial3D_rrbr8")
 
-[node name="head-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(1816303151) index="1" unique_id=2076185671]
+[node name="head-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(1545431606) index="1" unique_id=160441950]
 surface_material_override/0 = SubResource("StandardMaterial3D_wgf84")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1925683002]
@@ -106,3 +106,4 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/Attack/active = false
 parameters/Attack/internal_active = false
 parameters/Attack/request = 0
+parameters/Attack/observer = null

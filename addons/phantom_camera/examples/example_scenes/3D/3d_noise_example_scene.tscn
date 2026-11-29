@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d0fyuvesb472p"]
 
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_25rmy"]
-[ext_resource type="Script" uid="uid://b3n22atuw76sm" path="res://addons/phantom_camera/examples/scripts/3D/player_controller_first_person.gd" id="2_7nd2u"]
+[ext_resource type="Script" uid="uid://x5g7kf5k2mac" path="res://addons/phantom_camera/examples/scripts/3D/player_controller_first_person.gd" id="2_7nd2u"]
 [ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="3_t4fhv"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_tnm2f"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_4webr"]
@@ -59,7 +59,7 @@ expand_margin_bottom = 6.0
 [node name="MainCamera3D" type="Camera3D" parent="." unique_id=432987684]
 unique_name_in_owner = true
 physics_interpolation_mode = 2
-transform = Transform3D(0.999713, 0.00048791955, 0.023950899, 0, 0.9997926, -0.020367434, -0.023955869, 0.02036159, 0.99950564, 0, 0.5, 4.249)
+transform = Transform3D(0.9997388, 1.614769e-05, 0.022853805, -9.094947e-13, 0.99999976, -0.00070656434, -0.022853812, 0.0007063798, 0.9997386, 0, 0.5, 4.249)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="MainCamera3D" unique_id=253171402]
