@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_equdl")
-rotation_degrees = Vector3(-25, 0, 0)
+rotation_degrees = Vector3(-20, 0, 0)
 metadata/_custom_type_script = "uid://1llh3gchltgf"

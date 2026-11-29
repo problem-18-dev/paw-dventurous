@@ -17,10 +17,5 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return []
 
 
-func _pickup(receiver: Node3D) -> void:
-	Log.pr(_parent.name, "picked up by", receiver)
-
-
-func _on_body_entered(body: Node3D) -> void:
-	_pickup(body)
+func _on_body_entered(_body: Node3D) -> void:
 	picked_up.emit()

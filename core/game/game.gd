@@ -46,3 +46,4 @@ func _load_player() -> void:
 	entity_root.add_child(player)
 
 	player.global_position = spawn_position
+	reset_physics_interpolation()
