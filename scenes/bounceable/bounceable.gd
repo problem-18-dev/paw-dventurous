@@ -5,12 +5,15 @@ extends PhysicsBody3D
 
 const DEFAULT_BOUNCE_OFFSET := Vector3(0.2, -0.2, 0.2)
 
+@export_group("Bounce")
+@export_subgroup("Tween")
 ## Bounce offset for the tween. Positive values enlarge, negative values shrink.
 @export var bounce_offset := DEFAULT_BOUNCE_OFFSET
 ## The total duration of the bounce tween.
 @export var bounce_duration := 0.2
 @export var bounce_ease: Tween.EaseType
 @export var bounce_trans: Tween.TransitionType
+@export_subgroup("Test")
 @export_tool_button("Bounce") var bounce_action: Callable = _bounce
 
 var _bounce_tween: Tween

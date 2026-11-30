@@ -19,7 +19,9 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"7115270b-3916-48fa-8d2e-ce0d6aa09ff5"
+			]
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
@@ -453,6 +455,22 @@
 				{
 					"details": "Adds life when picked up",
 					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "7115270b-3916-48fa-8d2e-ce0d6aa09ff5",
+			"title": "[Feat] Pickuppables drop out of crates",
+			"description": "Treat crates immediately gives the points.\n\nNormal crates first quickly physically drops the pickuppable, then the pickuppable becomes active. Otherwise the player might immediately pick it up on the frame it drops.\n\nLife crate also physically drops.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Life crate -> life",
+					"done": false
+				},
+				{
+					"details": "Normal + treat crate -> treat",
+					"done": false
 				}
 			]
 		}

@@ -41,13 +41,24 @@ transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.5, 0, -0.5, 0.86602545, 0, 1.8
 [node name="LifeCrate" parent="." unique_id=1006582603 instance=ExtResource("2_toj2f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 5.9604645e-08, -2.5)
 bounce_offset = Vector3(0.1, -0.1, 0.1)
+bounce_duration = 0.0
+bounce_ease = null
+bounce_trans = Callable()
 
 [node name="TreatCrate" parent="." unique_id=1975157355 instance=ExtResource("3_ko2rn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 5.9604645e-08, -2.5)
+bounce_offset = 0
+bounce_duration = 0.0
+bounce_ease = null
+bounce_trans = Callable()
 
 [node name="TreatCrate2" parent="." unique_id=1498927364 instance=ExtResource("3_ko2rn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.7500001, -2.5)
 bounces = 3
+bounce_offset = 0
+bounce_duration = 0.0
+bounce_ease = null
+bounce_trans = Callable()
 
 [node name="NormalCrate" parent="." unique_id=1325033798 instance=ExtResource("4_aumt6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 5.9604645e-08, -2.5000002)
@@ -55,6 +66,14 @@ bounce_offset = Vector3(0.1, -0.1, 0.1)
 
 [node name="ExplosiveCrate" parent="." unique_id=1768169194 instance=ExtResource("5_d1ght")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 5.9604645e-08, -2.5000002)
+bounce_offset = 0
+bounce_duration = 0.0
+bounce_ease = null
+bounce_trans = Callable()
 
 [node name="ExplosiveCrate2" parent="." unique_id=480033517 instance=ExtResource("5_d1ght")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.7499999, -2.5000002)
+bounce_offset = 0
+bounce_duration = 0.0
+bounce_ease = null
+bounce_trans = Callable()

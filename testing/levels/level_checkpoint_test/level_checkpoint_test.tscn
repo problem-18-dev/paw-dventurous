@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://dj7hqmug3h7aa"]
+
+[ext_resource type="PackedScene" uid="uid://cisy15wku6uda" path="res://scenes/level/base_level.tscn" id="1_f70vh"]
+[ext_resource type="PackedScene" uid="uid://ceaacb5dy6b65" path="res://scenes/level/common/level_camera_section/camera_section.tscn" id="2_srona"]
+[ext_resource type="Resource" uid="uid://gacut7kyrsn8" path="res://resources/camera_resource/default_camera_config.tres" id="3_adduc"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_1g7xs"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_yb3bs"]
+[ext_resource type="PackedScene" uid="uid://yoaqx62ckk5p" path="res://scenes/level/common/level_checkpoint/level_checkpoint.tscn" id="6_fsplq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n340e"]
+
+[sub_resource type="Sky" id="Sky_1xhu4"]
+sky_material = SubResource("ProceduralSkyMaterial_n340e")
+
+[sub_resource type="Environment" id="Environment_2mhdv"]
+background_mode = 2
+sky = SubResource("Sky_1xhu4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1xhu4"]
+size = Vector3(13.5, 12, 16)
+
+[sub_resource type="Curve3D" id="Curve3D_1eryb"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 8, 0, 0.049999997, 2.3999999, 0, -0.049999997, -2.3999999, 0, 0.9, -3.6199996, 0, 0, 0, 0, 0, 0, 0, 2, -8),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_odi7h"]
+script = ExtResource("5_yb3bs")
+
+[node name="LevelCheckpointTest" unique_id=592541545 instance=ExtResource("1_f70vh")]
+
+[node name="WorldEnvironment" parent="." index="0" unique_id=688554430]
+environment = SubResource("Environment_2mhdv")
+
+[node name="Sun" parent="." index="1" unique_id=1856550816]
+transform = Transform3D(-4.2221945e-08, -0.25881907, 0.9659258, -1.1313339e-08, 0.9659258, 0.25881907, -1, -1.7763568e-15, -4.3711374e-08, 17, 0, 0)
+
+[node name="Camera3D" parent="." index="2" unique_id=1863474677]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2.2, -12.050001)
+
+[node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5.4)
+
+[node name="CameraSection" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_srona")]
+config_resource = ExtResource("3_adduc")
+
+[node name="Area3D" type="Area3D" parent="Sections/CameraSection" index="0" unique_id=1959799878]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/CameraSection/Area3D" index="0" unique_id=439975975]
+shape = SubResource("BoxShape3D_1xhu4")
+debug_fill = false
+
+[node name="Path3D" type="Path3D" parent="Sections/CameraSection" index="1" unique_id=1298791585]
+curve = SubResource("Curve3D_1eryb")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Sections/CameraSection" index="2" unique_id=2012110639]
+script = ExtResource("4_1g7xs")
+tween_resource = SubResource("Resource_odi7h")
+tween_on_load = false
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="0" unique_id=1821893726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.75)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(5.5, 0.25, 23.5)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="1" unique_id=958506711]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.1000001, -15.799999)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(7, 0.25, 4.2000003)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="2" unique_id=451228118]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 2.1000001, -3.8378305)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(3, 0.25, 4.2000003)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="3" unique_id=490975928]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2, 2.1000001, -3.8378305)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(3, 0.25, 4.2000003)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="4" unique_id=1506413339]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -1.4156103e-07, 2.75, -3.8378305)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(1, 0.25, 2.3)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="5" unique_id=1717335864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -4.7)
+visible = false
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 0.25, 23.4)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="6" unique_id=217996945]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -2.9, 1.9999998, -5.4000006)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4.2000003, 0.25, 24.800001)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="7" unique_id=1653180554]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 2.9, 1.9999998, -5.400001)
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4.2000003, 0.25, 24.800001)
+
+[node name="Label3D" type="Label3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="8" unique_id=1183417068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -3.7)
+pixel_size = 0.01
+text = "Checkpoint"
+
+[node name="LevelCheckpoint" parent="Checkpoints" parent_id_path=PackedInt32Array(575789235) index="0" unique_id=2020642077 instance=ExtResource("6_fsplq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12500004, -3.7)
+
+[node name="FinishArea" parent="." index="11" unique_id=1430603686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -14.200001)
