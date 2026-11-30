@@ -14,10 +14,10 @@ albedo_texture = ExtResource("1_vf0qh")
 
 [sub_resource type="BoxMesh" id="BoxMesh_n340e"]
 material = SubResource("StandardMaterial3D_dkr74")
-size = Vector3(7, 0.25, 3)
+size = Vector3(5.5, 0.25, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c7ty8"]
-size = Vector3(7, 0.25, 3)
+size = Vector3(5.5, 0.25, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n340e"]
 albedo_color = Color(0.39321768, 0.5484829, 0.33381224, 1)
@@ -62,7 +62,7 @@ axis_lock_angular_z = true
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Platform" unique_id=1867060326]
 mesh = SubResource("BoxMesh_n340e")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=513236684]
+[node name="PlatformShape" type="CollisionShape3D" parent="Platform" unique_id=513236684]
 shape = SubResource("BoxShape3D_c7ty8")
 
 [node name="Plateau" type="StaticBody3D" parent="." unique_id=754693775]

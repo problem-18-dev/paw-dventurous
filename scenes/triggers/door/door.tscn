@@ -15,6 +15,9 @@ material = SubResource("StandardMaterial3D_c7ty8")
 flip_faces = true
 size = Vector3(1, 1.6, 1.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_lr81m"]
+size = Vector3(1.5, 2.1000001, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n340e"]
 resource_local_to_scene = true
 albedo_color = Color(0.39639488, 0.22061196, 0.060225748, 1)
@@ -35,17 +38,23 @@ radial_segments = 14
 [sub_resource type="BoxShape3D" id="BoxShape3D_tl0nv"]
 size = Vector3(1, 1.5, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lr81m"]
-size = Vector3(1.5, 2.1000001, 1)
-
-[node name="Door" type="Node3D" unique_id=422188200]
+[node name="Door" type="Area3D" unique_id=84499702]
+collision_layer = 0
+collision_mask = 0
+monitorable = false
 script = ExtResource("1_prwv3")
 
-[node name="Void" type="MeshInstance3D" parent="." unique_id=1921292285]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.5, 0, 0.49999997)
+[node name="DoorVoid" type="MeshInstance3D" parent="." unique_id=1921292285]
+transform = Transform3D(-4.3711402e-08, 3.6907144e-11, -1, -0.00084433705, 0.99999964, 7.381429e-11, 0.99999964, 0.00084433705, -4.371136e-08, 0, 0.75, 0.52)
+visible = false
 mesh = SubResource("BoxMesh_n340e")
 
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=942414078]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 0.75, -0.45)
+shape = SubResource("BoxShape3D_lr81m")
+
 [node name="Door" type="StaticBody3D" parent="." unique_id=391148679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, 0)
 collision_layer = 2
 collision_mask = 0
 
@@ -61,14 +70,5 @@ mesh = SubResource("SphereMesh_1xhu4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
 shape = SubResource("BoxShape3D_tl0nv")
 
-[node name="TriggerArea" type="Area3D" parent="." unique_id=1045715290]
-collision_layer = 0
-collision_mask = 32
-input_ray_pickable = false
-
-[node name="Shape" type="CollisionShape3D" parent="TriggerArea" unique_id=942414078]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.49966946, 1.9670129e-08, -0.45000008)
-shape = SubResource("BoxShape3D_lr81m")
-
-[connection signal="body_entered" from="TriggerArea" to="." method="_on_trigger_area_body_entered"]
-[connection signal="body_exited" from="TriggerArea" to="." method="_on_trigger_area_body_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

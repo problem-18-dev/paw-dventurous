@@ -5,6 +5,7 @@ extends Node
 @export var override_level: LevelConfig.Level
 
 var _current_level: BaseLevel
+var _player: Player
 
 @onready var level_root: Node3D = %LevelRoot
 @onready var entity_root: Node3D = %EntityRoot
@@ -12,6 +13,8 @@ var _current_level: BaseLevel
 @onready var pause_root: Control = %PauseRoot
 @onready var transition_root: Control = %TransitionRoot
 @onready var debug_root: Control = %DebugRoot
+
+@onready var pickuppables_manager: PickuppablesManager = %PickuppablesManager
 
 
 func _ready() -> void:
@@ -23,6 +26,12 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
+
+	if event.is_action_pressed(&"attack"):
+		_player.queue_free()
+		_player = null
+
+		_load_player()
 
 
 func _load_systems() -> void:
@@ -39,27 +48,13 @@ func _load_level() -> void:
 	_current_level = LevelConfig.get_packed_level(level_to_load).instantiate()
 	level_root.add_child(_current_level)
 
-	_connect_pickuppables()
+	_current_level.pickuppable_picked_up.connect(pickuppables_manager.handle_pick_up)
 
 
 func _load_player() -> void:
-	var spawn_position := _current_level.get_player_spawn_position()
-	var player: Player = SceneConfig.get_packed_scene(SceneConfig.Scene.PLAYER).instantiate()
-	entity_root.add_child(player)
+	var spawn_position := _current_level.get_spawn_position()
+	_player = SceneConfig.get_packed_scene(SceneConfig.Scene.PLAYER).instantiate()
+	entity_root.add_child(_player)
 
-	player.global_position = spawn_position
+	_player.global_position = spawn_position
 	reset_physics_interpolation()
-
-
-func _connect_pickuppables() -> void:
-	var pickuppables := _current_level.get_pickuppables()
-	for pickuppable in pickuppables:
-		pickuppable.picked_up.connect(_on_pickuppable_picked_up, CONNECT_ONE_SHOT)
-
-
-func _on_pickuppable_picked_up(type: GameConfig.PickuppableType) -> void:
-	match type:
-		GameConfig.PickuppableType.LIFE:
-			GameManager.add_life()
-		GameConfig.PickuppableType.DOG_TREAT:
-			GameManager.add_point()

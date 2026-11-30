@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://yoaqx62ckk5p"]
+
+[ext_resource type="PackedScene" uid="uid://cqt2brq32ejgc" path="res://scenes/triggers/door/door.tscn" id="1_bbe6e"]
+[ext_resource type="Script" uid="uid://0opq6f107i4u" path="res://scenes/level/common/level_checkpoint/level_checkpoint.gd" id="1_q48j6"]
+
+[node name="LevelCheckpoint" type="Node3D" unique_id=2020642077]
+script = ExtResource("1_q48j6")
+
+[node name="Door" parent="." unique_id=84499702 instance=ExtResource("1_bbe6e")]
+collision_mask = 1
+
+[node name="SpawnMarker" type="Marker3D" parent="." unique_id=1088117552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[connection signal="door_opened" from="Door" to="." method="_on_door_door_opened"]

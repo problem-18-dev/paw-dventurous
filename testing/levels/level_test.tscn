@@ -7,10 +7,9 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_srobe"]
 [ext_resource type="Script" uid="uid://1llh3gchltgf" path="res://resources/camera_resource/camera_section_config_resource.gd" id="6_ospaw"]
 [ext_resource type="PackedScene" uid="uid://w3m1dk4pk1lm" path="res://scenes/pickuppable/pickuppable.tscn" id="7_l6ech"]
-[ext_resource type="PackedScene" uid="uid://dhwevqilw172s" path="res://scenes/level/common/level_finish/finish_area.tscn" id="7_x2yfg"]
+[ext_resource type="PackedScene" uid="uid://yoaqx62ckk5p" path="res://scenes/level/common/level_checkpoint/level_checkpoint.tscn" id="7_ugt1x"]
 [ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="8_udqs6"]
 [ext_resource type="Resource" uid="uid://cy0r34nqlorpw" path="res://resources/pickuppable_resource/tennis_ball_data.tres" id="9_ugt1x"]
-[ext_resource type="Resource" uid="uid://beqgo12l8n0ma" path="res://resources/pickuppable_resource/life_data.tres" id="10_v71sh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2741c"]
 
@@ -91,10 +90,9 @@ shadow_enabled = true
 shadow_opacity = 0.75
 
 [node name="Camera3D" parent="." index="2" unique_id=1863474677]
-transform = Transform3D(1, -1.00287295e-07, 1.432251e-07, 0, 0.81915206, 0.57357645, -1.7484555e-07, -0.57357645, 0.81915206, -1.4099761e-06, 2.25, -23.95955)
-fov = 80.0
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2.255064, -23.95)
 
-[node name="SpawnMarker" parent="." index="3" unique_id=459658787]
+[node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 21)
 gizmo_extents = 1.0
 
@@ -179,6 +177,12 @@ mesh = SubResource("ArrayMesh_s8f0v")
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Geometry/Level" index="1" unique_id=248935584]
 shape = SubResource("ConcavePolygonShape3D_l6ech")
 
+[node name="LevelCheckpoint" parent="Checkpoints" parent_id_path=PackedInt32Array(575789235) index="0" unique_id=2020642077 instance=ExtResource("7_ugt1x")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.125, -8.7)
+
+[node name="SpawnMarker" parent="Checkpoints/LevelCheckpoint" index="1" unique_id=1088117552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.616508e-08, 0.5, -3.1)
+
 [node name="Dog treat" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=1726688979 instance=ExtResource("7_l6ech")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 12.5)
 data = ExtResource("8_udqs6")
@@ -189,7 +193,8 @@ data = ExtResource("9_ugt1x")
 
 [node name="Life" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="2" unique_id=590519219 instance=ExtResource("7_l6ech")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 14.5)
-data = ExtResource("10_v71sh")
 
-[node name="LevelFinishArea" parent="." index="9" unique_id=1430603686 instance=ExtResource("7_x2yfg")]
-transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -1.785894e-06, 0.25, -26.10955)
+[node name="FinishArea" parent="." index="10" unique_id=1430603686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2550639, -26.1)
+
+[editable path="Checkpoints/LevelCheckpoint"]
