@@ -2,9 +2,9 @@
 class_name PlayerAir
 extends PlayerState
 
-const SPEED := 2.5
-const ACCELERATION := SPEED / 0.2
-const DECELERATION := SPEED / 0.2
+const SPEED := 3.25
+const ACCELERATION := SPEED / 0.4
+const DECELERATION := SPEED / 0.35
 
 
 ## Applies in-air player gravity, movement, and rotation.

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://sum71i0o815l"]
+
+[ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="1_8s7rv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejiuq"]
+albedo_color = Color(0.67564476, 0.8773253, 0, 1)
+albedo_texture = ExtResource("1_8s7rv")
+
+[sub_resource type="SphereMesh" id="SphereMesh_wvnve"]
+material = SubResource("StandardMaterial3D_ejiuq")
+radius = 0.2
+height = 0.4
+
+[node name="TennisBallModel" type="Node3D" unique_id=2062601863]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1627151896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19999999, 0)
+mesh = SubResource("SphereMesh_wvnve")

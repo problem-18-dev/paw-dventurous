@@ -5,5 +5,5 @@ extends Resource
 @export var type: GameConfig.PickuppableType
 ## Name to be used for scene instantiation.
 @export var name := &"Pickuppable"
-## Mesh that will be used for the item.
-@export var mesh: Mesh
+## Model that will be used for the item.
+@export var model: PackedScene

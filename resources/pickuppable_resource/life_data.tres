@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PickuppableResource" format=3 uid="uid://beqgo12l8n0ma"]
+
+[ext_resource type="Script" uid="uid://diq83naydi7d3" path="res://resources/pickuppable_resource/pickuppable_resource.gd" id="1_4wjhh"]
+[ext_resource type="PackedScene" uid="uid://0y26aowje57c" path="res://scenes/pickuppable/models/life/life_model.tscn" id="1_7o33u"]
+
+[resource]
+script = ExtResource("1_4wjhh")
+type = 2
+name = &"Life"
+model = ExtResource("1_7o33u")
+metadata/_custom_type_script = "uid://diq83naydi7d3"

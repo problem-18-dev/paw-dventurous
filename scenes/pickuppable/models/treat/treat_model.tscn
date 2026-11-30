@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://psg68ajiatye"]
+
+[ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="1_x4c73"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejiuq"]
+albedo_color = Color(0.7718274, 0.5596886, 0.36054364, 1)
+albedo_texture = ExtResource("1_x4c73")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wvnve"]
+material = SubResource("StandardMaterial3D_ejiuq")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.4
+
+[node name="TreatModel" type="Node3D" unique_id=57609890]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1653146263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("CylinderMesh_wvnve")

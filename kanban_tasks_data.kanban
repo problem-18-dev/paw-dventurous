@@ -11,9 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"726e08f1-01ea-4de2-b7b9-1ac929111bba",
-				"34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
-				"543810c5-b7e2-459c-b7d6-978de215e952",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 				"97b621f5-ab0e-4988-825f-3799dc71151f",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
@@ -30,6 +27,9 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"543810c5-b7e2-459c-b7d6-978de215e952",
+				"34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
+				"726e08f1-01ea-4de2-b7b9-1ac929111bba",
 				"1b40ef6c-ea68-4663-8540-301835b571d5",
 				"021a9fd2-46d0-4f08-bc77-a558c6c82145",
 				"4bfcea5c-5bc8-4b41-a7ae-70070650dc27",
@@ -50,13 +50,6 @@
 		}
 	],
 	"tasks": [
-		{
-			"uuid": "06df0587-912e-4ab8-8216-be0969dc79ab",
-			"title": "New task",
-			"description": "",
-			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
-		},
 		{
 			"uuid": "cfa4bf78-4bf6-4cff-9744-d7c483a7cca4",
 			"title": "[Feat] Player character",
@@ -384,13 +377,6 @@
 			"steps": []
 		},
 		{
-			"uuid": "16b9e90d-4cd8-49d8-b246-44555f290f84",
-			"title": "New task",
-			"description": "",
-			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
-		},
-		{
 			"uuid": "34c1ac3d-511a-4f73-a8be-ecc02d33ef62",
 			"title": "[Feat] Life system",
 			"description": "Lives are always displayed in the HUD. A life is used when the player dies (by enemy, falling, ...).\n\nWhen a player dies after a checkpoint had been reached, if lives > 0 -> respawn at that checkpoint.\nWhen a player dies anywhere, if lives == 0 -> respawn at beginning of level.\n\nCollecting a 100 treats results in an extra life.",
@@ -398,11 +384,11 @@
 			"steps": [
 				{
 					"details": "Life counter in game manager",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Life drops by 1 when dead",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -414,11 +400,11 @@
 			"steps": [
 				{
 					"details": "Pick up treat -> add score",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "100 score -> add life",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -462,11 +448,11 @@
 			"steps": [
 				{
 					"details": "Floats above ground",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Adds life when picked up",
-					"done": false
+					"done": true
 				}
 			]
 		}

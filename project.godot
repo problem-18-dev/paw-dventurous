@@ -26,6 +26,7 @@ general/default_playback_type.web=0
 [autoload]
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
+GameManager="*uid://dtq2nj3aimjif"
 
 [debug]
 

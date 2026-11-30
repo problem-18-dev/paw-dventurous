@@ -6,10 +6,11 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_cu4dl"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_srobe"]
 [ext_resource type="Script" uid="uid://1llh3gchltgf" path="res://resources/camera_resource/camera_section_config_resource.gd" id="6_ospaw"]
-[ext_resource type="PackedScene" uid="uid://w3m1dk4pk1lm" path="res://scenes/pickuppable/pickuppable.tscn" id="7_udqs6"]
+[ext_resource type="PackedScene" uid="uid://w3m1dk4pk1lm" path="res://scenes/pickuppable/pickuppable.tscn" id="7_l6ech"]
 [ext_resource type="PackedScene" uid="uid://dhwevqilw172s" path="res://scenes/level/common/level_finish/finish_area.tscn" id="7_x2yfg"]
-[ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="8_ugt1x"]
+[ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="8_udqs6"]
 [ext_resource type="Resource" uid="uid://cy0r34nqlorpw" path="res://resources/pickuppable_resource/tennis_ball_data.tres" id="9_ugt1x"]
+[ext_resource type="Resource" uid="uid://beqgo12l8n0ma" path="res://resources/pickuppable_resource/life_data.tres" id="10_v71sh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2741c"]
 
@@ -178,29 +179,17 @@ mesh = SubResource("ArrayMesh_s8f0v")
 [node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Geometry/Level" index="1" unique_id=248935584]
 shape = SubResource("ConcavePolygonShape3D_l6ech")
 
-[node name="Dog treat" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=1726688979 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 13)
-data = ExtResource("8_ugt1x")
+[node name="Dog treat" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=1726688979 instance=ExtResource("7_l6ech")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 12.5)
+data = ExtResource("8_udqs6")
 
-[node name="Dog treat2" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="1" unique_id=2095886471 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 14)
-data = ExtResource("8_ugt1x")
-
-[node name="Dog treat3" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="2" unique_id=1046277701 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 15)
-data = ExtResource("8_ugt1x")
-
-[node name="Dog treat4" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="3" unique_id=834410938 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 16)
-data = ExtResource("8_ugt1x")
-
-[node name="Dog treat5" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="4" unique_id=590384148 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 12)
-data = ExtResource("8_ugt1x")
-
-[node name="Tennis ball" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="5" unique_id=1065929777 instance=ExtResource("7_udqs6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.425, -5.6)
+[node name="Tennis ball" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="1" unique_id=521190307 instance=ExtResource("7_l6ech")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 13.5)
 data = ExtResource("9_ugt1x")
+
+[node name="Life" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="2" unique_id=590519219 instance=ExtResource("7_l6ech")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 14.5)
+data = ExtResource("10_v71sh")
 
 [node name="LevelFinishArea" parent="." index="9" unique_id=1430603686 instance=ExtResource("7_x2yfg")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -1.785894e-06, 0.25, -26.10955)

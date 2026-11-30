@@ -39,6 +39,8 @@ func _load_level() -> void:
 	_current_level = LevelConfig.get_packed_level(level_to_load).instantiate()
 	level_root.add_child(_current_level)
 
+	_connect_pickuppables()
+
 
 func _load_player() -> void:
 	var spawn_position := _current_level.get_player_spawn_position()
@@ -47,3 +49,17 @@ func _load_player() -> void:
 
 	player.global_position = spawn_position
 	reset_physics_interpolation()
+
+
+func _connect_pickuppables() -> void:
+	var pickuppables := _current_level.get_pickuppables()
+	for pickuppable in pickuppables:
+		pickuppable.picked_up.connect(_on_pickuppable_picked_up, CONNECT_ONE_SHOT)
+
+
+func _on_pickuppable_picked_up(type: GameConfig.PickuppableType) -> void:
+	match type:
+		GameConfig.PickuppableType.LIFE:
+			GameManager.add_life()
+		GameConfig.PickuppableType.DOG_TREAT:
+			GameManager.add_point()
