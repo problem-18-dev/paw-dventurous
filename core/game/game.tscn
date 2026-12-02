@@ -7,7 +7,7 @@
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
-override_level = 3
+override_level = 2
 
 [node name="Systems" type="Node" parent="." unique_id=1620987423]
 process_mode = 1
@@ -23,6 +23,9 @@ process_mode = 1
 unique_name_in_owner = true
 
 [node name="EntityRoot" type="Node3D" parent="World" unique_id=734097300 groups=["entities"]]
+unique_name_in_owner = true
+
+[node name="EffectsRoot" type="Node3D" parent="World" unique_id=309320045 groups=["effects"]]
 unique_name_in_owner = true
 
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=774183403]

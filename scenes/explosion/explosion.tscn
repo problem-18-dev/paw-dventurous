@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://o53lutrltpfc"]
+
+[ext_resource type="Script" uid="uid://ytupegoduaxh" path="res://scenes/explosion/explosion.gd" id="1_plwnx"]
+[ext_resource type="PackedScene" uid="uid://dxtmtebfqe5cj" path="res://scenes/common/components/interaction/hitbox_3d/hitbox_3d.tscn" id="2_12s4q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plwnx"]
+transparency = 1
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.99215686, 0.47058824, 0, 1)
+emission_energy_multiplier = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_j7odt"]
+material = SubResource("StandardMaterial3D_plwnx")
+
+[sub_resource type="Curve" id="Curve_j7odt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9925926, 0.00999999), -1.8900006, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_wikc1"]
+colors = PackedColorArray(0.9915982, 0.47232646, 7.70092e-07, 1, 1, 0.8333334, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12s4q"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.99215686, 0.47058824, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j7odt"]
+material = SubResource("StandardMaterial3D_12s4q")
+top_radius = 0.2
+bottom_radius = 0.0
+height = 3.0
+radial_segments = 16
+
+[sub_resource type="Curve" id="Curve_12s4q"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9925926, 0.00999999), -1.8900006, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_piueb"]
+colors = PackedColorArray(0.9915982, 0.47232646, 7.70092e-07, 1, 1, 0.8333334, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_plwnx"]
+material = SubResource("StandardMaterial3D_plwnx")
+
+[sub_resource type="Curve" id="Curve_plwnx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9925926, 0.00999999), -1.8900006, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_f5lqq"]
+offsets = PackedFloat32Array(0.50409836, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_j7odt"]
+colors = PackedColorArray(0.13, 0.13, 0.13, 1, 0.26, 0.26, 0.26, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gkfv"]
+radius = 1.0
+
+[sub_resource type="Animation" id="Animation_12s4q"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FireParticles:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SparkParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SmokeParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("OmniLight3D:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.5, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hitbox3D:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wikc1"]
+_data = {
+&"explode": SubResource("Animation_12s4q")
+}
+
+[node name="Explosion" type="Node3D" unique_id=1021363507]
+script = ExtResource("1_plwnx")
+
+[node name="FireParticles" type="CPUParticles3D" parent="." unique_id=1716511739]
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_j7odt")
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 0.3, 0)
+initial_velocity_max = 1.0
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_j7odt")
+color_initial_ramp = SubResource("Gradient_wikc1")
+
+[node name="SparkParticles" type="CPUParticles3D" parent="." unique_id=1465658323]
+emitting = false
+amount = 20
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("CylinderMesh_j7odt")
+emission_shape = 1
+emission_sphere_radius = 1.0
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector3(0, -1.5, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+scale_amount_min = 0.15
+scale_amount_max = 0.35
+scale_amount_curve = SubResource("Curve_12s4q")
+color_initial_ramp = SubResource("Gradient_piueb")
+
+[node name="SmokeParticles" type="CPUParticles3D" parent="." unique_id=793892410]
+emitting = false
+amount = 16
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_plwnx")
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 180.0
+gravity = Vector3(0, 1, 0)
+initial_velocity_max = 0.5
+scale_amount_min = 0.2
+scale_amount_max = 0.4
+scale_amount_curve = SubResource("Curve_plwnx")
+color_ramp = SubResource("Gradient_f5lqq")
+color_initial_ramp = SubResource("Gradient_j7odt")
+
+[node name="Hitbox3D" parent="." unique_id=206649358 instance=ExtResource("2_12s4q")]
+collision_mask = 28
+enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox3D" unique_id=1015528523]
+shape = SubResource("SphereShape3D_4gkfv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1771566555]
+light_color = Color(0.9999936, 0.40682355, 0.23158002, 1)
+light_energy = 1.5
+omni_range = 2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=159343711]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_wikc1")

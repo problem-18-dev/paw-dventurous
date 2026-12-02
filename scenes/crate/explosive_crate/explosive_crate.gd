@@ -25,6 +25,7 @@ func hit() -> void:
 
 
 func destroy() -> void:
+	_explode()
 	queue_free()
 
 
@@ -37,6 +38,12 @@ func _trigger() -> void:
 	_mesh_bounce.bounce()
 	_trigger_timer.start()
 	_update_explosion_countdown(_time_remaining)
+
+
+func _explode() -> void:
+	var explosion_position: Vector3 = Vector3.UP * _shape.shape.size.y / 2
+	explosion_position = to_global(explosion_position)
+	Explosion.create(explosion_position)
 
 
 func _update_explosion_countdown(time: float) -> void:
