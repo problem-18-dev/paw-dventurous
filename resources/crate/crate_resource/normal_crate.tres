@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DropCrateResource" format=3 uid="uid://b0q6tl2du8n5h"]
+
+[ext_resource type="BoxMesh" uid="uid://dcar5xsr47yhc" path="res://resources/crate/crate_mesh/normal_crate_mesh.tres" id="1_8neyk"]
+[ext_resource type="Script" uid="uid://doqu7286tiuyh" path="res://resources/crate/crate_resource/drop_crate_resource.gd" id="1_g3c13"]
+
+[resource]
+script = ExtResource("1_g3c13")
+mesh = ExtResource("1_8neyk")
+metadata/_custom_type_script = "uid://doqu7286tiuyh"

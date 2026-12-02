@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://11fyiars3brb"]
 
-[ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/bounceable/crate/crate.tscn" id="1_xcris"]
-[ext_resource type="Script" uid="uid://dtlicd6rsc2x0" path="res://scenes/bounceable/crate/explosive_crate/explosive_crate.gd" id="2_2fkr6"]
+[ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/crate/crate.tscn" id="1_xcris"]
+[ext_resource type="Script" uid="uid://dtlicd6rsc2x0" path="res://scenes/crate/explosive_crate/explosive_crate.gd" id="2_2fkr6"]
 [ext_resource type="AnimationLibrary" uid="uid://b6catfgidyx5t" path="res://resources/animation_player_resource/crate_animations.res" id="2_qoow7"]
 [ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="3_1uoja"]
+[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/node/mesh_bounce/mesh_bounce.tscn" id="4_375km"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1uoja"]
 resource_local_to_scene = true
@@ -67,11 +68,14 @@ transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.17
 double_sided = false
 text = "3"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=1886773593]
+[node name="MeshBounce" parent="." index="4" unique_id=2129359367 node_paths=PackedStringArray("target") instance=ExtResource("4_375km")]
+target = NodePath("../Mesh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=1886773593]
 libraries/ = SubResource("AnimationLibrary_4rl1u")
 libraries/crate_animations = ExtResource("2_qoow7")
 
-[node name="TriggerTimer" type="Timer" parent="." index="5" unique_id=1782602601]
+[node name="TriggerTimer" type="Timer" parent="." index="6" unique_id=1782602601]
 process_callback = 0
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]

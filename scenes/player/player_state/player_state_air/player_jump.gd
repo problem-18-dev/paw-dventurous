@@ -38,7 +38,7 @@ func _check_collisions() -> void:
 		if Vector3.DOWN.dot(normal) < VALID_HIT_THRESHOLD:
 			continue
 
-		if collider is Bounceable:
+		if collider is Crate:
 			collider.hit()
 			_cut_velocity()
 			return

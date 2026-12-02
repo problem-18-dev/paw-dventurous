@@ -27,12 +27,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
 
-	if event.is_action_pressed(&"attack"):
-		_player.queue_free()
-		_player = null
-
-		_load_player()
-
 
 func _load_systems() -> void:
 	pass
@@ -53,8 +47,7 @@ func _load_level() -> void:
 
 func _load_player() -> void:
 	var spawn_position := _current_level.get_spawn_position()
-	_player = SceneConfig.get_packed_scene(SceneConfig.Scene.PLAYER).instantiate()
+	_player = load(Player.UID).instantiate()
 	entity_root.add_child(_player)
 
 	_player.global_position = spawn_position
-	reset_physics_interpolation()

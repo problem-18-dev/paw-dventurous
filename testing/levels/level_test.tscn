@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://1llh3gchltgf" path="res://resources/camera_resource/camera_section_config_resource.gd" id="6_ospaw"]
 [ext_resource type="PackedScene" uid="uid://w3m1dk4pk1lm" path="res://scenes/pickuppable/pickuppable.tscn" id="7_l6ech"]
 [ext_resource type="PackedScene" uid="uid://yoaqx62ckk5p" path="res://scenes/level/common/level_checkpoint/level_checkpoint.tscn" id="7_ugt1x"]
-[ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="8_udqs6"]
 [ext_resource type="Resource" uid="uid://cy0r34nqlorpw" path="res://resources/pickuppable_resource/tennis_ball_data.tres" id="9_ugt1x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2741c"]
@@ -185,7 +184,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.616508e-08, 0.5, -3.1)
 
 [node name="Dog treat" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=1726688979 instance=ExtResource("7_l6ech")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 12.5)
-data = ExtResource("8_udqs6")
 
 [node name="Tennis ball" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="1" unique_id=521190307 instance=ExtResource("7_l6ech")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 13.5)
@@ -194,7 +192,7 @@ data = ExtResource("9_ugt1x")
 [node name="Life" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="2" unique_id=590519219 instance=ExtResource("7_l6ech")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124703914, 14.5)
 
-[node name="FinishArea" parent="." index="10" unique_id=1430603686]
+[node name="FinishArea" parent="." index="11" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2550639, -26.1)
 
 [editable path="Checkpoints/LevelCheckpoint"]

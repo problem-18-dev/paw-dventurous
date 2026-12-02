@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0y26aowje57c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wvnve"]
-albedo_color = Color(0.46610814, 0.800269, 0.97865313, 1)
+albedo_color = Color(0.22352941, 0.8784314, 0, 1)
 
 [sub_resource type="TorusMesh" id="TorusMesh_wvnve"]
 material = SubResource("StandardMaterial3D_wvnve")

@@ -24,8 +24,8 @@ func take_life() -> void:
 		lives_expired.emit()
 
 
-func add_point() -> void:
-	_points += 1
+func add_points(amount := 1) -> void:
+	_points += amount
 
 	if _points >= 100:
 		_points = 0

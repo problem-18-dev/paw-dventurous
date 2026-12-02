@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ccgiun6yxoea3"]
+
+[ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/crate/crate.tscn" id="1_0oibl"]
+[ext_resource type="Script" uid="uid://bt1umscvoth11" path="res://scenes/crate/drop_crate/drop_crate.gd" id="2_hodoj"]
+[ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="3_cs55f"]
+[ext_resource type="BoxMesh" uid="uid://6xx8q4ylnrhx" path="res://resources/crate/crate_mesh/life_crate_mesh.tres" id="4_d8ky0"]
+
+[node name="DropCrate" unique_id=2116216175 instance=ExtResource("1_0oibl")]
+script = ExtResource("2_hodoj")
+drop_crate_data = ExtResource("3_cs55f")
+
+[node name="Mesh" parent="." index="0" unique_id=469406888]
+mesh = ExtResource("4_d8ky0")

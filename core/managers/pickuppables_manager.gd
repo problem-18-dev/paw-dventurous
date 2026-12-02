@@ -2,9 +2,9 @@ class_name PickuppablesManager
 extends Node
 
 
-func handle_pick_up(type: GameConfig.PickuppableType) -> void:
+func handle_pick_up(type: PickuppableConfig.Type) -> void:
 	match type:
-		GameConfig.PickuppableType.LIFE:
+		PickuppableConfig.Type.LIFE:
 			GameManager.add_life()
-		GameConfig.PickuppableType.DOG_TREAT:
-			GameManager.add_point()
+		PickuppableConfig.Type.DOG_TREAT:
+			GameManager.add_points()

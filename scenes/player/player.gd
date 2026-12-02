@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+const UID := "uid://coj7g664wteod"
+
 @onready var fsm: StateMachine = $StateMachine
 @onready var shape: CollisionShape3D = $Shape
 @onready var model: PlayerModel = $Model

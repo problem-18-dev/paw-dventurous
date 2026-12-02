@@ -4,12 +4,14 @@ extends Object
 enum Level {
 	TEST_LEVEL,
 	TEST_CHECKPOINT,
+	TEST_CRATE,
 	LEVEL_ONE,
 }
 
 const LEVEL_UIDS := {
 	Level.TEST_LEVEL: "uid://cp00sg7wweix1",
 	Level.TEST_CHECKPOINT: "uid://dj7hqmug3h7aa",
+	Level.TEST_CRATE: "uid://bs3qwie0qnt7y",
 	Level.LEVEL_ONE: "uid://cp00sg7wweix1",
 }
 

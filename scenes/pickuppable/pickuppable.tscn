@@ -2,24 +2,42 @@
 
 [ext_resource type="Script" uid="uid://cf4eojd3h7esh" path="res://scenes/pickuppable/pickuppable.gd" id="1_ansm5"]
 [ext_resource type="PackedScene" uid="uid://b5dppqesdtr1k" path="res://scenes/common/components/3d/pickup_3d/pickup_3d.tscn" id="1_oylgv"]
-[ext_resource type="Resource" uid="uid://beqgo12l8n0ma" path="res://resources/pickuppable_resource/life_data.tres" id="2_wvnve"]
+[ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="2_wvnve"]
+[ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/3d/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="4_ejiuq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvnve"]
+size = Vector3(0.3, 0.3, 0.3)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wvnve"]
-radius = 0.2
-height = 0.45
+radius = 0.3
+height = 0.6
 
-[node name="Pickuppable" type="Node3D" unique_id=1726688979]
+[node name="Pickuppable" type="RigidBody3D" unique_id=815809999]
+collision_layer = 0
+collision_mask = 2
+input_ray_pickable = false
+lock_rotation = true
 script = ExtResource("1_ansm5")
 data = ExtResource("2_wvnve")
 metadata/_edit_group_ = true
 
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1228215077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("BoxShape3D_wvnve")
+
 [node name="Model" type="Node3D" parent="." unique_id=505146503]
 transform = Transform3D(1.0000066, 0, 0, 0, 1, 0, 0, 0, 1.0000066, 0, 0, 0)
 
+[node name="BlobShadowCompat3D" parent="." unique_id=1512808396 instance=ExtResource("4_ejiuq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+max_size = 0.8
+
 [node name="Pickup3D" parent="." unique_id=27983292 instance=ExtResource("1_oylgv")]
+monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pickup3D" unique_id=82198865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22529614, 0)
 shape = SubResource("CapsuleShape3D_wvnve")
 
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
 [connection signal="picked_up" from="Pickup3D" to="." method="_on_pickup_3d_picked_up"]

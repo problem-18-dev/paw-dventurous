@@ -2,7 +2,7 @@
 class_name PickuppableResource
 extends Resource
 
-@export var type: GameConfig.PickuppableType
+@export var type: PickuppableConfig.Type
 ## Name to be used for scene instantiation.
 @export var name := &"Pickuppable"
 ## Model that will be used for the item.

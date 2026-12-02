@@ -29,9 +29,9 @@ func _check_collisions() -> bool:
 		if Vector3.UP.dot(normal) < VALID_BOUNCE_THRESHOLD:
 			continue
 
-		if collider is Bounceable:
+		if collider is Crate:
 			collider.hit()
-			return collider.can_bounce()
+			return collider.can_bounce_player()
 
 		if collider is Enemy:
 			collider.flip()

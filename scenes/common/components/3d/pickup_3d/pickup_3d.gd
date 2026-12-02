@@ -17,5 +17,13 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return []
 
 
+func enable() -> void:
+	set_deferred("monitoring", true)
+
+
+func disable() -> void:
+	set_deferred("monitoring", false)
+
+
 func _on_body_entered(_body: Node3D) -> void:
 	picked_up.emit()

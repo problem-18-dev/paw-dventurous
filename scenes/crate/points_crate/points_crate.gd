@@ -1,0 +1,33 @@
+@tool
+class_name PointsCrate
+extends Crate
+
+## How many times to bounce before destruction. Remember that it's always one more than given.
+@export var bounces := 4
+@export var points_per_bounce := 2
+
+var _bounces_left := bounces
+
+@onready var _mesh_bounce: MeshBounce = $MeshBounce
+
+
+func hit() -> void:
+	_give_points()
+	_register_bounce()
+
+
+func destroy() -> void:
+	queue_free()
+
+
+func _give_points() -> void:
+	GameManager.add_points(points_per_bounce)
+
+
+func _register_bounce() -> void:
+	if _bounces_left > 0:
+		_mesh_bounce.bounce()
+		_bounces_left -= 1
+		return
+
+	destroy()

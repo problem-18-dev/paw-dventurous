@@ -4,5 +4,4 @@ class_name GroupConfig
 extends Object
 
 const PLAYER := &"player"
-const DESTROYABLE := &"destroyable"
-const BOUNCEABLE := &"bounceable"
+const CRATE := &"crate"

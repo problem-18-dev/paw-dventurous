@@ -1,6 +1,6 @@
 @tool
 class_name ExplosiveCrate
-extends Bounceable
+extends Crate
 
 const DEFAULT_TRIGGER_DURATION := 3.0
 
@@ -13,9 +13,10 @@ var _time_remaining := trigger_duration
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _trigger_timer: Timer = $TriggerTimer
 @onready var _time_labels: Node3D = $TimeLabels
+@onready var _mesh_bounce: MeshBounce = $MeshBounce
 
 
-func can_bounce() -> bool:
+func can_bounce_player() -> bool:
 	return not _triggered
 
 
@@ -33,12 +34,12 @@ func _trigger() -> void:
 
 	# Defer trigger boolean to let player bounce first.
 	set_deferred("_triggered", true)
-	_bounce()
+	_mesh_bounce.bounce()
 	_trigger_timer.start()
-	_display_time(_time_remaining)
+	_update_explosion_countdown(_time_remaining)
 
 
-func _display_time(time: float) -> void:
+func _update_explosion_countdown(time: float) -> void:
 	_animation_player.play(&"crate_animations/blink")
 	for label: Label3D in _time_labels.get_children():
 		label.text = str(ceili(time))
@@ -46,7 +47,7 @@ func _display_time(time: float) -> void:
 
 func _on_trigger_timer_timeout() -> void:
 	_time_remaining -= 1
-	_display_time(_time_remaining)
+	_update_explosion_countdown(_time_remaining)
 
 	if _time_remaining <= 0:
 		destroy()
