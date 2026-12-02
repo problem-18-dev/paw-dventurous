@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://w3m1dk4pk1lm"]
 
 [ext_resource type="Script" uid="uid://cf4eojd3h7esh" path="res://scenes/pickuppable/pickuppable.gd" id="1_ansm5"]
-[ext_resource type="PackedScene" uid="uid://b5dppqesdtr1k" path="res://scenes/common/components/3d/pickup_3d/pickup_3d.tscn" id="1_oylgv"]
+[ext_resource type="PackedScene" uid="uid://b5dppqesdtr1k" path="res://scenes/common/components/interaction/pickup_3d/pickup_3d.tscn" id="1_oylgv"]
 [ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="2_wvnve"]
-[ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/3d/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="4_ejiuq"]
+[ext_resource type="PackedScene" uid="uid://cfjgu7jniagm7" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.tscn" id="4_8ednd"]
+[ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="4_ejiuq"]
+[ext_resource type="PackedScene" uid="uid://cn6omhyx8lpcl" path="res://scenes/common/components/movement/huss_component/huss_component.tscn" id="6_hptnf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wvnve"]
 size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8ednd"]
+radius = 0.3
+height = 0.6
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wvnve"]
 radius = 0.3
@@ -32,6 +38,14 @@ transform = Transform3D(1.0000066, 0, 0, 0, 1, 0, 0, 0, 1.0000066, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 max_size = 0.8
 
+[node name="Hurtbox3D" parent="." unique_id=433787464 instance=ExtResource("4_8ednd")]
+collision_layer = 8
+is_invincible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox3D" unique_id=1984578465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("CapsuleShape3D_8ednd")
+
 [node name="Pickup3D" parent="." unique_id=27983292 instance=ExtResource("1_oylgv")]
 monitoring = false
 
@@ -39,5 +53,10 @@ monitoring = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22529614, 0)
 shape = SubResource("CapsuleShape3D_wvnve")
 
+[node name="HussComponent" parent="." unique_id=733997993 node_paths=PackedStringArray("target", "tween_target") instance=ExtResource("6_hptnf")]
+target = NodePath("..")
+tween_target = NodePath("../Model")
+
 [connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
+[connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]
 [connection signal="picked_up" from="Pickup3D" to="." method="_on_pickup_3d_picked_up"]

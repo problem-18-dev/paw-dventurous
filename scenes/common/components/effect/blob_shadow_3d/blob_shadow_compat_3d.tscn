@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccg6mrbc2vyf5"]
 
-[ext_resource type="Script" uid="uid://dwqsrt1rwd4yk" path="res://scenes/common/components/3d/blob_shadow_3d/blob_shadow_compat_3d.gd" id="1_1tlyh"]
+[ext_resource type="Script" uid="uid://dwqsrt1rwd4yk" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.gd" id="1_1tlyh"]
 
 [sub_resource type="Gradient" id="Gradient_22l8e"]
 colors = PackedColorArray(0, 0, 0, 0.78431374, 0, 0, 0, 0)

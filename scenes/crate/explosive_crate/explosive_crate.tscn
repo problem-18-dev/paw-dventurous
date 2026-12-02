@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dtlicd6rsc2x0" path="res://scenes/crate/explosive_crate/explosive_crate.gd" id="2_2fkr6"]
 [ext_resource type="AnimationLibrary" uid="uid://b6catfgidyx5t" path="res://resources/animation_player_resource/crate_animations.res" id="2_qoow7"]
 [ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="3_1uoja"]
-[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/node/mesh_bounce/mesh_bounce.tscn" id="4_375km"]
+[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/effect/mesh_bounce/mesh_bounce.tscn" id="4_375km"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_1uoja"]
 resource_local_to_scene = true

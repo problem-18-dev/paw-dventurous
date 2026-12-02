@@ -8,6 +8,7 @@ signal dropped(type: PickuppableConfig.Type)
 
 
 func _ready() -> void:
+	super()
 	_apply_data()
 
 

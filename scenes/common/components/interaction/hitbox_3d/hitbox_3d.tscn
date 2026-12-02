@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxtmtebfqe5cj"]
 
-[ext_resource type="Script" uid="uid://dn3jakli38duc" path="res://scenes/common/components/3d/hitbox_3d/hitbox_3d.gd" id="1_2cd4i"]
+[ext_resource type="Script" uid="uid://dn3jakli38duc" path="res://scenes/common/components/interaction/hitbox_3d/hitbox_3d.gd" id="1_2cd4i"]
 
 [node name="Hitbox3D" type="Area3D" unique_id=206649358]
 process_mode = 1

@@ -11,7 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"dc5706e4-b9a7-49f4-8322-e5cf38ef079b",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d"
@@ -27,6 +26,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"dc5706e4-b9a7-49f4-8322-e5cf38ef079b",
 				"7115270b-3916-48fa-8d2e-ce0d6aa09ff5",
 				"97b621f5-ab0e-4988-825f-3799dc71151f",
 				"543810c5-b7e2-459c-b7d6-978de215e952",
@@ -482,7 +482,7 @@
 			"steps": [
 				{
 					"details": "Same effect as attacking enemies",
-					"done": false
+					"done": true
 				}
 			]
 		}

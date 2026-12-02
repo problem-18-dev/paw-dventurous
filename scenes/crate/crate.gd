@@ -12,6 +12,10 @@ func _init() -> void:
 	add_to_group(GroupConfig.CRATE)
 
 
+func _ready() -> void:
+	_hurtbox.hit_taken.connect(_on_hurtbox_hit_taken, CONNECT_ONE_SHOT)
+
+
 ## Returns [code]true[/code] if the player can bounce off.
 func can_bounce_player() -> bool:
 	return true
@@ -23,3 +27,7 @@ func can_bounce_player() -> bool:
 
 ## Executes destruction and frees [Bounceable], like when attacked.
 @abstract func destroy() -> void
+
+
+func _on_hurtbox_hit_taken(_hitbox: Hitbox3D) -> void:
+	destroy()

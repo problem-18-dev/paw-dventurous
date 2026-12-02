@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cn6omhyx8lpcl"]
+
+[ext_resource type="Script" uid="uid://dq8e0uv4fgc60" path="res://scenes/common/components/movement/huss_component/huss_component.gd" id="1_1h65e"]
+
+[node name="HussComponent" type="Node" unique_id=733997993]
+script = ExtResource("1_1h65e")

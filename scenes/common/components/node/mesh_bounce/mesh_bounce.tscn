@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cap0u7c5sc3h7"]
-
-[ext_resource type="Script" uid="uid://t1jbytmc788m" path="res://scenes/common/components/node/mesh_bounce/mesh_bounce.gd" id="1_3vb71"]
-
-[node name="MeshBounce" type="Node" unique_id=2129359367]
-script = ExtResource("1_3vb71")

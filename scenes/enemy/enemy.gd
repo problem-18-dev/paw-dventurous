@@ -22,6 +22,7 @@ var is_flipped := false
 @onready var hurtbox: Hurtbox3D = $Hurtbox3D
 @onready var hurtbox_shape: CollisionShape3D = %HurtboxShape
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var huss_component: HussComponent = $HussComponent
 
 
 func _get_configuration_warnings() -> PackedStringArray:

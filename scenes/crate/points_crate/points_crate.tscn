@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/crate/crate.tscn" id="1_jm0co"]
 [ext_resource type="Script" uid="uid://b2ceb6t7837cx" path="res://scenes/crate/points_crate/points_crate.gd" id="2_bp15i"]
-[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/node/mesh_bounce/mesh_bounce.tscn" id="2_csx05"]
+[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/effect/mesh_bounce/mesh_bounce.tscn" id="2_csx05"]
 [ext_resource type="BoxMesh" uid="uid://dcar5xsr47yhc" path="res://resources/crate/crate_mesh/normal_crate_mesh.tres" id="3_bp15i"]
 
 [node name="PointsCrate" unique_id=2116216175 instance=ExtResource("1_jm0co")]

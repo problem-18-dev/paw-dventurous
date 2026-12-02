@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba76gbgycq0uc"
-path="res://.godot/imported/hitbox_3d.svg-8a8d2fac53b3bf7638b30ff26cde991a.ctex"
+uid="uid://ck08tqej6hx2f"
+path="res://.godot/imported/state_machine.svg-e50aa5170058a2498a7be29b7376a4d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/common/components/3d/hitbox_3d/hitbox_3d.svg"
-dest_files=["res://.godot/imported/hitbox_3d.svg-8a8d2fac53b3bf7638b30ff26cde991a.ctex"]
+source_file="res://scenes/common/components/behavior/state_machine/state_machine.svg"
+dest_files=["res://.godot/imported/state_machine.svg-e50aa5170058a2498a7be29b7376a4d1.ctex"]
 
 [params]
 
