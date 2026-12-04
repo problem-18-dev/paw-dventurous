@@ -11,6 +11,7 @@ const PLAY_AREA_HEIGHT := 4.0
 @onready var _initial_spawn_marker: Marker3D = $InitialSpawnMarker
 @onready var _checkpoints: Node3D = $Checkpoints
 @onready var _pickuppables: Node3D = $Pickuppables
+@onready var _phantom_camera_host: PhantomCameraHost = $Camera3D/PhantomCameraHost
 
 
 func _ready() -> void:

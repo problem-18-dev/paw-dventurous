@@ -85,6 +85,7 @@ transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81
 script = ExtResource("4_pqhpe")
 tween_resource = SubResource("Resource_23gcl")
 tween_on_load = false
+inactive_update_mode = 1
 camera_3d_resource = SubResource("Resource_28b0b")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 

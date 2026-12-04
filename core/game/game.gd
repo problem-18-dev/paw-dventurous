@@ -21,7 +21,7 @@ var _player: Player
 
 func _ready() -> void:
 	_load_systems()
-	_load_level()
+	await _load_level()
 	_load_player()
 
 
@@ -54,9 +54,16 @@ func _load_level() -> void:
 
 
 func _load_player() -> void:
-	_player = load(Player.UID).instantiate()
-	entity_root.add_child(_player)
-
 	var checkpoint_data := checkpoint_manager.get_data()
-	_player.global_position = checkpoint_data.get_spawn_position() if checkpoint_data \
+
+	var spawn_position := checkpoint_data.get_spawn_position() if checkpoint_data \
 			else _current_level.get_initial_spawn_position()
+
+	_player = Player.spawn(spawn_position)
+	_player.died.connect(_on_player_died)
+
+
+func _on_player_died() -> void:
+	_player.queue_free()
+	_player = null
+	_load_player()

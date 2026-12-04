@@ -1,6 +1,9 @@
 class_name Player
 extends CharacterBody3D
 
+## Emitted when the player has died from any cause.
+signal died
+
 const UID := "uid://coj7g664wteod"
 
 @onready var fsm: StateMachine = $StateMachine
@@ -15,6 +18,18 @@ const UID := "uid://coj7g664wteod"
 @onready var jump_input_buffer: InputBuffer = $JumpInputBuffer
 
 
+## Creates and spawns player at given global position.
+static func spawn(at: Vector3) -> Player:
+	var instance: Player = load(UID).instantiate()
+
+	var tree: SceneTree = Engine.get_main_loop()
+	var container: Node3D = tree.get_first_node_in_group(&"entities")
+
+	instance.position = container.to_local(at)
+	container.add_child.call_deferred(instance)
+	return instance
+
+
 func _init() -> void:
 	add_to_group(GroupConfig.PLAYER)
 
@@ -26,6 +41,11 @@ func _ready() -> void:
 ## Makes player walk towards a certain destination, and enter finish state.
 func finish_at(destination: Vector3) -> void:
 	fsm.change_state(PlayerFinish, { "destination": destination })
+
+
+## Makes player die from falling.
+func fall() -> void:
+	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
 
 
 func _on_player_attack_module_attack_requested() -> void:

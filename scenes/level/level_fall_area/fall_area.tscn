@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d3jj4chqo1pll"]
+
+[ext_resource type="Script" uid="uid://chwdatalt47ed" path="res://scenes/level/level_fall_area/fall_area.gd" id="1_7glfw"]
+
+[node name="FallArea" type="Area3D" unique_id=428960707]
+collision_layer = 0
+input_ray_pickable = false
+monitorable = false
+script = ExtResource("1_7glfw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

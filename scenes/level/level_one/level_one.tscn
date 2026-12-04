@@ -39,6 +39,8 @@ point_count = 7
 [sub_resource type="BoxShape3D" id="BoxShape3D_wv8gr"]
 size = Vector3(7, 3, 1)
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_e1fnv"]
+
 [node name="LevelOne" unique_id=592541545 instance=ExtResource("1_8ldsh")]
 
 [node name="WorldEnvironment" parent="." index="0" unique_id=688554430]
@@ -50,6 +52,7 @@ shadow_enabled = true
 
 [node name="Camera3D" parent="." index="2" unique_id=1863474677]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 6.4, -65.44074)
+fov = 80.0
 
 [node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
 transform = Transform3D(0.9998999, -0.003099031, -0.013804953, 0.0036391744, 0.9992218, 0.039275315, 0.013672494, -0.03932162, 0.99913305, 0, 0.12499952, -3.401466)
@@ -67,6 +70,7 @@ shape = SubResource("BoxShape3D_gcnc5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.7000003)
 script = ExtResource("3_2741c")
 tween_resource = SubResource("Resource_okixx")
+tween_on_load = false
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Path3D" type="Path3D" parent="Sections/CameraSection" index="2" unique_id=929205489]
@@ -290,5 +294,10 @@ max_drop_interval = 1.0
 [node name="SweepingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=1755505629 instance=ExtResource("13_okixx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2250004, -58.8)
 
-[node name="FinishArea" parent="." index="10" unique_id=1430603686]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallArea" parent_id_path=PackedInt32Array(428960707) index="0" unique_id=484025560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+shape = SubResource("WorldBoundaryShape3D_e1fnv")
+debug_color = Color(0.9923554, 0, 0.25952098, 0.41960785)
+
+[node name="FinishArea" parent="." index="11" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, -67.590744)
