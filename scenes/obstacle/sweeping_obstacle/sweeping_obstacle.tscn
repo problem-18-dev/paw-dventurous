@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cqt2brq32ejgc" path="res://scenes/triggers/door/door.tscn" id="1_xiv0n"]
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="2_wr1dm"]
+[ext_resource type="Resource" uid="uid://2mv8vos5i57u" path="res://resources/enemy_resource/sweeping_mom.tres" id="3_wr1dm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhpsl"]
 albedo_color = Color(0.1423383, 0.07523269, 0.008029442, 1)
@@ -16,21 +17,24 @@ size = Vector3(14.1, 0.25, 2)
 [node name="SweepingObstacle" type="Node3D" unique_id=1755505629]
 
 [node name="LeftDoor" parent="." unique_id=422188200 instance=ExtResource("1_xiv0n")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.45, 0.875, 0.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.8, 0.125, -7.450581e-09)
+collision_mask = 32
+with_void = true
 
 [node name="RightDoor" parent="." unique_id=1338925622 instance=ExtResource("1_xiv0n")]
-transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, 3.45, 0.875, -0.5)
+transform = Transform3D(0, 0, 1.0000001, 0, 1, 0, -1.0000001, 0, 0, 2.8, 0.125, 0)
+collision_mask = 32
+with_void = true
 
 [node name="Mom" parent="." unique_id=1548095246 instance=ExtResource("2_wr1dm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.12504774, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12504774, 0)
+data = ExtResource("3_wr1dm")
 
 [node name="Marker3D" type="Marker3D" parent="Mom" unique_id=964950774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.12499988, 0)
-top_level = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -4.786253e-05, 0)
 
 [node name="Marker3D2" type="Marker3D" parent="Mom" unique_id=1569664958]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.12499988, 0)
-top_level = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, -4.786253e-05, 0)
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=470123520]
 collision_layer = 2

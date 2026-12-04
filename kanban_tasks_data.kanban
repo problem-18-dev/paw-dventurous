@@ -11,24 +11,31 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"22cc11ee-cecb-4f52-91a9-33d58093762b",
-				"d5157acd-53a5-44ca-b507-8d2c16544204",
+				"b8ebe003-ec68-43d8-987b-a6b46327d90d",
+				"872d7981-0a49-496a-875e-72ebe85fbe87",
+				"95d70e0a-f94a-473b-8038-05e3e36f3289",
+				"980e282e-5d88-4d92-b628-89fe87bd8993",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
-				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d"
+				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
+				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629"
 			]
 		},
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"945f6305-ec2e-4062-a8ec-b43e1a804f94"
+			]
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"d5157acd-53a5-44ca-b507-8d2c16544204",
 				"10e7bdc8-3597-4827-b542-5addae880a8a",
+				"22cc11ee-cecb-4f52-91a9-33d58093762b",
 				"dc5706e4-b9a7-49f4-8322-e5cf38ef079b",
 				"7115270b-3916-48fa-8d2e-ce0d6aa09ff5",
 				"97b621f5-ab0e-4988-825f-3799dc71151f",
@@ -162,10 +169,6 @@
 					"done": false
 				},
 				{
-					"details": "Time display",
-					"done": false
-				},
-				{
 					"details": "Continue to next",
 					"done": false
 				}
@@ -174,7 +177,7 @@
 		{
 			"uuid": "f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 			"title": "[Bonus] Vertical level",
-			"description": "",
+			"description": "A level that only goes up or down.\n",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},
@@ -497,11 +500,11 @@
 			"steps": [
 				{
 					"details": "Explode on timer timeout",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Explode on attack",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -531,6 +534,112 @@
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
+		},
+		{
+			"uuid": "872d7981-0a49-496a-875e-72ebe85fbe87",
+			"title": "[Feat] Death on fall",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Camera stops when player falls",
+					"done": false
+				},
+				{
+					"details": "Small delay ",
+					"done": false
+				},
+				{
+					"details": "Level resets to best spawn position",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "95d70e0a-f94a-473b-8038-05e3e36f3289",
+			"title": "[Feat] Random crate",
+			"description": "A random crate is a crate with a question mark on it.\n\nUpon attacking or stomping it, the question mark disappears and a icons of pickuppables starts rolling.\n\nThe possible outcomes:\n- A life (Icon of life pickuppable)\n- 10 treats (Icon of dog treat)\n- Nothing (Red cross)\n\nThe odds:\n- Life: 25% if total is less than 3, 15% if less than 5, 5% otherwise.\n- 10 treats: remainder of chances. (35/45/55)\n- Nothing: 40%",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Rolls on hit or attack",
+					"done": false
+				},
+				{
+					"details": "Rolls for certain duration",
+					"done": false
+				},
+				{
+					"details": "Icons appear quickly, easing out",
+					"done": false
+				},
+				{
+					"details": "Icon stops on result",
+					"done": false
+				},
+				{
+					"details": "Crate destroys itself upon result",
+					"done": false
+				},
+				{
+					"details": "Crate drops result item",
+					"done": false
+				},
+				{
+					"details": "Odds are adapted to game state",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
+			"title": "[Bonus] Backwards level",
+			"description": "A level where the player runs away from something, backwards.\n",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "945f6305-ec2e-4062-a8ec-b43e1a804f94",
+			"title": "[Refactor] Checkpoint data",
+			"description": "Checkpoints should be points of data that hold:\n- Which level do I belong to?\n- What is my spawn marker?",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "b8ebe003-ec68-43d8-987b-a6b46327d90d",
+			"title": "[Feat] Level reset",
+			"description": "A level should be able to reset while keeping some data inbetween resets.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Random => normal crate",
+					"done": false
+				},
+				{
+					"details": "Picked up tennis balls stay picked up",
+					"done": false
+				},
+				{
+					"details": "Points and lives persist",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "980e282e-5d88-4d92-b628-89fe87bd8993",
+			"title": "[Feat] Moving platforms",
+			"description": "KISS. Simple platforms that move between two points. ",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Smoothly move between two points",
+					"done": false
+				},
+				{
+					"details": "Rapidly move between points",
+					"done": false
+				}
+			]
 		}
 	],
 	"layout": {

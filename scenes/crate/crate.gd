@@ -3,8 +3,6 @@
 class_name Crate
 extends StaticBody3D
 
-@onready var _mesh: MeshInstance3D = $Mesh
-@onready var _shape: CollisionShape3D = $Shape
 @onready var _hurtbox: Hurtbox3D = $Hurtbox3D
 
 

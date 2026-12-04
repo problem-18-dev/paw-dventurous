@@ -9,6 +9,7 @@ extends Crate
 var _bounces_left := bounces
 
 @onready var _mesh_bounce: MeshBounce = $MeshBounce
+@onready var _shape: CollisionShape3D = $Shape
 
 
 func hit() -> void:
@@ -17,6 +18,8 @@ func hit() -> void:
 
 
 func destroy() -> void:
+	var drop_position := to_global(Vector3.UP * _shape.shape.size.y / 2)
+	DebrisParticles.create(drop_position)
 	queue_free()
 
 

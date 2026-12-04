@@ -15,7 +15,6 @@ signal door_closed
 @export var with_void := false:
 	set(value):
 		with_void = value
-		door_void.visible = with_void
 @export_group("Tween")
 @export_subgroup("Open tween")
 @export var open_ease_type := Tween.EaseType.EASE_OUT
@@ -31,6 +30,10 @@ var _tween: Tween
 
 @onready var door: StaticBody3D = $Door
 @onready var door_void: MeshInstance3D = $DoorVoid
+
+
+func _ready() -> void:
+	door_void.visible = with_void
 
 
 func _open_door() -> void:

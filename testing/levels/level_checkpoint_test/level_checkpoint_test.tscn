@@ -126,5 +126,5 @@ text = "Checkpoint"
 [node name="LevelCheckpoint" parent="Checkpoints" parent_id_path=PackedInt32Array(575789235) index="0" unique_id=2020642077 instance=ExtResource("6_fsplq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.12500004, -3.7)
 
-[node name="FinishArea" parent="." index="11" unique_id=1430603686]
+[node name="FinishArea" parent="." index="10" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -14.200001)

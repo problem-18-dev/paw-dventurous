@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_sun5w"]
 [ext_resource type="PackedScene" uid="uid://ccgiun6yxoea3" path="res://scenes/crate/drop_crate/drop_crate.tscn" id="6_7ikt1"]
 [ext_resource type="Resource" uid="uid://b0q6tl2du8n5h" path="res://resources/crate/crate_resource/normal_crate.tres" id="7_sun5w"]
+[ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="8_7ikt1"]
 [ext_resource type="PackedScene" uid="uid://ohidgxr5alji" path="res://scenes/crate/points_crate/points_crate.tscn" id="9_ij73f"]
 [ext_resource type="PackedScene" uid="uid://11fyiars3brb" path="res://scenes/crate/explosive_crate/explosive_crate.tscn" id="10_yflit"]
 
@@ -41,7 +42,7 @@ environment = SubResource("Environment_fsmg5")
 transform = Transform3D(1, 0, 0, 0, 0.62742764, 0.7786749, 0, -0.7786749, 0.62742764, 0, 1.9052322, 0)
 
 [node name="Camera3D" parent="." index="2" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.5735764, 0, -0.5735764, 0.81915206, 0, 2, -13.489231)
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, -13.489231)
 
 [node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.3000002)
@@ -77,6 +78,7 @@ drop_crate_data = ExtResource("7_sun5w")
 
 [node name="DropCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="1" unique_id=2121527004 instance=ExtResource("6_7ikt1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.125, 0)
+drop_crate_data = ExtResource("8_7ikt1")
 
 [node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="2" unique_id=1768824164 instance=ExtResource("9_ij73f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.125, 0)

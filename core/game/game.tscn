@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://bni0yp1s2pckh"]
 
 [ext_resource type="Script" uid="uid://ddaedv536jp6s" path="res://core/game/game.gd" id="1_23swt"]
+[ext_resource type="Script" uid="uid://38frycv56gdc" path="res://core/managers/checkpoint_manager.gd" id="3_risx7"]
 [ext_resource type="Script" uid="uid://bwf1c80udtmjy" path="res://core/managers/pickuppables_manager.gd" id="3_slpoq"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
-override_level = 2
+override_level = 1
 
 [node name="Systems" type="Node" parent="." unique_id=1620987423]
 process_mode = 1
@@ -15,6 +16,10 @@ process_mode = 1
 [node name="PickuppablesManager" type="Node" parent="Systems" unique_id=1672046746]
 unique_name_in_owner = true
 script = ExtResource("3_slpoq")
+
+[node name="CheckpointManager" type="Node" parent="Systems" unique_id=823739515]
+unique_name_in_owner = true
+script = ExtResource("3_risx7")
 
 [node name="World" type="Node3D" parent="." unique_id=1825393418]
 process_mode = 1

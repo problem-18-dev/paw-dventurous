@@ -114,10 +114,10 @@ tracks/4/path = NodePath("Hitbox3D:enabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.1),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [false]
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wikc1"]
@@ -183,7 +183,6 @@ color_initial_ramp = SubResource("Gradient_j7odt")
 
 [node name="Hitbox3D" parent="." unique_id=206649358 instance=ExtResource("2_12s4q")]
 collision_mask = 28
-enabled = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox3D" unique_id=1015528523]
 shape = SubResource("SphereShape3D_4gkfv")

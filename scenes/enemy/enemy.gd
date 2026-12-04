@@ -38,7 +38,6 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 func _ready() -> void:
 	_apply_data()
-	_debug_positions_top_level()
 
 	if Engine.is_editor_hint():
 		return
@@ -87,15 +86,6 @@ func _apply_data() -> void:
 	hurtbox.is_invincible = not data.can_hurt
 	hurtbox_shape.shape = data.hurtbox_shape
 	hurtbox_shape.position = data.hurtbox_offset
-
-
-func _debug_positions_top_level() -> void:
-	if not Engine.is_editor_hint():
-		return
-
-	var markers := find_children("*", "Marker3D")
-	for marker: Marker3D in markers:
-		marker.top_level = true
 
 
 func _collect_positions() -> void:

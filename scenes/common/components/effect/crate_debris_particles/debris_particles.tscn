@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://qw6i7q61htyo"]
+
+[ext_resource type="Script" uid="uid://chn1r7d4pcd17" path="res://scenes/common/components/effect/crate_debris_particles/debris_particles.gd" id="1_k3vt4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1jke"]
+transparency = 1
+shading_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_risx7"]
+material = SubResource("StandardMaterial3D_j1jke")
+size = Vector3(0.1, 0.01, 0.1)
+
+[sub_resource type="Curve" id="Curve_jpei4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.06, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ssudb"]
+offsets = PackedFloat32Array(0.45491803, 0.84016395)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.19607843)
+
+[node name="DebrisParticles" type="CPUParticles3D" unique_id=460548668]
+emitting = false
+amount = 32
+lifetime = 0.75
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("BoxMesh_risx7")
+emission_shape = 1
+emission_sphere_radius = 0.2
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.5
+scale_amount_min = 0.2
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_jpei4")
+color = Color(0.99999994, 0.7413367, 0.39329877, 1)
+color_ramp = SubResource("Gradient_ssudb")
+script = ExtResource("1_k3vt4")

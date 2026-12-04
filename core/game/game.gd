@@ -16,6 +16,7 @@ var _player: Player
 @onready var debug_root: Control = %DebugRoot
 
 @onready var pickuppables_manager: PickuppablesManager = %PickuppablesManager
+@onready var checkpoint_manager: CheckpointManager = %CheckpointManager
 
 
 func _ready() -> void:
@@ -27,6 +28,11 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
+
+	if event.is_action_pressed(&"debug_reset"):
+		_player.queue_free()
+		_load_player()
+		reset_physics_interpolation()
 
 
 func _load_systems() -> void:
@@ -44,11 +50,13 @@ func _load_level() -> void:
 	level_root.add_child(_current_level)
 
 	_current_level.pickuppable_picked_up.connect(pickuppables_manager.handle_pick_up)
+	_current_level.checkpoint_reached.connect(checkpoint_manager.set_data)
 
 
 func _load_player() -> void:
-	var spawn_position := _current_level.get_spawn_position()
 	_player = load(Player.UID).instantiate()
 	entity_root.add_child(_player)
 
-	_player.global_position = spawn_position
+	var checkpoint_data := checkpoint_manager.get_data()
+	_player.global_position = checkpoint_data.get_spawn_position() if checkpoint_data \
+			else _current_level.get_initial_spawn_position()

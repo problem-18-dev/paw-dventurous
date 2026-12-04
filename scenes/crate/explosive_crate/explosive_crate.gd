@@ -14,6 +14,7 @@ var _time_remaining := trigger_duration
 @onready var _trigger_timer: Timer = $TriggerTimer
 @onready var _time_labels: Node3D = $TimeLabels
 @onready var _mesh_bounce: MeshBounce = $MeshBounce
+@onready var _shape: CollisionShape3D = $Shape
 
 
 func can_bounce_player() -> bool:
