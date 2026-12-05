@@ -23,9 +23,7 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": [
-				"872d7981-0a49-496a-875e-72ebe85fbe87"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
@@ -33,6 +31,7 @@
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
 				"945f6305-ec2e-4062-a8ec-b43e1a804f94",
+				"872d7981-0a49-496a-875e-72ebe85fbe87",
 				"d5157acd-53a5-44ca-b507-8d2c16544204",
 				"10e7bdc8-3597-4827-b542-5addae880a8a",
 				"22cc11ee-cecb-4f52-91a9-33d58093762b",

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dllyye4c4qn5e"]
+
+[ext_resource type="Script" uid="uid://c0gdtxpmcugdn" path="res://scenes/crate/random_crate/lottery_spinner/pickuppable_lottery.gd" id="1_m8fv0"]
+
+[node name="PickuppableLottery" type="Node3D" unique_id=1692779904]
+script = ExtResource("1_m8fv0")

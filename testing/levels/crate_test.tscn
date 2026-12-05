@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="8_7ikt1"]
 [ext_resource type="PackedScene" uid="uid://ohidgxr5alji" path="res://scenes/crate/points_crate/points_crate.tscn" id="9_ij73f"]
 [ext_resource type="PackedScene" uid="uid://11fyiars3brb" path="res://scenes/crate/explosive_crate/explosive_crate.tscn" id="10_yflit"]
+[ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="11_ijmvd"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fsmg5"]
 
@@ -43,6 +44,7 @@ transform = Transform3D(1, 0, 0, 0, 0.62742764, 0.7786749, 0, -0.7786749, 0.6274
 
 [node name="Camera3D" parent="." index="2" unique_id=1863474677]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, -13.489231)
+fov = 80.0
 
 [node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.3000002)
@@ -85,6 +87,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.125, 0)
 
 [node name="ExplosiveCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="3" unique_id=1006582603 instance=ExtResource("10_yflit")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.125, 0)
+
+[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="4" unique_id=1637156297 instance=ExtResource("11_ijmvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.100000024, 0.12499993, 1.3000001)
 
 [node name="FinishArea" parent="." index="11" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.639232)

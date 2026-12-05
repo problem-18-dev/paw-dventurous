@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cu281g0eexg7e"]
+
+[ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/crate/crate.tscn" id="1_mhv26"]
+[ext_resource type="BoxMesh" uid="uid://vxfxppqjmhc1" path="res://resources/crate/crate_mesh/random_crate_mesh.tres" id="2_2guj5"]
+[ext_resource type="Script" uid="uid://5tdd0ac7lqem" path="res://scenes/crate/random_crate/random_crate.gd" id="2_iexk1"]
+[ext_resource type="Script" uid="uid://b8yt37ejukvnx" path="res://resources/lottery_resource/pickuppable_lottery_resource.gd" id="3_iexk1"]
+[ext_resource type="Script" uid="uid://b1fah85nrtncj" path="res://resources/lottery_resource/entries/pickuppable_lottery_entry_resource.gd" id="3_xjt2j"]
+[ext_resource type="Texture2D" uid="uid://ba76gbgycq0uc" path="res://scenes/common/components/interaction/hitbox_3d/hitbox_3d.svg" id="4_yp8kb"]
+[ext_resource type="Texture2D" uid="uid://cfrjokdgwt8dv" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.svg" id="5_2fnp3"]
+[ext_resource type="PackedScene" uid="uid://dllyye4c4qn5e" path="res://scenes/crate/random_crate/lottery_spinner/pickuppable_lottery.tscn" id="5_w5ypw"]
+[ext_resource type="Texture2D" uid="uid://bolegej480752" path="res://icon.svg" id="6_jvap7"]
+[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/effect/mesh_bounce/mesh_bounce.tscn" id="10_m5har"]
+
+[sub_resource type="Curve" id="Curve_w5ypw"]
+_data = [Vector2(0, 0.099999994), 0.0, 0.0, 0, 0, Vector2(0.83, 0.42), 0.9727539, 0.9727539, 0, 0, Vector2(1, 1), 5.0565267, 0.0, 0, 0]
+point_count = 3
+metadata/_snap_enabled = true
+metadata/_snap_count = 100
+
+[sub_resource type="Resource" id="Resource_xjt2j"]
+script = ExtResource("3_xjt2j")
+texture = ExtResource("4_yp8kb")
+count = 10
+chance = 0.65
+metadata/_custom_type_script = "uid://b1fah85nrtncj"
+
+[sub_resource type="Resource" id="Resource_2fnp3"]
+script = ExtResource("3_xjt2j")
+type = 2
+texture = ExtResource("5_2fnp3")
+count = 1
+chance = 0.25
+metadata/_custom_type_script = "uid://b1fah85nrtncj"
+
+[sub_resource type="Resource" id="Resource_m5har"]
+script = ExtResource("3_xjt2j")
+type = 2
+texture = ExtResource("5_2fnp3")
+count = 2
+chance = 0.1
+metadata/_custom_type_script = "uid://b1fah85nrtncj"
+
+[sub_resource type="Resource" id="Resource_3p1vn"]
+script = ExtResource("3_xjt2j")
+type = 2
+texture = ExtResource("5_2fnp3")
+count = 3
+chance = 0.05
+metadata/_custom_type_script = "uid://b1fah85nrtncj"
+
+[sub_resource type="Resource" id="Resource_2guj5"]
+script = ExtResource("3_iexk1")
+duration = 2.5
+display_curve = SubResource("Curve_w5ypw")
+entries = Array[ExtResource("3_xjt2j")]([SubResource("Resource_xjt2j"), SubResource("Resource_2fnp3"), SubResource("Resource_m5har"), SubResource("Resource_3p1vn")])
+metadata/_custom_type_script = "uid://b8yt37ejukvnx"
+
+[node name="RandomCrate" unique_id=2116216175 instance=ExtResource("1_mhv26")]
+script = ExtResource("2_iexk1")
+
+[node name="Mesh" parent="." index="0" unique_id=469406888]
+mesh = ExtResource("2_2guj5")
+
+[node name="PickuppableLottery" parent="." index="3" unique_id=1692779904 instance=ExtResource("5_w5ypw")]
+data = SubResource("Resource_2guj5")
+
+[node name="Back" type="Sprite3D" parent="PickuppableLottery" index="0" unique_id=1640597820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0.2)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="Left" type="Sprite3D" parent="PickuppableLottery" index="1" unique_id=1113877537]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.176, 0.175, 0)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="Front" type="Sprite3D" parent="PickuppableLottery" index="2" unique_id=1246326759]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.175, -0.176)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="Right" type="Sprite3D" parent="PickuppableLottery" index="3" unique_id=148311132]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.176, 0.175, 0)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="Top" type="Sprite3D" parent="PickuppableLottery" index="4" unique_id=844334361]
+transform = Transform3D(-1, 4.371139e-08, 1.3113416e-07, 1.3113416e-07, -4.371139e-08, 1, 4.3711395e-08, 1, 4.371138e-08, 0, 0.351, 0)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="Bottom" type="Sprite3D" parent="PickuppableLottery" index="5" unique_id=768397940]
+transform = Transform3D(-1, 4.371139e-08, 1.3113416e-07, 1.3113416e-07, -4.371139e-08, 1, 4.3711395e-08, 1, 4.371138e-08, 0, -0.001, 0)
+pixel_size = 0.0025
+texture = ExtResource("6_jvap7")
+
+[node name="MeshBounce" parent="." index="4" unique_id=2129359367 node_paths=PackedStringArray("target") instance=ExtResource("10_m5har")]
+target = NodePath("../Mesh")
+
+[connection signal="roll_finished" from="PickuppableLottery" to="." method="_on_pickuppable_lottery_roll_finished"]

@@ -10,10 +10,10 @@ albedo_texture = ExtResource("1_x4c73")
 material = SubResource("StandardMaterial3D_ejiuq")
 top_radius = 0.15
 bottom_radius = 0.15
-height = 0.4
+height = 0.3
 
 [node name="TreatModel" type="Node3D" unique_id=57609890]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1653146263]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 mesh = SubResource("CylinderMesh_wvnve")
