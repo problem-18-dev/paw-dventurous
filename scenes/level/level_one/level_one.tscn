@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kdsd8"]
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="5_jopyy"]
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="6_wb8nf"]
+[ext_resource type="PackedScene" uid="uid://dtqy0yvnejolr" path="res://scenes/level/level_platforms/moving_platform/moving_platform.tscn" id="6_wv8gr"]
 [ext_resource type="Resource" uid="uid://b0q6tl2du8n5h" path="res://resources/crate/crate_resource/normal_crate.tres" id="8_2741c"]
 [ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="10_yv1hi"]
 [ext_resource type="PackedScene" uid="uid://bmvtwked4dgwm" path="res://scenes/obstacle/falling_obstacle/falling_obstacle.tscn" id="12_gcnc5"]
@@ -90,105 +91,98 @@ collision_layer = 2
 collision_mask = 0
 size = Vector3(4, 0.25, 10)
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="2" unique_id=528057271]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.5)
-use_collision = true
-collision_layer = 2
-collision_mask = 0
-size = Vector3(4, 0.25, 2)
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="3" unique_id=1792180198]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="2" unique_id=1792180198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(4, 0.25, 2)
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="4" unique_id=1100198356]
+[node name="CSGBox3D6" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="3" unique_id=1100198356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(4, 0.25, 4)
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="5" unique_id=211387426]
+[node name="CSGBox3D7" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="4" unique_id=211387426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -29.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(4, 0.25, 4)
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="6" unique_id=2071357462]
+[node name="CSGBox3D8" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="5" unique_id=2071357462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -33.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(2, 0.2, 2)
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="7" unique_id=282579821]
+[node name="CSGBox3D9" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="6" unique_id=282579821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4000001, -36.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(2, 0.2, 2)
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="8" unique_id=1530551230]
+[node name="CSGBox3D10" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="7" unique_id=1530551230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1000001, -39.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(2, 0.2, 2)
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="9" unique_id=356996284]
+[node name="CSGBox3D11" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="8" unique_id=356996284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -45.65)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(5.5, 0.25, 7.1)
 
-[node name="CSGBox3D16" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="10" unique_id=910571812]
+[node name="CSGBox3D16" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="9" unique_id=910571812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2000003, -61.15)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(5.5, 0.2, 15.900001)
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="11" unique_id=1512697762]
+[node name="CSGBox3D5" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="10" unique_id=1512697762]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44957176, -21.5)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(4, 0.8, 2)
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="12" unique_id=799969732]
+[node name="CSGBox3D12" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="11" unique_id=799969732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -50.2)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(5.5, 1, 2)
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="13" unique_id=261215126]
+[node name="CSGBox3D15" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="12" unique_id=261215126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5000002, -52.2)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(5.5, 1.6, 2)
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="14" unique_id=1049785938]
+[node name="CSGBox3D13" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="13" unique_id=1049785938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 3.3, -50.699997)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(1.2, 0.7, 1)
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="15" unique_id=706103755]
+[node name="CSGBox3D14" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="14" unique_id=706103755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9000001, 3.3, -50.699997)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
 size = Vector3(1.7, 0.7, 1)
 
-[node name="Wall" type="StaticBody3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="16" unique_id=341242532]
+[node name="Wall" type="StaticBody3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="15" unique_id=341242532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 collision_layer = 2
 collision_mask = 0
@@ -197,6 +191,9 @@ input_ray_pickable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Wall" index="0" unique_id=704208684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5.7000003)
 shape = SubResource("BoxShape3D_wv8gr")
+
+[node name="VerticalMovingPlatform" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="16" unique_id=1617407644 instance=ExtResource("6_wv8gr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6000001, -16)
 
 [node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="0" unique_id=2116216175 instance=ExtResource("2_msmme")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.125, -7.7000003)
@@ -297,7 +294,10 @@ max_drop_interval = 1.0
 [node name="SweepingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=1755505629 instance=ExtResource("13_okixx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2250004, -58.8)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FallArea" parent_id_path=PackedInt32Array(428960707) index="0" unique_id=484025560]
+[node name="FallArea" parent="." index="10" unique_id=428960707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallArea" index="0" unique_id=484025560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 shape = SubResource("WorldBoundaryShape3D_e1fnv")
 debug_color = Color(0.9923554, 0, 0.25952098, 0.41960785)

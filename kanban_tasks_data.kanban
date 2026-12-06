@@ -11,7 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"980e282e-5d88-4d92-b628-89fe87bd8993",
 				"b8ebe003-ec68-43d8-987b-a6b46327d90d",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
@@ -28,6 +27,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"980e282e-5d88-4d92-b628-89fe87bd8993",
 				"95d70e0a-f94a-473b-8038-05e3e36f3289",
 				"945f6305-ec2e-4062-a8ec-b43e1a804f94",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
@@ -632,11 +632,11 @@
 			"steps": [
 				{
 					"details": "Smoothly move between two points",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Rapidly move between points",
-					"done": false
+					"done": true
 				}
 			]
 		}
