@@ -14,7 +14,7 @@ script = ExtResource("1_ebx1s")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1863474677]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.8191521, 0.57357633, 0, -0.57357633, 0.8191521, 0, 2, 2.15)
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, 2.15)
 top_level = true
 fov = 80.0
 
@@ -33,6 +33,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="Geometry" type="Node3D" parent="." unique_id=560264427]
 
 [node name="Checkpoints" type="Node3D" parent="." unique_id=575789235]
+
+[node name="Platforms" type="Node3D" parent="." unique_id=2141573530]
 
 [node name="Crates" type="Node3D" parent="." unique_id=1025310524 groups=["crates"]]
 

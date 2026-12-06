@@ -2,12 +2,16 @@
 class_name VerticalMovingPlatform
 extends Node3D
 
+## Whether the platform should stay down or move from the start.
+@export var auto_start := true
 ## Delay before the platform starts tweening. Useful for when there's multiple platforms.
 @export var start_delay := 0.0
 ## How long the platform will stay up.
 @export var stay_up_duration := 3.0
 ## How long the platform will stay down.
 @export var stay_down_duration := 2.0
+## How many times the tween will loop. [code]0[/code] means infinitely.
+@export var move_loops := 0
 @export_group("Tween")
 @export_subgroup("Tween up")
 @export var tween_up_duration := 0.25
@@ -25,6 +29,7 @@ var _tween: Tween
 
 @onready var _platform: AnimatableBody3D = $VerticalMovingPlatform
 @onready var _shape: CollisionShape3D = $VerticalMovingPlatform/Shape
+@onready var _movement_height: float = _shape.shape.height
 
 
 func _ready() -> void:
@@ -33,24 +38,32 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
+	if not auto_start:
+		stay_down()
+		return
+
 	start()
 
 
 ## Starts tweening after given [member start_delay].
 func start() -> void:
+	stop()
+
 	await get_tree().create_timer(start_delay, false).timeout
 
-	var movement_height: float = _shape.shape.height
-
-	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_loops()
-
-	_tween.set_ease(tween_down_ease).set_trans(tween_down_trans)
-	_tween.tween_property(_platform, "position:y", -movement_height, tween_down_duration) \
-			.set_delay(stay_up_duration)
+	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_loops(move_loops)
 
 	_tween.set_ease(tween_up_ease).set_trans(tween_up_trans)
-	_tween.tween_property(_platform, "position:y", 0, tween_up_duration) \
-			.set_delay(stay_down_duration)
+	_tween.tween_property(_platform, "position:y", 0, tween_up_duration)
+	_tween.tween_interval(stay_up_duration)
+	_tween.set_ease(tween_down_ease).set_trans(tween_down_trans)
+	_tween.tween_property(_platform, "position:y", -_movement_height, tween_down_duration)
+	_tween.tween_interval(stay_down_duration)
+
+
+func stay_down() -> void:
+	stop()
+	_platform.position.y = -_movement_height
 
 
 ## Stops the tween.

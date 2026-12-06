@@ -11,7 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"b8ebe003-ec68-43d8-987b-a6b46327d90d",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629"
@@ -27,7 +26,9 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"b43de2f3-384e-4355-85c8-8dde695ba305",
 				"980e282e-5d88-4d92-b628-89fe87bd8993",
+				"b8ebe003-ec68-43d8-987b-a6b46327d90d",
 				"95d70e0a-f94a-473b-8038-05e3e36f3289",
 				"945f6305-ec2e-4062-a8ec-b43e1a804f94",
 				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
@@ -612,15 +613,15 @@
 			"steps": [
 				{
 					"details": "Random => normal crate",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Picked up tennis balls stay picked up",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Points and lives persist",
-					"done": false
+					"done": true
 				}
 			]
 		},
@@ -636,6 +637,22 @@
 				},
 				{
 					"details": "Rapidly move between points",
+					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "b43de2f3-384e-4355-85c8-8dde695ba305",
+			"title": "[Feat] Trigger crate",
+			"description": "A trigger crate cannot be destroyed, it instead unlocks something within the level. It can either be hit again after some time, or never again.",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Sends trigger signal on hit",
+					"done": true
+				},
+				{
+					"details": "Has option to be repeatable",
 					"done": true
 				}
 			]

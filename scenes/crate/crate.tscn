@@ -6,7 +6,7 @@
 size = Vector3(0.35, 0.35, 0.35)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1xhu4"]
-size = Vector3(0.4, 0.35, 0.4)
+size = Vector3(0.45, 0.35, 0.45)
 
 [node name="Crate" type="StaticBody3D" unique_id=2116216175]
 collision_layer = 2

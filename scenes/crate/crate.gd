@@ -11,7 +11,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_hurtbox.hit_taken.connect(_on_hurtbox_hit_taken, CONNECT_ONE_SHOT)
+	_hurtbox.hit_taken.connect(_on_hurtbox_hit_taken)
 
 
 ## Returns [code]true[/code] if the player can bounce off.

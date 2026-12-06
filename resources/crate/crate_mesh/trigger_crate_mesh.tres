@@ -1,0 +1,14 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bw62r53ek5u04"]
+
+[ext_resource type="Texture2D" uid="uid://dldkuvyub64kh" path="res://assets/prototype/checkboard.png" id="1_hotic"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71fem"]
+resource_local_to_scene = true
+albedo_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+albedo_texture = ExtResource("1_hotic")
+uv1_triplanar = true
+
+[resource]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_71fem")
+size = Vector3(0.35, 0.35, 0.35)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://vfvxypvnuxpc"]
+
+[ext_resource type="PackedScene" uid="uid://c24pmgimlw623" path="res://scenes/crate/crate.tscn" id="1_i3gpn"]
+[ext_resource type="BoxMesh" uid="uid://bw62r53ek5u04" path="res://resources/crate/crate_mesh/trigger_crate_mesh.tres" id="2_j7frl"]
+[ext_resource type="Script" uid="uid://bsrsdbd4eh4ca" path="res://scenes/crate/trigger_crate/trigger_crate.gd" id="2_w2tt7"]
+[ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/effect/mesh_bounce/mesh_bounce.tscn" id="4_w2tt7"]
+
+[node name="TriggerCrate" unique_id=2116216175 instance=ExtResource("1_i3gpn")]
+script = ExtResource("2_w2tt7")
+trigger_duration = 0.0
+
+[node name="Mesh" parent="." index="0" unique_id=469406888]
+mesh = ExtResource("2_j7frl")
+
+[node name="TimeLabels" type="Node3D" parent="." index="3" unique_id=289531974]
+
+[node name="BackLabel" type="Label3D" parent="TimeLabels" index="0" unique_id=359544420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.17581908)
+double_sided = false
+text = "!"
+
+[node name="LeftLabel" type="Label3D" parent="TimeLabels" index="1" unique_id=1938904895]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.176, 0.2, 0)
+double_sided = false
+text = "!"
+
+[node name="FrontLabel" type="Label3D" parent="TimeLabels" index="2" unique_id=1762980134]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.2, -0.176)
+double_sided = false
+text = "!"
+
+[node name="RightLabel" type="Label3D" parent="TimeLabels" index="3" unique_id=560118362]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.176, 0.2, 0)
+double_sided = false
+text = "!"
+
+[node name="MeshBounce" parent="." index="4" unique_id=2129359367 node_paths=PackedStringArray("target") instance=ExtResource("4_w2tt7")]
+target = NodePath("../Mesh")

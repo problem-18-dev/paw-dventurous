@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bwm3hf7q3p3kk"]
+
+[node name="InvisibleWall" type="StaticBody3D" unique_id=1924441614]
+collision_layer = 2
+collision_mask = 0
+input_ray_pickable = false
