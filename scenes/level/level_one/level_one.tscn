@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="5_jopyy"]
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="6_wb8nf"]
 [ext_resource type="Resource" uid="uid://b0q6tl2du8n5h" path="res://resources/crate/crate_resource/normal_crate.tres" id="8_2741c"]
+[ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="10_yv1hi"]
 [ext_resource type="PackedScene" uid="uid://bmvtwked4dgwm" path="res://scenes/obstacle/falling_obstacle/falling_obstacle.tscn" id="12_gcnc5"]
 [ext_resource type="PackedScene" uid="uid://0f8gg3x8cdoc" path="res://scenes/obstacle/sweeping_obstacle/sweeping_obstacle.tscn" id="13_okixx"]
 
@@ -52,7 +53,6 @@ shadow_enabled = true
 
 [node name="Camera3D" parent="." index="2" unique_id=1863474677]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 6.4, -65.44074)
-fov = 80.0
 
 [node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
 transform = Transform3D(0.9998999, -0.003099031, -0.013804953, 0.0036391744, 0.9992218, 0.039275315, 0.013672494, -0.03932162, 0.99913305, 0, 0.12499952, -3.401466)
@@ -249,6 +249,9 @@ drop_crate_data = ExtResource("8_2741c")
 [node name="DropCrate9" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="13" unique_id=1016757201 instance=ExtResource("3_4bhsj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4000001, 4.3, -53)
 drop_crate_data = ExtResource("8_2741c")
+
+[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="14" unique_id=466420950 instance=ExtResource("10_yv1hi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.125, -8.6)
 
 [node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1548095246 instance=ExtResource("5_jopyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -12)

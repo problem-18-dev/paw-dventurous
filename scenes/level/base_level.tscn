@@ -14,9 +14,9 @@ script = ExtResource("1_ebx1s")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1863474677]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.5735764, 0, -0.5735764, 0.81915206, 0, 2, 2.15)
+transform = Transform3D(1, 0, 0, 0, 0.8191521, 0.57357633, 0, -0.57357633, 0.8191521, 0, 2, 2.15)
 top_level = true
-fov = 76.460915
+fov = 80.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1074013568]
 process_priority = 300
@@ -34,7 +34,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Checkpoints" type="Node3D" parent="." unique_id=575789235]
 
-[node name="Crates" type="Node3D" parent="." unique_id=1025310524]
+[node name="Crates" type="Node3D" parent="." unique_id=1025310524 groups=["crates"]]
 
 [node name="Pickuppables" type="Node3D" parent="." unique_id=2143827071 groups=["pickuppables"]]
 
@@ -43,3 +43,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="FallArea" parent="." unique_id=428960707 instance=ExtResource("3_e1fnv")]
 
 [node name="FinishArea" parent="." unique_id=1430603686 instance=ExtResource("3_7xj1c")]
+
+[connection signal="child_entered_tree" from="Checkpoints" to="." method="_on_checkpoints_child_entered_tree"]
+[connection signal="child_entered_tree" from="Crates" to="." method="_on_crates_child_entered_tree"]
+[connection signal="child_entered_tree" from="Pickuppables" to="." method="_on_pickuppables_child_entered_tree"]

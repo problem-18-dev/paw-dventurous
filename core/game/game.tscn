@@ -1,21 +1,32 @@
 [gd_scene format=3 uid="uid://bni0yp1s2pckh"]
 
 [ext_resource type="Script" uid="uid://ddaedv536jp6s" path="res://core/game/game.gd" id="1_23swt"]
+[ext_resource type="Script" uid="uid://frfpvrb376yr" path="res://core/managers/game_persistence_manager.gd" id="2_risx7"]
 [ext_resource type="Script" uid="uid://38frycv56gdc" path="res://core/managers/checkpoint_manager.gd" id="3_risx7"]
 [ext_resource type="Script" uid="uid://bwf1c80udtmjy" path="res://core/managers/pickuppables_manager.gd" id="3_slpoq"]
+[ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
+[ext_resource type="PackedScene" uid="uid://c5krkfgodfymr" path="res://scenes/gui/hud/hud.tscn" id="6_xakte"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
-override_level = 2
+override_level = 3
 
 [node name="Systems" type="Node" parent="." unique_id=1620987423]
 process_mode = 1
 
+[node name="GamePersistenceManager" type="Node" parent="Systems" unique_id=740730369]
+unique_name_in_owner = true
+script = ExtResource("2_risx7")
+
 [node name="PickuppablesManager" type="Node" parent="Systems" unique_id=1672046746]
 unique_name_in_owner = true
 script = ExtResource("3_slpoq")
+
+[node name="CratesManager" type="Node" parent="Systems" unique_id=1595352304]
+unique_name_in_owner = true
+script = ExtResource("4_00x87")
 
 [node name="CheckpointManager" type="Node" parent="Systems" unique_id=823739515]
 unique_name_in_owner = true
@@ -48,6 +59,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
+
+[node name="HUD" parent="HUDLayer/HUDRoot" unique_id=2076257601 instance=ExtResource("6_xakte")]
+layout_mode = 1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=63318267]
 process_mode = 2

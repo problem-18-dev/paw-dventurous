@@ -3,20 +3,25 @@ class_name BaseLevel
 extends Node3D
 
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
+signal random_crate_rolled(crate_id: StringName)
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
 
 const PLAY_AREA_WIDTH := 5.5
 const PLAY_AREA_HEIGHT := 4.0
 
 @onready var _initial_spawn_marker: Marker3D = $InitialSpawnMarker
-@onready var _checkpoints: Node3D = $Checkpoints
-@onready var _pickuppables: Node3D = $Pickuppables
-@onready var _phantom_camera_host: PhantomCameraHost = $Camera3D/PhantomCameraHost
+@onready var _crates: Node3D = $Crates
 
 
-func _ready() -> void:
-	_connect_checkpoints()
-	_connect_pickuppables()
+## Replaces all random crates which id is in the given array [param rolled_random_crates]
+## with a normal [DropCrate].[br][br]
+## [b]Make sure to do this after the level's been instantiated.[/b]
+func replace_random_crates(rolled_random_crates: Array[StringName]) -> void:
+	for crate: RandomCrate in _crates.find_children("*", "RandomCrate"):
+		if not rolled_random_crates.has(crate.crate_id):
+			return
+
+		crate.replace_with_drop_crate()
 
 
 ## Returns the level's initial spawn position.
@@ -24,19 +29,22 @@ func get_initial_spawn_position() -> Vector3:
 	return _initial_spawn_marker.global_position
 
 
-func _connect_checkpoints() -> void:
-	for checkpoint: LevelCheckpoint in _checkpoints.get_children():
-		if checkpoint is not LevelCheckpoint:
-			Log.err("[Base Level]", "Child in Checkpoints container is not a LevelCheckpoint.")
-			continue
+func _on_pickuppables_child_entered_tree(pickuppable: Pickuppable) -> void:
+	if pickuppable is not Pickuppable:
+		Log.err("[Base Level]", "Child in Pickuppables container is not a Pickuppable.")
+		return
 
-		checkpoint.checkpoint_reached.connect(checkpoint_reached.emit, CONNECT_ONE_SHOT)
+	pickuppable.picked_up.connect(pickuppable_picked_up.emit, CONNECT_ONE_SHOT)
 
 
-func _connect_pickuppables() -> void:
-	for pickuppable: Pickuppable in _pickuppables.get_children():
-		if pickuppable is not Pickuppable:
-			Log.err("[Base Level]", "Child in Pickuppables container is not a Pickuppable.")
-			continue
+func _on_checkpoints_child_entered_tree(checkpoint: LevelCheckpoint) -> void:
+	if checkpoint is not LevelCheckpoint:
+		Log.err("[Base Level]", "Child in Checkpoints container is not a LevelCheckpoint.")
+		return
 
-		pickuppable.picked_up.connect(pickuppable_picked_up.emit, CONNECT_ONE_SHOT)
+	checkpoint.checkpoint_reached.connect(checkpoint_reached.emit, CONNECT_ONE_SHOT)
+
+
+func _on_crates_child_entered_tree(crate: Crate) -> void:
+	if crate is RandomCrate:
+		crate.rolled.connect(random_crate_rolled.emit, CONNECT_ONE_SHOT)

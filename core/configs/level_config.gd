@@ -2,10 +2,14 @@ class_name LevelConfig
 extends Object
 
 enum Level {
+	LEVEL_ONE,
 	TEST_LEVEL,
 	TEST_CHECKPOINT,
 	TEST_CRATE,
-	LEVEL_ONE,
+}
+
+enum TestLevel {
+	
 }
 
 const LEVEL_UIDS := {

@@ -7,28 +7,41 @@ signal lives_expired
 ## Emitted when the total amount of points has changed.
 signal points_changed(new_points: int)
 
-var _lives := 5
-var _points := 99
+const DEFAULT_LIVES := 3
+const DEFAULT_POINTS := 0
+
+var lives := 5
+var points := 99
+
+
+func set_lives(new_lives: int) -> void:
+	lives = new_lives
+	lives_changed.emit(lives)
 
 
 func add_life() -> void:
-	_lives += 1
-	lives_changed.emit(_lives)
+	lives += 1
+	lives_changed.emit(lives)
 
 
 func take_life() -> void:
-	_lives -= 1
-	lives_changed.emit(_lives)
+	lives -= 1
+	lives_changed.emit(lives)
 
-	if _lives < 0:
+	if lives < 0:
 		lives_expired.emit()
 
 
-func add_points(amount := 1) -> void:
-	_points += amount
+func set_points(new_points: int) -> void:
+	points = new_points
+	points_changed.emit(points)
 
-	if _points >= 100:
-		_points = 0
+
+func add_points(amount := 1) -> void:
+	points += amount
+
+	if points >= 100:
+		points = 0
 		add_life()
 
-	points_changed.emit(_points)
+	points_changed.emit(points)

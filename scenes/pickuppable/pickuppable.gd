@@ -28,23 +28,6 @@ var launch_on_ready := false
 @onready var _huss: HussComponent = $HussComponent
 
 
-## Static factory, returns a [Pickuppable].
-## [param type] defines what to spawn, [param at] defines the global position,
-## [param launch] defines whether to give it quick invincibility
-## and a launch (like from a crate).
-static func create(type: PickuppableConfig.Type, at: Vector3, launch := false) -> Pickuppable:
-	var instance: Pickuppable = load(PickuppableConfig.SCENE_UID).instantiate()
-	instance.data = PickuppableConfig.get_pickuppable_data(type)
-	instance.launch_on_ready = launch
-
-	var tree: SceneTree = Engine.get_main_loop()
-	var container: Node3D = tree.get_first_node_in_group(&"pickuppables")
-
-	instance.position = container.to_local(at)
-	container.add_child.call_deferred(instance)
-	return instance
-
-
 func _ready() -> void:
 	_apply_data()
 	_float()

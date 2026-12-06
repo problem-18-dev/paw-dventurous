@@ -11,10 +11,8 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"95d70e0a-f94a-473b-8038-05e3e36f3289",
 				"980e282e-5d88-4d92-b628-89fe87bd8993",
 				"b8ebe003-ec68-43d8-987b-a6b46327d90d",
-				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629"
@@ -30,7 +28,9 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"95d70e0a-f94a-473b-8038-05e3e36f3289",
 				"945f6305-ec2e-4062-a8ec-b43e1a804f94",
+				"3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 				"872d7981-0a49-496a-875e-72ebe85fbe87",
 				"d5157acd-53a5-44ca-b507-8d2c16544204",
 				"10e7bdc8-3597-4827-b542-5addae880a8a",
@@ -418,16 +418,16 @@
 		{
 			"uuid": "3a3f21ca-5f06-40e7-a9ad-3b8a520361a8",
 			"title": "[Feat] Save system",
-			"description": "The game should auto-save the following:\n- Current level\n- Current level's data (unlockables, checkpoints, ...)\n- Lives\n- Score",
+			"description": "The game should auto-save the following:\n- Current level\n- Lives\n- Score",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": [
 				{
-					"details": "Save upon checkpoint",
-					"done": false
+					"details": "Save upon level completion",
+					"done": true
 				},
 				{
-					"details": "Save upon level completion",
-					"done": false
+					"details": "Load upon game continue",
+					"done": true
 				}
 			]
 		},
@@ -562,31 +562,31 @@
 			"steps": [
 				{
 					"details": "Rolls on hit or attack",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Rolls for certain duration",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Icons appear quickly, easing out",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Icon stops on result",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Crate destroys itself upon result",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Crate drops result item",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Odds are adapted to game state",
-					"done": false
+					"done": true
 				}
 			]
 		},

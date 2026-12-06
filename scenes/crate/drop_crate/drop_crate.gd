@@ -2,6 +2,7 @@
 class_name DropCrate
 extends Crate
 
+## Emitted when the crate has dropped a [Pickuppable].
 signal dropped(type: PickuppableConfig.Type)
 
 @export var drop_crate_data: DropCrateResource

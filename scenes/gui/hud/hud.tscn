@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c5krkfgodfymr"]
+
+[ext_resource type="Script" uid="uid://t8j3ki72xqrf" path="res://scenes/gui/hud/hud.gd" id="1_ajapw"]
+
+[node name="HUD" type="Control" unique_id=2076257601]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ajapw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1255903679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=458005277]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="LivesLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1394850362]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 2
+text = "Lives:"
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=198236668]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Score:"
