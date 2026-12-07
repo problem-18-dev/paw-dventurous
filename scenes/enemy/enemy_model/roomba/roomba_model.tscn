@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://cu8rxxtwmebfv"]
 
+[ext_resource type="Shader" uid="uid://dfn0c4eudyniq" path="res://shaders/flash_shaders/white_flash.gdshader" id="1_t4e86"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t2hfo"]
+render_priority = 0
+shader = ExtResource("1_t4e86")
+shader_parameter/flash = 0.0
+shader_parameter/custom_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gl05p"]
+next_pass = SubResource("ShaderMaterial_t2hfo")
 albedo_color = Color(0.848814, 0.7547318, 0.69662476, 1)
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
@@ -12,7 +21,14 @@ top_radius = 0.35
 bottom_radius = 0.35
 height = 0.2
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7g47f"]
+render_priority = 0
+shader = ExtResource("1_t4e86")
+shader_parameter/flash = 0.0
+shader_parameter/custom_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c7ty8"]
+next_pass = SubResource("ShaderMaterial_7g47f")
 albedo_color = Color(0.24115604, 0.24115604, 0.24115601, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_t2hfo"]
@@ -22,7 +38,14 @@ bottom_radius = 0.075
 height = 0.05
 radial_segments = 16
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dkhfh"]
+render_priority = 0
+shader = ExtResource("1_t4e86")
+shader_parameter/flash = 0.0
+shader_parameter/custom_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjssy"]
+next_pass = SubResource("ShaderMaterial_dkhfh")
 albedo_color = Color(1, 0, 0, 1)
 roughness = 0.8
 emission_enabled = true

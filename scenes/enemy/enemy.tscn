@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://e06bqtr02fdp"]
 
 [ext_resource type="Script" uid="uid://csmkgvxehm3n3" path="res://scenes/enemy/enemy.gd" id="1_gl05p"]
+[ext_resource type="Resource" uid="uid://cvi2m2m7fd716" path="res://resources/enemy_resource/flippable_roomba.tres" id="2_nbhyu"]
 [ext_resource type="PackedScene" uid="uid://dxtmtebfqe5cj" path="res://scenes/common/components/interaction/hitbox_3d/hitbox_3d.tscn" id="3_nbhyu"]
 [ext_resource type="PackedScene" uid="uid://vfgdrpcc3buk" path="res://scenes/common/components/interaction/turn_toward_3d/turn_toward_3d.tscn" id="4_13gj6"]
 [ext_resource type="PackedScene" uid="uid://cfjgu7jniagm7" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.tscn" id="4_cwlon"]
@@ -102,6 +103,7 @@ collision_layer = 32
 collision_mask = 2
 input_ray_pickable = false
 script = ExtResource("1_gl05p")
+data = ExtResource("2_nbhyu")
 metadata/_edit_group_ = true
 
 [node name="Model" type="Node3D" parent="." unique_id=1388599461]
@@ -128,16 +130,18 @@ shape = SubResource("CylinderShape3D_3cd5p")
 [node name="TurnToward3D" parent="." unique_id=1642116734 node_paths=PackedStringArray("target") instance=ExtResource("4_13gj6")]
 target = NodePath("..")
 
+[node name="HussComponent" parent="." unique_id=733997993 node_paths=PackedStringArray("target", "tween_target") instance=ExtResource("7_nbhyu")]
+target = NodePath("..")
+tween_target = NodePath("../Model")
+
 [node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("5_4efjx")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=428275365]
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_cwlon")
 
-[node name="HussComponent" parent="." unique_id=733997993 node_paths=PackedStringArray("target", "tween_target") instance=ExtResource("7_nbhyu")]
-target = NodePath("..")
-tween_target = NodePath("../Model")
-
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=10912032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+aabb = AABB(-0.90000004, -1, -0.90000004, 1.8000001, 2, 1.8000001)
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]

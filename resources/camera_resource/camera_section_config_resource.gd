@@ -5,6 +5,15 @@ extends Resource
 @export_group("Follow")
 ## The camera's follow offset, same as [PhantomCamera3D].
 @export var follow_offset := Vector3(0, 0, 2)
+@export_subgroup("Movement-based follow")
+## Additional forward offset to the [member follow_offset] based on movement direction.
+@export var forward_offset := Vector3(0, 0, -1)
+## Additional backward offset to the [member follow_offset] based on movement direction.
+@export var backward_offset := Vector3(0, 0, 0.5)
+## Additional left offset to the [member follow_offset] based on movement direction.
+@export var left_offset := Vector3(-1, 0, 0)
+## Additional right offset to the [member follow_offset] based on movement direction.
+@export var right_offset := Vector3(1, 0, 0)
 ## Enable camera follow damping.
 @export var follow_damping := false
 @export_group("Look at")

@@ -11,8 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"d5212d55-18ca-4092-a3d6-074e4909c64a",
-				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"253e6717-303c-4951-b22c-f9dc34a89a59",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
@@ -20,6 +18,7 @@
 				"31f3942b-6671-4bdb-8d09-971bc25a2db8",
 				"ff533135-9932-406c-b15a-b4284e7329e0",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
+				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"b3be4c85-2180-473e-9693-4103c6b4384a",
@@ -36,6 +35,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"d5212d55-18ca-4092-a3d6-074e4909c64a",
 				"856a35a5-0195-41ca-bb99-f5ee3a449658",
 				"b43de2f3-384e-4355-85c8-8dde695ba305",
 				"980e282e-5d88-4d92-b628-89fe87bd8993",
@@ -752,7 +752,16 @@
 			"title": "[Feat] Make nice camera presets",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
+			"steps": [
+				{
+					"details": "Camera offsets based on movement direction",
+					"done": true
+				},
+				{
+					"details": "Movement based camera offsets are adjustable",
+					"done": true
+				}
+			]
 		}
 	],
 	"layout": {

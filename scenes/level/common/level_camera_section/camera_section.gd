@@ -15,9 +15,11 @@ const PRIORITY_READY := 0
 var _area: Area3D
 var _path: Path3D
 var _camera: PhantomCamera3D
+var _base_follow_offset: Vector3
 
 
 func _ready() -> void:
+	set_physics_process(false)
 	if not config_resource:
 		return
 
@@ -27,6 +29,26 @@ func _ready() -> void:
 
 	_setup_camera()
 	_setup_area()
+
+	if Engine.is_editor_hint():
+		return
+
+	set_physics_process(true)
+
+
+func _physics_process(_delta: float) -> void:
+	var input := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_backward")
+	var offset := _base_follow_offset
+
+	if input.is_zero_approx():
+		return
+
+	offset += config_resource.right_offset * maxf(input.x, 0.0)
+	offset += config_resource.left_offset * maxf(-input.x, 0.0)
+	offset += config_resource.forward_offset * maxf(-input.y, 0.0)
+	offset += config_resource.backward_offset * maxf(input.y, 0.0)
+
+	_camera.follow_offset = offset
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -55,6 +77,7 @@ func _setup_camera() -> void:
 	# Follow
 	_camera.follow_mode = PhantomCamera3D.FollowMode.PATH
 	_camera.follow_offset = config_resource.follow_offset
+	_base_follow_offset = config_resource.follow_offset
 	_camera.follow_damping = config_resource.follow_damping
 
 	# Look at

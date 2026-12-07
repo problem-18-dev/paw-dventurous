@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CameraSectionConfigResource" format=3 uid="uid://burkl6mjdk44j"]
+
+[ext_resource type="Script" uid="uid://1llh3gchltgf" path="res://resources/camera_resource/camera_section_config_resource.gd" id="1_nef0y"]
+
+[resource]
+script = ExtResource("1_nef0y")
+follow_offset = Vector3(0, 0, 1.6)
+follow_damping = true
+rotation_degrees = Vector3(-35, 0, 0)
+metadata/_custom_type_script = "uid://1llh3gchltgf"
