@@ -8,7 +8,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_1uoja"]
 resource_local_to_scene = true
-size = Vector3(0.35, 0.35, 0.35)
+size = Vector3(0.4, 0.35, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4rl1u"]
 resource_local_to_scene = true
@@ -49,22 +49,22 @@ surface_material_override/0 = SubResource("StandardMaterial3D_4rl1u")
 [node name="TimeLabels" type="Node3D" parent="." index="3" unique_id=805510123]
 
 [node name="BackLabel" type="Label3D" parent="TimeLabels" index="0" unique_id=234187921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.17581908)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.201)
 double_sided = false
 text = "3"
 
 [node name="LeftLabel" type="Label3D" parent="TimeLabels" index="1" unique_id=599094676]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.176, 0.2, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.201, 0.2, 0)
 double_sided = false
 text = "3"
 
 [node name="FrontLabel" type="Label3D" parent="TimeLabels" index="2" unique_id=691641955]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.2, -0.176)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.2, -0.201)
 double_sided = false
 text = "3"
 
 [node name="RightLabel" type="Label3D" parent="TimeLabels" index="3" unique_id=529960522]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.176, 0.2, 0)
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0.201, 0.2, 0)
 double_sided = false
 text = "3"
 

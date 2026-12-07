@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_equdl")
+follow_damping = true
 rotation_degrees = Vector3(-20, 0, 0)
 metadata/_custom_type_script = "uid://1llh3gchltgf"

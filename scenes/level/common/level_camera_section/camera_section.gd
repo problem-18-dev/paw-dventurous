@@ -18,7 +18,7 @@ var _camera: PhantomCamera3D
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint() or not config_resource:
+	if not config_resource:
 		return
 
 	_area = $Area3D

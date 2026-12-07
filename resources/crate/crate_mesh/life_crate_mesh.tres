@@ -11,4 +11,4 @@ uv1_triplanar = true
 [resource]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_71fem")
-size = Vector3(0.35, 0.35, 0.35)
+size = Vector3(0.4, 0.35, 0.4)

@@ -16,6 +16,8 @@ var _player: Player
 @onready var transition_root: Control = %TransitionRoot
 @onready var debug_root: Control = %DebugRoot
 
+@onready var fade_transition: FadeTransition = %FadeTransition
+
 @onready var pickuppables_manager: PickuppablesManager = %PickuppablesManager
 @onready var game_persistence_manager: GamePersistenceManager = %GamePersistenceManager
 @onready var crates_manager: CratesManager = %CratesManager
@@ -29,6 +31,7 @@ func _ready() -> void:
 	_load_systems()
 	await _load_level()
 	_load_player()
+	fade_transition.fade_in()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -91,7 +94,6 @@ func _set_game_manager() -> void:
 
 
 func _on_player_died() -> void:
-	# Fade out
 	GameManager.take_life()
 	game_persistence_manager.save_persistence(
 		LevelConfig.Level.LEVEL_ONE,
@@ -100,4 +102,3 @@ func _on_player_died() -> void:
 	)
 	await _load_level()
 	_load_player()
-	# Fade in

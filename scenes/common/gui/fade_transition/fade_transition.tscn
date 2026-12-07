@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bevruvc3wgcrb"]
+
+[ext_resource type="Script" uid="uid://cqisjqhbdacso" path="res://scenes/common/gui/fade_transition/fade_transition.gd" id="1_xii4u"]
+
+[sub_resource type="Animation" id="Animation_5qfht"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xii4u"]
+resource_name = "fade"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7h3be"]
+_data = {
+&"RESET": SubResource("Animation_5qfht"),
+&"fade": SubResource("Animation_xii4u")
+}
+
+[node name="FadeTransition" type="Control" unique_id=1517267118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xii4u")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1858080629]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=230566825]
+libraries/ = SubResource("AnimationLibrary_7h3be")

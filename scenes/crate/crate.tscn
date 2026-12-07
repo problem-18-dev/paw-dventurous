@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://ftnulhj1u5l7" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.gd" id="2_ssudb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jnb3u"]
-size = Vector3(0.35, 0.35, 0.35)
+size = Vector3(0.4, 0.35, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1xhu4"]
-size = Vector3(0.45, 0.35, 0.45)
+size = Vector3(0.5, 0.35, 0.5)
 
 [node name="Crate" type="StaticBody3D" unique_id=2116216175]
 collision_layer = 2

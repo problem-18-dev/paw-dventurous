@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
 [ext_resource type="PackedScene" uid="uid://c5krkfgodfymr" path="res://scenes/gui/hud/hud.tscn" id="6_xakte"]
+[ext_resource type="PackedScene" uid="uid://bevruvc3wgcrb" path="res://scenes/common/gui/fade_transition/fade_transition.tscn" id="7_xmhhf"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
@@ -92,6 +93,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
+
+[node name="FadeTransition" parent="TransitionLayer/TransitionRoot" unique_id=1517267118 instance=ExtResource("7_xmhhf")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=373099362]
 layer = 40
