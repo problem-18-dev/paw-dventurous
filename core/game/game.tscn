@@ -6,13 +6,17 @@
 [ext_resource type="Script" uid="uid://bwf1c80udtmjy" path="res://core/managers/pickuppables_manager.gd" id="3_slpoq"]
 [ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
+[ext_resource type="PackedScene" uid="uid://cvejobxnu4ug1" path="res://scenes/common/components/behavior/state_machine/state_machine.tscn" id="6_camtn"]
 [ext_resource type="PackedScene" uid="uid://c5krkfgodfymr" path="res://scenes/gui/hud/hud.tscn" id="6_xakte"]
 [ext_resource type="PackedScene" uid="uid://bevruvc3wgcrb" path="res://scenes/common/gui/fade_transition/fade_transition.tscn" id="7_xmhhf"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
+skip_intro = true
 override_level = 3
+
+[node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("6_camtn")]
 
 [node name="Systems" type="Node" parent="." unique_id=1620987423]
 process_mode = 1

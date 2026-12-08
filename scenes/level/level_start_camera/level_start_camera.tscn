@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://da5yfx554plaq"]
+
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="1_e0b5d"]
+[ext_resource type="Script" uid="uid://dujywhgyid72w" path="res://scenes/level/level_start_camera/level_start_camera.gd" id="1_vkctj"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_vkctj"]
+
+[sub_resource type="Resource" id="Resource_vkctj"]
+script = ExtResource("2_vkctj")
+
+[node name="LevelStartCamera" type="Node3D" unique_id=605746209]
+script = ExtResource("1_vkctj")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=865058985]
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=916712516]
+rotation_mode = 4
+loop = false
+
+[node name="PhantomCamera3D" type="Node3D" parent="Path3D/PathFollow3D" unique_id=1678451660 node_paths=PackedStringArray("follow_target")]
+script = ExtResource("1_e0b5d")
+follow_mode = 1
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_vkctj")
+tween_on_load = false
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

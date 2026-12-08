@@ -5,11 +5,13 @@ extends Node3D
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal random_crate_rolled(crate_id: StringName)
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
+signal intro_finished
 
 const PLAY_AREA_WIDTH := 5.5
 const PLAY_AREA_HEIGHT := 4.0
 
 @onready var _initial_spawn_marker: Marker3D = $InitialSpawnMarker
+@onready var _level_start_camera: LevelStartCamera = $LevelStartCamera
 @onready var _crates: Node3D = $Crates
 
 
@@ -19,9 +21,21 @@ const PLAY_AREA_HEIGHT := 4.0
 func replace_random_crates(rolled_random_crates: Array[StringName]) -> void:
 	for crate: RandomCrate in _crates.find_children("*", "RandomCrate"):
 		if not rolled_random_crates.has(crate.crate_id):
-			return
+			continue
 
 		crate.replace_with_drop_crate()
+
+
+## Starts the level's start camera tween (from end to spawn of level).
+## Emits [signal intro_finished] when done.
+func start_intro() -> void:
+	if not _level_start_camera.is_valid():
+		Log.info("Level start camera is invalid, skipping intro.")
+	else:
+		_level_start_camera.tween_camera()
+		await _level_start_camera.finished
+
+	intro_finished.emit()
 
 
 ## Returns the level's initial spawn position.

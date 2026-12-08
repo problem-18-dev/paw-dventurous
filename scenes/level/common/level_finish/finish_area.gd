@@ -4,7 +4,11 @@ extends Area3D
 @onready var camera: PhantomCamera3D = $PhantomCamera3D
 
 
+func _ready() -> void:
+	camera.priority = CameraConfig.PRIORITY_READY
+
+
 func _on_body_entered(player: Player) -> void:
 	Log.info("Player finished the level!", player)
 	player.finish_at(finish_marker.global_position)
-	camera.priority = 20
+	camera.priority = CameraConfig.PRIORITY_FINISH

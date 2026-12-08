@@ -14,13 +14,13 @@ extends Resource
 @export var left_offset := Vector3(-1, 0, 0)
 ## Additional right offset to the [member follow_offset] based on movement direction.
 @export var right_offset := Vector3(1, 0, 0)
-## Enable camera follow damping.
-@export var follow_damping := false
 @export_group("Look at")
 ## Enable looking at [Player].
-@export var look_at_enabled := false
+@export var look_at_damping := false
 ## Look at offset.
 @export var look_at_offset := Vector3.ZERO
+## Look at mode.
+@export var look_at_mode := PhantomCamera3D.LookAtMode.NONE
 ## Look at damping.
 @export_range(0, 1, 0.01) var look_at_damping_value := 0.25
 @export_group("Rotation")

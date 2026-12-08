@@ -48,6 +48,14 @@ func fall() -> void:
 	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
 
 
+func freeze() -> void:
+	fsm.change_state(PlayerFreeze)
+
+
+func unfreeze() -> void:
+	fsm.change_state(PlayerAirFall)
+
+
 func _on_player_attack_module_attack_requested() -> void:
 	model.attack()
 	hitbox.enable()

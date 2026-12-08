@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cisy15wku6uda"]
 
 [ext_resource type="Script" uid="uid://betr5mbrvcxuf" path="res://scenes/level/base_level.gd" id="1_ebx1s"]
+[ext_resource type="Script" uid="uid://cb48vopg4vo6c" path="res://scenes/level/level_camera_director/level_camera_director.gd" id="2_t6xnl"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_upopr"]
+[ext_resource type="PackedScene" uid="uid://da5yfx554plaq" path="res://scenes/level/level_start_camera/level_start_camera.tscn" id="3_3ipv6"]
 [ext_resource type="PackedScene" uid="uid://dhwevqilw172s" path="res://scenes/level/common/level_finish/finish_area.tscn" id="3_7xj1c"]
 [ext_resource type="PackedScene" uid="uid://d3jj4chqo1pll" path="res://scenes/level/level_fall_area/fall_area.tscn" id="3_e1fnv"]
 
@@ -12,18 +14,25 @@ script = ExtResource("1_ebx1s")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1856550816]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1863474677]
+[node name="CameraDirector" type="Node" parent="." unique_id=1366490039 node_paths=PackedStringArray("level_sections")]
+script = ExtResource("2_t6xnl")
+level_sections = NodePath("../Sections")
+
+[node name="Camera3D" type="Camera3D" parent="CameraDirector" unique_id=1863474677]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, 2.15)
 top_level = true
 fov = 80.0
 
-[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1074013568]
+[node name="PhantomCameraHost" type="Node" parent="CameraDirector/Camera3D" unique_id=1074013568]
 process_priority = 300
 process_physics_priority = 300
 script = ExtResource("2_upopr")
 interpolation_mode = 2
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="LevelStartCamera" parent="." unique_id=605746209 instance=ExtResource("3_3ipv6")]
+ease_type = 2
+trans_type = 5
 
 [node name="InitialSpawnMarker" type="Marker3D" parent="." unique_id=459658787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

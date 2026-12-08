@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://ceaacb5dy6b65"]
 
 [ext_resource type="Script" uid="uid://dckbum68ypv83" path="res://scenes/level/common/level_camera_section/camera_section.gd" id="1_rtcm7"]
+[ext_resource type="Script" uid="uid://b8ukeah34o7j0" path="res://scenes/level/common/level_camera_section/camera_section_offset_handler.gd" id="2_wk3ui"]
 
 [node name="CameraSection" type="Node3D" unique_id=1997999844]
 script = ExtResource("1_rtcm7")
+
+[node name="CameraSectionOffsetHandler" type="Node" parent="." unique_id=792277964 node_paths=PackedStringArray("camera_section")]
+script = ExtResource("2_wk3ui")
+camera_section = NodePath("..")
