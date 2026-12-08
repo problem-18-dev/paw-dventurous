@@ -1,29 +1,31 @@
-class_name GameSetup
-extends GameState
+class_name GamePlaySetup
+extends GamePlayState
+
+const HUD_UID := "uid://c5krkfgodfymr"
 
 
 func enter(_data := { }) -> void:
 	_load_systems()
-	await _load_level()
-	_connect_level_signals()
-	finished.emit(GameIntro)
+	await _setup_level()
+	_load_hud(HUD_UID)
+	finished.emit(GamePlayIntro)
 
 
 func _load_systems() -> void:
 	# Load persistence data.
 	game.persistence_manager.load_persistence()
 
-	# Reset level data.
 	game.checkpoint_manager.clear()
 	game.crates_manager.clear()
-	var game_persistence := game.persistence_manager.get_persistence()
 
 	# Update GameManager.
+	var game_persistence := game.persistence_manager.get_persistence()
 	GameManager.set_lives(game_persistence.lives)
 	GameManager.set_points(game_persistence.score)
 
 
-func _connect_level_signals() -> void:
-	game.current_level.pickuppable_picked_up.connect(game.pickuppables_manager.handle_pick_up)
-	game.current_level.random_crate_rolled.connect(game.crates_manager.mark_crate_rolled)
-	game.current_level.checkpoint_reached.connect(game.checkpoint_manager.set_data)
+func _setup_level() -> void:
+	var level_to_load := game.persistence_manager.get_persistence().level
+	await _load_level(level_to_load)
+	_prepare_level()
+	_connect_level_signals()

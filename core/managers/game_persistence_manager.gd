@@ -84,7 +84,7 @@ class PersistData:
 		)
 
 		if not level_valid:
-			Log.err("Persisted level is not valid, defaulting.")
+			Log.debug("Persisted level is not valid, defaulting.")
 
 		level = _level if level_valid else LevelConfig.Level.LEVEL_ONE
 
@@ -93,7 +93,7 @@ class PersistData:
 		var lives_valid := _lives >= 0 and _lives < 10000
 
 		if not lives_valid:
-			Log.err("Persisted lives are not valid, defaulting.")
+			Log.debug("Persisted lives are not valid, defaulting.")
 
 		lives = _lives if lives_valid else GameManager.DEFAULT_LIVES
 
@@ -102,6 +102,6 @@ class PersistData:
 		var score_valid := _score >= 0 and _score < 100
 
 		if not score_valid:
-			Log.err("Persisted score is not valid, defaulting.")
+			Log.debug("Persisted score is not valid, defaulting.")
 
 		score = _score if score_valid else GameManager.DEFAULT_POINTS

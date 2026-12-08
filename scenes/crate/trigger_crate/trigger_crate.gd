@@ -16,15 +16,20 @@ var _triggered := false
 @onready var _time_labels: Node3D = $TimeLabels
 
 
+# Triggered crates should not bounce.
+func can_bounce_player() -> bool:
+	return not _triggered
+
+
 func hit() -> void:
-	destroy()
+	attack()
 
 
-func destroy() -> void:
+func attack() -> void:
 	if _triggered:
 		return
 
-	set_deferred("_triggered", true)
+	_triggered = true
 	_mesh_bounce.bounce()
 	_time_labels.hide()
 	triggered.emit()
@@ -35,5 +40,5 @@ func destroy() -> void:
 
 
 func _reset_trigger() -> void:
-	set_deferred("_triggered", false)
+	_triggered = false
 	_time_labels.show()

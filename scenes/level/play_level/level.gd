@@ -1,8 +1,9 @@
 ## Base level class. Maximum playable level width is 5.5m.
-class_name BaseLevel
+class_name Level
 extends Node3D
 
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
+signal crate_destroyed
 signal random_crate_rolled(crate_id: StringName)
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
 signal intro_finished
@@ -60,5 +61,7 @@ func _on_checkpoints_child_entered_tree(checkpoint: LevelCheckpoint) -> void:
 
 
 func _on_crates_child_entered_tree(crate: Crate) -> void:
+	crate.destroyed.connect(crate_destroyed.emit)
+
 	if crate is RandomCrate:
 		crate.rolled.connect(random_crate_rolled.emit, CONNECT_ONE_SHOT)

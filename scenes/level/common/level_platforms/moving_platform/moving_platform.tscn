@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtqy0yvnejolr"]
 
-[ext_resource type="Script" uid="uid://c4ioat0ensieq" path="res://scenes/level/level_platforms/moving_platform/moving_platform.gd" id="1_kvvs2"]
+[ext_resource type="Script" uid="uid://c4ioat0ensieq" path="res://scenes/level/common/level_platforms/moving_platform/moving_platform.gd" id="1_kvvs2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmhhf"]
 albedo_color = Color(0.15703937, 0.098898835, 0.0054348763, 1)

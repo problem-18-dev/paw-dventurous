@@ -26,7 +26,7 @@ func hit() -> void:
 	_roll()
 
 
-func destroy() -> void:
+func attack() -> void:
 	_roll()
 
 
@@ -45,8 +45,7 @@ func _roll() -> void:
 	if _rolling:
 		return
 
-	# Defer trigger boolean to let player bounce first.
-	set_deferred("_rolling", true)
+	_rolling = true
 	_mesh_bounce.bounce()
 	_pickuppable_lottery.roll()
 	rolled.emit(crate_id)
@@ -58,4 +57,4 @@ func _on_pickuppable_lottery_roll_finished(result: PickuppableLotteryEntryResour
 		PickuppableUtils.drop(result.type, spawn_position)
 		dropped.emit(result.type)
 
-	queue_free()
+	_destroy()

@@ -7,13 +7,13 @@
 [ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
 [ext_resource type="PackedScene" uid="uid://cvejobxnu4ug1" path="res://scenes/common/components/behavior/state_machine/state_machine.tscn" id="6_camtn"]
-[ext_resource type="PackedScene" uid="uid://c5krkfgodfymr" path="res://scenes/gui/hud/hud.tscn" id="6_xakte"]
 [ext_resource type="PackedScene" uid="uid://bevruvc3wgcrb" path="res://scenes/common/gui/fade_transition/fade_transition.tscn" id="7_xmhhf"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
-override_level = 3
+skip_intro = true
+override_level = 1
 
 [node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("6_camtn")]
 
@@ -63,9 +63,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
-
-[node name="HUD" parent="HUDLayer/HUDRoot" unique_id=2076257601 instance=ExtResource("6_xakte")]
-layout_mode = 1
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=63318267]
 process_mode = 2

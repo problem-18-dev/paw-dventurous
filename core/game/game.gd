@@ -7,7 +7,8 @@ extends Node
 @export var activate_override := false
 @export var override_level: LevelConfig.Level
 
-var current_level: BaseLevel
+var current_level: Level
+var current_hud: Control
 var player: Player
 
 @onready var level_root: Node3D = %LevelRoot
@@ -32,7 +33,11 @@ func _ready() -> void:
 		activate_override = false
 		skip_intro = false
 
-	fsm.change_state(GameSetup)
+	if activate_override and override_level == LevelConfig.Level.LEVEL_SUMMARY:
+		fsm.change_state(GameFinish, { "fade": GameFinish.NO_FADE })
+		return
+
+	fsm.change_state(GamePlaySetup)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

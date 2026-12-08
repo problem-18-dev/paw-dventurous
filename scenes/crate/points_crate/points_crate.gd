@@ -17,10 +17,10 @@ func hit() -> void:
 	_register_bounce()
 
 
-func destroy() -> void:
+func attack() -> void:
 	var drop_position := to_global(Vector3.UP * _shape.shape.size.y / 2)
 	DebrisParticles.create(drop_position)
-	queue_free()
+	_destroy()
 
 
 func _give_points() -> void:
@@ -33,4 +33,4 @@ func _register_bounce() -> void:
 		_bounces_left -= 1
 		return
 
-	destroy()
+	attack()

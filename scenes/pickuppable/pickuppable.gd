@@ -10,6 +10,7 @@ const FLOAT_DURATION := 5.0
 
 const LAUNCH_SPEED := 1.0
 const LAUNCH_UP_SPEED := 1.5
+const LAUNCH_ENABLE_WAIT_TIME := 0.25
 const LAUNCH_DEFAULT_DIRECTION := Vector3.FORWARD
 const LAUNCH_DEFAULT_ANGLE := TAU
 
@@ -69,6 +70,10 @@ func _launch() -> void:
 	var direction := LAUNCH_DEFAULT_DIRECTION.rotated(Vector3.UP, LAUNCH_DEFAULT_ANGLE * randf())
 	linear_velocity = direction * LAUNCH_SPEED + Vector3.UP * LAUNCH_UP_SPEED
 
+	# Sleeping can sometimes take too long.
+	await get_tree().create_timer(LAUNCH_ENABLE_WAIT_TIME, false, true).timeout
+	_enable()
+
 
 func _enable() -> void:
 	_pickup.enable()
@@ -83,6 +88,7 @@ func _on_pickup_3d_picked_up() -> void:
 func _on_sleeping_state_changed() -> void:
 	if not sleeping:
 		return
+
 	_enable()
 
 

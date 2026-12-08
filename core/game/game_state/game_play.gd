@@ -1,30 +1,28 @@
-class_name GamePlay
-extends GameState
+class_name GamePlayPlay
+extends GamePlayState
 
 
 func enter(_data := { }) -> void:
-	_spawn_player()
+	_load_player()
 
 
-func _spawn_player() -> void:
-	var player := _load_player()
-	player.died.connect(_on_player_died, CONNECT_ONE_SHOT)
+func _load_player() -> void:
+	if game.player:
+		game.player.queue_free()
+		game.player = null
 
+	var checkpoint_data := game.checkpoint_manager.get_data()
+	var spawn_position := checkpoint_data.get_spawn_position() if checkpoint_data \
+			else game.current_level.get_initial_spawn_position()
 
-func _save() -> void:
-	game.persistence_manager.save_persistence(
-		LevelConfig.Level.LEVEL_ONE,
-		GameManager.lives,
-		GameManager.points,
-	)
-
-
-func _reload_level() -> void:
-	await _load_level()
-	_spawn_player()
+	game.player = Player.spawn(spawn_position)
+	game.player.died.connect(_on_player_died, CONNECT_ONE_SHOT)
+	game.player.finished.connect(_on_player_finished, CONNECT_ONE_SHOT)
 
 
 func _on_player_died() -> void:
-	GameManager.take_life()
-	_save()
-	_reload_level()
+	finished.emit(GamePlayDead)
+
+
+func _on_player_finished() -> void:
+	finished.emit(GameFinish)

@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 ## Emitted when the player has died from any cause.
 signal died
+## Emitted when the player has finished when calling [method finish at].
+signal finished
 
 const UID := "uid://coj7g664wteod"
 
@@ -39,6 +41,7 @@ func _ready() -> void:
 
 
 ## Makes player walk towards a certain destination, and enter finish state.
+## Emits [signal finished].
 func finish_at(destination: Vector3) -> void:
 	fsm.change_state(PlayerFinish, { "destination": destination })
 

@@ -10,7 +10,7 @@ extends Node
 @export var input_threshold := 0.6
 @export_group("Offset")
 ## How fast to lerp offset.
-@export var offset_speed := 2.0
+@export var offset_speed := 1.5
 
 var _base_offset := Vector3.ZERO
 var _hold_time_elapsed := 0.0

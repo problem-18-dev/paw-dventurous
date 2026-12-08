@@ -11,8 +11,8 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
+				"dd824bc1-4268-4cd7-aa45-2b5eb294f703",
 				"253e6717-303c-4951-b22c-f9dc34a89a59",
-				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
 				"31f3942b-6671-4bdb-8d09-971bc25a2db8",
@@ -27,7 +27,9 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"6478e45c-d78e-42c3-83d7-0508fa771d44"
+			]
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
@@ -779,6 +781,13 @@
 					"done": true
 				}
 			]
+		},
+		{
+			"uuid": "dd824bc1-4268-4cd7-aa45-2b5eb294f703",
+			"title": "[Bug] Camera starts from end when player isn't available",
+			"description": "Camera should have a fallback startpoint even if the player isn't available yet.\n\nReproduction:\n- Skip intro and wait before spawn\n- Die (player gone for a frame, camera has nowhere to be so it defaults to end).",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
 		}
 	],
 	"layout": {

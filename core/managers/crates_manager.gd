@@ -2,7 +2,13 @@
 class_name CratesManager
 extends Node
 
+var _crates_destroyed := 0
 var _random_crates_rolled: Array[StringName]
+
+
+## Adds to the count of crates destroyed.
+func add_destroyed_crate() -> void:
+	_crates_destroyed += 1
 
 
 ## Marks [RandomCrate] with [param crate_id] as rolled.
@@ -17,4 +23,5 @@ func get_rolled_crates() -> Array[StringName]:
 
 ## Resets rolled random crates.
 func clear() -> void:
+	_crates_destroyed = 0
 	_random_crates_rolled.clear()

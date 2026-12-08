@@ -1,9 +1,9 @@
-class_name GameIntro
-extends GameState
+class_name GamePlayIntro
+extends GamePlayState
 
 
 func enter(_data := { }) -> void:
-	await _introduce_level()
+	_introduce_level()
 
 
 func _introduce_level() -> void:
@@ -12,4 +12,4 @@ func _introduce_level() -> void:
 	if not game.skip_intro:
 		await game.current_level.start_intro()
 
-	finished.emit(GamePlay)
+	finished.emit(GamePlayPlay)

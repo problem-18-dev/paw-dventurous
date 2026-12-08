@@ -25,17 +25,15 @@ func hit() -> void:
 	_trigger()
 
 
-func destroy() -> void:
+func attack() -> void:
 	_explode()
-	queue_free()
 
 
 func _trigger() -> void:
 	if _triggered:
 		return
 
-	# Defer trigger boolean to let player bounce first.
-	set_deferred("_triggered", true)
+	_triggered = true
 	_mesh_bounce.bounce()
 	_trigger_timer.start()
 	_update_explosion_countdown(_time_remaining)
@@ -45,6 +43,7 @@ func _explode() -> void:
 	var explosion_position: Vector3 = Vector3.UP * _shape.shape.size.y / 2
 	explosion_position = to_global(explosion_position)
 	Explosion.create(explosion_position)
+	_destroy()
 
 
 func _update_explosion_countdown(time: float) -> void:
@@ -58,8 +57,8 @@ func _on_trigger_timer_timeout() -> void:
 	_update_explosion_countdown(_time_remaining)
 
 	if _time_remaining <= 0:
-		destroy()
+		_explode()
 
 
 func _on_hurtbox_3d_hit_taken(_hitbox: Hitbox3D) -> void:
-	destroy()
+	_explode()

@@ -1,5 +1,7 @@
 extends Area3D
 
+signal player_arrived
+
 @onready var finish_marker: Marker3D = %FinishMarker
 @onready var camera: PhantomCamera3D = $PhantomCamera3D
 
