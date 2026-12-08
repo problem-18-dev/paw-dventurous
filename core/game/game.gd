@@ -30,6 +30,7 @@ var player: Player
 func _ready() -> void:
 	if not OS.is_debug_build():
 		activate_override = false
+		skip_intro = false
 
 	fsm.change_state(GameSetup)
 
@@ -37,13 +38,3 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
-
-#func _on_player_died() -> void:
-#	GameManager.take_life()
-#	game_persistence_manager.save_persistence(
-#		LevelConfig.Level.LEVEL_ONE,
-#		GameManager.lives,
-#		GameManager.points,
-#	)
-#	await _load_level()
-#	_load_player()
