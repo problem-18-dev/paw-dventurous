@@ -11,7 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"dd824bc1-4268-4cd7-aa45-2b5eb294f703",
 				"253e6717-303c-4951-b22c-f9dc34a89a59",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
@@ -36,6 +35,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"dd824bc1-4268-4cd7-aa45-2b5eb294f703",
 				"f475b591-88eb-4c43-8d32-78fdb3d09c26",
 				"d5212d55-18ca-4092-a3d6-074e4909c64a",
 				"b3be4c85-2180-473e-9693-4103c6b4384a",
@@ -180,7 +180,7 @@
 			"steps": [
 				{
 					"details": "Score display",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Continue to next",

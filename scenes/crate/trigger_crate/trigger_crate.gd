@@ -21,6 +21,10 @@ func can_bounce_player() -> bool:
 	return not _triggered
 
 
+func can_be_destroyed() -> bool:
+	return false
+
+
 func hit() -> void:
 	attack()
 

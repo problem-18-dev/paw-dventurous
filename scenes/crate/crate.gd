@@ -30,8 +30,16 @@ func can_bounce_player() -> bool:
 	return true
 
 
+## Returns [code]true[/code] if the crate can be destroyed.
+func can_be_destroyed() -> bool:
+	return true
+
+
 ## Executes destruction and frees [Crate].
 func _destroy() -> void:
+	if not can_be_destroyed():
+		return
+
 	destroyed.emit()
 	queue_free()
 

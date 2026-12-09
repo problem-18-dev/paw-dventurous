@@ -13,7 +13,7 @@ func _load_player() -> void:
 
 	var checkpoint_data := game.checkpoint_manager.get_data()
 	var spawn_position := checkpoint_data.get_spawn_position() if checkpoint_data \
-			else game.current_level.get_initial_spawn_position()
+			else game.current_level.get_spawn_position()
 
 	game.player = Player.spawn(spawn_position)
 	game.player.died.connect(_on_player_died, CONNECT_ONE_SHOT)

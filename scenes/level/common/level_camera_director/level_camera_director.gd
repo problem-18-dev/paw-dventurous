@@ -3,6 +3,8 @@ extends Node
 
 ## [BaseLevel] Sections node that contains all the camera sections to direct.
 @export var level_sections: Node3D
+## Fallback camera that is always available in case nothing else can be looked at.
+@export var fallback_camera: PhantomCamera3D
 
 var _active_section: CameraSection
 
@@ -12,12 +14,12 @@ func _ready() -> void:
 
 
 func _connect_sections() -> void:
-	for child: CameraSection in level_sections.get_children():
-		if child is not CameraSection:
-			Log.err("Attempting to connect camera section but node is not CameraSection.")
+	for child in level_sections.get_children():
+		if child is CameraSection:
+			child.player_entered.connect(_on_camera_section_player_entered)
 			continue
 
-		child.player_entered.connect(_on_camera_section_player_entered)
+		Log.err("Attempting to connect camera section but node is not CameraSection.")
 
 
 func _on_camera_section_player_entered(player: Player, camera_section: CameraSection) -> void:

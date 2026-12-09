@@ -7,6 +7,5 @@ script = ExtResource("1_equdl")
 forward_offset = Vector3(0, 0, -0.5)
 left_offset = Vector3(0, 0, 0)
 right_offset = Vector3(0, 0, 0)
-follow_damping = true
 rotation_degrees = Vector3(-20, 0, 0)
 metadata/_custom_type_script = "uid://1llh3gchltgf"

@@ -17,10 +17,14 @@ func _save_persistence() -> void:
 
 
 func _restart() -> void:
-	game.crates_manager.clear()
+	await game.fade_transition.fade_out()
+
+	game.crates_manager.reset_destroyable_crate_counts()
 
 	await _load_level(LevelConfig.Level.LEVEL_ONE)
 	_prepare_level()
 	_connect_level_signals()
+
+	game.fade_transition.fade_in()
 
 	finished.emit(GamePlayPlay)

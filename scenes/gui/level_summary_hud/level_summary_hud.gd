@@ -4,5 +4,5 @@ extends Control
 @onready var label: Label = $MarginContainer/Label
 
 
-func set_crates_count(count: int) -> void:
-	label.text = "You got %s crates!" % count
+func set_crate_data(total_crates: int, destroyed_crates: int) -> void:
+	label.text = "You got %s/%s crates!" % [destroyed_crates, total_crates]

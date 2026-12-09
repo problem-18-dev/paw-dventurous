@@ -36,7 +36,7 @@ func replace_with_drop_crate() -> void:
 	drop_crate.drop_crate_data = load(DROP_CRATE_NORMAL_DATA)
 
 	var crates_container: Node3D = get_tree().get_first_node_in_group(&"crates")
-	crates_container.add_child.call_deferred(drop_crate)
+	crates_container.add_child(drop_crate)
 	drop_crate.global_transform = global_transform
 	queue_free()
 

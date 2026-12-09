@@ -11,7 +11,7 @@ signal intro_finished
 const PLAY_AREA_WIDTH := 5.5
 const PLAY_AREA_HEIGHT := 4.0
 
-@onready var _initial_spawn_marker: Marker3D = $InitialSpawnMarker
+@onready var _spawn: Spawn = $Spawn
 @onready var _level_start_camera: LevelStartCamera = $LevelStartCamera
 @onready var _crates: Node3D = $Crates
 
@@ -39,29 +39,56 @@ func start_intro() -> void:
 	intro_finished.emit()
 
 
-## Returns the level's initial spawn position.
-func get_initial_spawn_position() -> Vector3:
-	return _initial_spawn_marker.global_position
+## Returns the level's current spawn position.
+func get_spawn_position() -> Vector3:
+	return _spawn.get_spawn_position()
 
 
-func _on_pickuppables_child_entered_tree(pickuppable: Pickuppable) -> void:
-	if pickuppable is not Pickuppable:
+## Returns count of all destroyable crates.
+func get_destroyable_crates_count() -> int:
+	var count := 0
+	for child in _crates.get_children():
+		if child is not Crate:
+			Log.err("Attempting to count crates but child is not Crate.")
+			continue
+
+		var crate := child as Crate
+
+		if not crate.can_be_destroyed() or crate.is_queued_for_deletion():
+			continue
+
+		count += 1
+
+	return count
+
+
+func _on_pickuppables_child_entered_tree(node: Node) -> void:
+	if node is not Pickuppable:
 		Log.err("[Base Level]", "Child in Pickuppables container is not a Pickuppable.")
 		return
 
+	var pickuppable := node as Pickuppable
 	pickuppable.picked_up.connect(pickuppable_picked_up.emit, CONNECT_ONE_SHOT)
 
 
-func _on_checkpoints_child_entered_tree(checkpoint: LevelCheckpoint) -> void:
-	if checkpoint is not LevelCheckpoint:
+func _on_checkpoints_child_entered_tree(node: Node) -> void:
+	if node is not LevelCheckpoint:
 		Log.err("[Base Level]", "Child in Checkpoints container is not a LevelCheckpoint.")
 		return
 
+	var checkpoint := node as LevelCheckpoint
 	checkpoint.checkpoint_reached.connect(checkpoint_reached.emit, CONNECT_ONE_SHOT)
 
 
-func _on_crates_child_entered_tree(crate: Crate) -> void:
-	crate.destroyed.connect(crate_destroyed.emit)
+func _on_crates_child_entered_tree(node: Node) -> void:
+	if node is not Crate:
+		Log.err("[Base Level]", "Child in Crates container is not a Crate.")
+		return
+
+	var crate := node as Crate
+
+	if crate.can_be_destroyed():
+		crate.destroyed.connect(crate_destroyed.emit)
 
 	if crate is RandomCrate:
 		crate.rolled.connect(random_crate_rolled.emit, CONNECT_ONE_SHOT)

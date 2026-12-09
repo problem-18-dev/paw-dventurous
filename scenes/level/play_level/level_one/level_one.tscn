@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ceaacb5dy6b65" path="res://scenes/level/common/level_camera_section/camera_section.tscn" id="2_wb8nf"]
 [ext_resource type="PackedScene" uid="uid://ccgiun6yxoea3" path="res://scenes/crate/drop_crate/drop_crate.tscn" id="3_4bhsj"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_2741c"]
+[ext_resource type="Resource" uid="uid://d1y120tc58bw6" path="res://resources/camera_resource/spawn_camera_config.tres" id="3_hvj3i"]
 [ext_resource type="Resource" uid="uid://gacut7kyrsn8" path="res://resources/camera_resource/default_camera_config.tres" id="3_kdsd8"]
 [ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="4_3qtrt"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_kdsd8"]
@@ -14,9 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://dtqy0yvnejolr" path="res://scenes/level/common/level_platforms/moving_platform/moving_platform.tscn" id="6_wv8gr"]
 [ext_resource type="PackedScene" uid="uid://bwm3hf7q3p3kk" path="res://scenes/level/common/level_invisible_wall/invisible_wall.tscn" id="6_yqhvu"]
 [ext_resource type="Resource" uid="uid://b0q6tl2du8n5h" path="res://resources/crate/crate_resource/normal_crate.tres" id="8_2741c"]
+[ext_resource type="PackedScene" uid="uid://yoaqx62ckk5p" path="res://scenes/level/common/level_checkpoint/level_checkpoint.tscn" id="9_j2ywo"]
 [ext_resource type="PackedScene" uid="uid://bmvtwked4dgwm" path="res://scenes/obstacle/falling_obstacle/falling_obstacle.tscn" id="12_gcnc5"]
 [ext_resource type="PackedScene" uid="uid://vfvxypvnuxpc" path="res://scenes/crate/trigger_crate/trigger_crate.tscn" id="12_yqhvu"]
 [ext_resource type="PackedScene" uid="uid://0f8gg3x8cdoc" path="res://scenes/obstacle/sweeping_obstacle/sweeping_obstacle.tscn" id="13_okixx"]
+[ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="16_fqfqm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_risx7"]
 
@@ -97,7 +100,7 @@ shadow_enabled = true
 directional_shadow_max_distance = 50.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 6.3, -71.04074)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -3)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("3_kdsd8")
@@ -108,8 +111,9 @@ curve = SubResource("Curve3D_pk0bs")
 [node name="PathFollow3D" parent="LevelStartCamera/Path3D" index="0" unique_id=916712516]
 transform = Transform3D(1, 0, 0, 0, 0.9999991, 0.0013591374, 0, -0.0013591374, 0.9999991, 0, 1.9709815, -2.2157052)
 
-[node name="InitialSpawnMarker" parent="." index="4" unique_id=459658787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2000003, -57.4)
+[node name="Spawn" parent="." index="4" unique_id=1663944582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+camera_preset = ExtResource("3_hvj3i")
 
 [node name="Begin" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_wb8nf")]
 config_resource = ExtResource("3_kdsd8")
@@ -207,6 +211,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/InvisibleWall" index="0" unique_id=490165755]
 shape = SubResource("WorldBoundaryShape3D_wv8gr")
 
+[node name="LevelCheckpoint" parent="Checkpoints" parent_id_path=PackedInt32Array(575789235) index="0" unique_id=2020642077 instance=ExtResource("9_j2ywo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.702e-08, -35.2)
+
 [node name="VerticalMovingPlatform" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="0" unique_id=1617407644 instance=ExtResource("6_wv8gr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.6000001, -16)
 auto_start = false
@@ -280,6 +287,9 @@ drop_crate_data = ExtResource("8_2741c")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, -2.5331974e-07, -13.1)
 retriggerable = true
 trigger_duration = 5.0
+
+[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="15" unique_id=1191868329 instance=ExtResource("16_fqfqm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1920929e-07, -10.3)
 
 [node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1548095246 instance=ExtResource("5_jopyy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0002465397, -12)

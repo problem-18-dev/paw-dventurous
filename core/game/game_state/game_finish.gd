@@ -13,7 +13,8 @@ func enter(data := { }) -> void:
 	if fade_out:
 		await game.fade_transition.fade_out()
 
-	_show_summary()
+	await _show_summary()
+	_show_hud()
 
 	game.fade_transition.fade_in()
 
@@ -21,7 +22,13 @@ func enter(data := { }) -> void:
 func _show_summary() -> void:
 	await _load_summary()
 	_unload_level()
+
+
+func _show_hud() -> void:
 	_load_hud(LEVEL_SUMMARY_HUD_UID)
+	var total_crates := game.crates_manager.get_destroyable_crate_count()
+	var destroyed_crates := game.crates_manager.get_destroyed_crate_count()
+	(game.current_hud as LevelSummaryHUD).set_crate_data(total_crates, destroyed_crates)
 
 
 func _load_summary() -> void:

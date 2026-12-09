@@ -5,9 +5,9 @@ const HUD_UID := "uid://c5krkfgodfymr"
 
 
 func enter(_data := { }) -> void:
+	_load_hud(HUD_UID)
 	_load_systems()
 	await _setup_level()
-	_load_hud(HUD_UID)
 	finished.emit(GamePlayIntro)
 
 
@@ -16,7 +16,8 @@ func _load_systems() -> void:
 	game.persistence_manager.load_persistence()
 
 	game.checkpoint_manager.clear()
-	game.crates_manager.clear()
+	game.crates_manager.reset_destroyable_crate_counts()
+	game.crates_manager.clear_random_crates()
 
 	# Update GameManager.
 	var game_persistence := game.persistence_manager.get_persistence()

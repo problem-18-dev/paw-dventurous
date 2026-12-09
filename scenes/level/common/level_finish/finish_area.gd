@@ -11,6 +11,5 @@ func _ready() -> void:
 
 
 func _on_body_entered(player: Player) -> void:
-	Log.info("Player finished the level!", player)
 	player.finish_at(finish_marker.global_position)
 	camera.priority = CameraConfig.PRIORITY_FINISH
