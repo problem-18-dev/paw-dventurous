@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://boe0k4iupyv76"]
+
+[ext_resource type="Script" uid="uid://cfexe7x564bv5" path="res://scenes/credits/credits.gd" id="1_8n0nl"]
+[ext_resource type="PackedScene" uid="uid://bv0jfd8vuedte" path="res://scenes/player/player_model/player_model.tscn" id="1_dr3ri"]
+
+[sub_resource type="Environment" id="Environment_8n0nl"]
+background_mode = 1
+background_color = Color(0.86182326, 0.6043906, 3.85046e-07, 1)
+background_energy_multiplier = 0.25
+ambient_light_source = 2
+ambient_light_color = Color(0.49813217, 0.4021852, 0.271869, 1)
+glow_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_svpnv"]
+font_size = 32
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.78431374)
+shadow_offset = Vector2(-2, 2)
+
+[sub_resource type="Animation" id="Animation_c8xcy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CreditsLayer/CreditsLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(64, 648)]
+}
+
+[sub_resource type="Animation" id="Animation_8ggla"]
+resource_name = "credits_roll"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CreditsLayer/CreditsLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(64, 648), Vector2(64, -1200)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_huu5m"]
+_data = {
+&"RESET": SubResource("Animation_c8xcy"),
+&"credits_roll": SubResource("Animation_8ggla")
+}
+
+[node name="Credits" type="Node3D" unique_id=1263418315]
+script = ExtResource("1_8n0nl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=597020495]
+environment = SubResource("Environment_8n0nl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=31885254]
+transform = Transform3D(0.9480275, 0.18529527, -0.2586688, -0.08709683, 0.9330127, 0.34914392, 0.306036, -0.3084688, 0.9006603, -2.8000002, 3.7, 6.5000005)
+shadow_enabled = true
+directional_shadow_split_2 = 0.15
+directional_shadow_split_3 = 0.4
+directional_shadow_max_distance = 40.0
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1697848979]
+use_collision = true
+size = Vector3(5.5, 0.2, 5.5)
+
+[node name="Floor2" type="CSGBox3D" parent="." unique_id=1300592860]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -2.8, 2.6000001, 0)
+size = Vector3(5.5, 0.2, 5.5)
+
+[node name="Floor3" type="CSGBox3D" parent="." unique_id=1484521187]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 2.8, 2.6000001, 0)
+size = Vector3(5.5, 0.2, 5.5)
+
+[node name="Floor4" type="CSGBox3D" parent="." unique_id=208315635]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 2.6000001, -2.8)
+size = Vector3(5.5, 0.2, 5.5)
+
+[node name="Floor5" type="CSGBox3D" parent="." unique_id=2124158620]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 0, 4, -0.1)
+size = Vector3(5.5, 0.2, 5.5)
+
+[node name="PlayerModel" parent="." unique_id=46767332 instance=ExtResource("1_dr3ri")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, 0, 1, 4.371139e-08, -1, 0, 1.9106855e-15, 0, 0.100000076, 1.6000001)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=760856743]
+transform = Transform3D(0.48098707, -0.28181455, -0.83019996, 0, 0.9469302, -0.3214391, 0.8767277, 0.15460804, 0.4554612, -0.8278179, 0.40980244, 1.5556126)
+
+[node name="CreditsLayer" type="CanvasLayer" parent="." unique_id=1615943736]
+
+[node name="CreditsLabel" type="Label" parent="CreditsLayer" unique_id=235546000]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 64.0
+offset_top = 324.0
+offset_right = 369.0
+offset_bottom = 1425.0
+grow_vertical = 2
+text = "Rolling credits
+
+Spooky stuff
+
+Oh my god
+
+What is happening
+
+Where am I
+
+What is this
+
+Is that me?
+
+I'm stuck
+
+I cannot move
+
+So
+
+Somebody help me!
+
+Ple-"
+label_settings = SubResource("LabelSettings_svpnv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1472155279]
+libraries/ = SubResource("AnimationLibrary_huu5m")
+autoplay = &"credits_roll"

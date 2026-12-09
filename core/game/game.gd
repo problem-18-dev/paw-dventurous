@@ -1,12 +1,17 @@
 class_name Game
 extends Node
 
+## The order of levels to play.
+@export var levels: Array[LevelConfig.Level]
+@export_group("Debug")
 ## If [code]true[/code], no level introduction is shown.
 @export var skip_intro := false
-@export_group("Debug")
+## If [code]true[/code], override played level to [member override_level].
 @export var activate_override := false
+## Which level to use for override.
 @export var override_level: LevelConfig.Level
 
+var current_level_id: LevelConfig.Level
 var current_level: Level
 var current_hud: Control
 var player: Player
@@ -43,3 +48,15 @@ func _ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
+
+
+## Returns [code]true[/code] if next level exists.
+func has_next_level() -> bool:
+	var current_index := levels.find(current_level_id)
+	return current_index < levels.size() - 1
+
+
+## Returns the next level. Make sure to check with [method has_next_level] first.
+func get_next_level() -> LevelConfig.Level:
+	var current_index := levels.find(current_level_id)
+	return levels[current_index + 1]

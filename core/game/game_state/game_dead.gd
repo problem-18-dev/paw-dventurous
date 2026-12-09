@@ -21,7 +21,7 @@ func _restart() -> void:
 
 	game.crates_manager.reset_destroyable_crate_counts()
 
-	await _load_level(LevelConfig.Level.LEVEL_ONE)
+	await _load_level(game.current_level_id)
 	_prepare_level()
 	_connect_level_signals()
 

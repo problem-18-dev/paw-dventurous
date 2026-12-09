@@ -12,6 +12,7 @@
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
+levels = Array[int]([0])
 skip_intro = true
 override_level = 1
 

@@ -1,7 +1,8 @@
 class_name LevelSummaryHUD
 extends Control
 
-@onready var label: Label = $MarginContainer/Label
+@onready var label: Label = $MarginContainer/VBoxContainer/Label
+@onready var continue_label: Label = $MarginContainer/VBoxContainer/ContinueLabel
 
 
 func set_crate_data(total_crates: int, destroyed_crates: int) -> void:

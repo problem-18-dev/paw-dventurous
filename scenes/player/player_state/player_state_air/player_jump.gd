@@ -1,8 +1,9 @@
 class_name PlayerAirJump
 extends PlayerAir
 
-const JUMP_HEIGHT := 0.8 # Slightly above the height of two crates.
+const JUMP_HEIGHT := 0.75 # Slightly above the height of two crates.
 const JUMP_CUT_MULTIPLIER := 0.7
+
 const WEAK_BOUNCE_FORCE := 0.7
 const STRONG_BOUNCE_FORCE := 1.2
 const VALID_HIT_THRESHOLD := 0.8
@@ -44,6 +45,7 @@ func _check_collisions() -> void:
 			return
 
 
+## Cut velocity to fall down quicker after bumping a crate.
 func _cut_velocity() -> void:
 	# Checks for negative zero in case of a frame or two.
 	if player.velocity.y < 0 or _already_cut_velocity:
@@ -55,4 +57,4 @@ func _cut_velocity() -> void:
 
 func _jump(force_strength: float) -> void:
 	force_strength = clampf(force_strength, WEAK_BOUNCE_FORCE, STRONG_BOUNCE_FORCE)
-	player.velocity.y = sqrt(2 * player.get_gravity().length() * JUMP_HEIGHT * force_strength)
+	player.velocity.y = sqrt(2 * _get_gravity().length() * JUMP_HEIGHT * force_strength)

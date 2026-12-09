@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://dlmvgg0cw8ptb"]
 
-[ext_resource type="Script" uid="uid://dlfhnk4yc1w0v" path="res://scenes/gui/level_summary_hud/level_summary_hud.gd" id="1_o1trq"]
+[ext_resource type="Script" uid="uid://dlfhnk4yc1w0v" path="res://scenes/gui/summary_level_hud/summary_level_hud.gd" id="1_jaks1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tlsxc"]
 font_size = 32
 
-[node name="LevelSummaryHUD" type="Control" unique_id=1848867744]
+[node name="SummaryLevelHUD" type="Control" unique_id=1848867744]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_o1trq")
+script = ExtResource("1_jaks1")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1324381909]
 layout_mode = 1
@@ -26,8 +26,18 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Label" type="Label" parent="MarginContainer" unique_id=1158387094]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1303447043]
+layout_mode = 2
+size_flags_vertical = 24
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1158387094]
 layout_mode = 2
 size_flags_vertical = 8
 text = "Nice! You got 0 crates!"
+label_settings = SubResource("LabelSettings_tlsxc")
+
+[node name="ContinueLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1575557088]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Press to continue"
 label_settings = SubResource("LabelSettings_tlsxc")

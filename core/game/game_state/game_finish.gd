@@ -3,8 +3,12 @@ extends GameState
 
 const NO_FADE := false
 
+const CREDITS_UID := "uid://boe0k4iupyv76"
 const LEVEL_SUMMARY_UID := "uid://bbosawxjvbqhg"
 const LEVEL_SUMMARY_HUD_UID := "uid://dlmvgg0cw8ptb"
+
+var _summary_level: SummaryLevel
+var _allow_input := false
 
 
 func enter(data := { }) -> void:
@@ -19,9 +23,26 @@ func enter(data := { }) -> void:
 	game.fade_transition.fade_in()
 
 
-func _show_summary() -> void:
-	await _load_summary()
-	_unload_level()
+func _unhandled_input(event: InputEvent) -> void:
+	if not _allow_input:
+		return
+
+	if event.is_action_pressed(&"jump"):
+		_continue()
+
+
+func _continue() -> void:
+	await game.fade_transition.fade_out()
+
+	if game.has_next_level():
+		_summary_level.queue_free()
+		_summary_level = null
+
+		game.current_level_id = game.get_next_level()
+		finished.emit(GamePlaySetup)
+		return
+
+	game.get_tree().change_scene_to_file(CREDITS_UID)
 
 
 func _show_hud() -> void:
@@ -31,13 +52,15 @@ func _show_hud() -> void:
 	(game.current_hud as LevelSummaryHUD).set_crate_data(total_crates, destroyed_crates)
 
 
-func _load_summary() -> void:
-	var level_summary: Node3D = load(LEVEL_SUMMARY_UID).instantiate()
-	game.level_root.add_child.call_deferred(level_summary)
+func _show_summary() -> void:
+	# Deferred load of SummaryLevel
+	_summary_level = load(LEVEL_SUMMARY_UID).instantiate()
+	_summary_level.ready_to_continue.connect(_on_ready_to_continue, CONNECT_ONE_SHOT)
+
+	game.level_root.add_child.call_deferred(_summary_level)
 	await game.get_tree().process_frame
 
-
-func _unload_level() -> void:
+	# Clear any existing playable level.
 	if is_instance_valid(game.current_level):
 		game.current_level.queue_free()
 		game.current_level = null
@@ -45,3 +68,7 @@ func _unload_level() -> void:
 	if is_instance_valid(game.player):
 		game.player.queue_free()
 		game.player = null
+
+
+func _on_ready_to_continue() -> void:
+	_allow_input = true

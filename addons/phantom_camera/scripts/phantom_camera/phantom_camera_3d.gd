@@ -2169,7 +2169,6 @@ func get_tween_skip() -> bool:
 func set_priority(value: int) -> void:
 	var new_priority: int = maxi(0, value)
 	if priority == new_priority:
-		push_warning("Newly assigned priority value of " + name + " is identical to current.")
 		return
 	priority = new_priority
 	if not is_node_ready(): return

@@ -26,9 +26,7 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": [
-				"6478e45c-d78e-42c3-83d7-0508fa771d44"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
@@ -36,6 +34,7 @@
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
 				"dd824bc1-4268-4cd7-aa45-2b5eb294f703",
+				"6478e45c-d78e-42c3-83d7-0508fa771d44",
 				"f475b591-88eb-4c43-8d32-78fdb3d09c26",
 				"d5212d55-18ca-4092-a3d6-074e4909c64a",
 				"b3be4c85-2180-473e-9693-4103c6b4384a",
@@ -184,7 +183,7 @@
 				},
 				{
 					"details": "Continue to next",
-					"done": false
+					"done": true
 				}
 			]
 		},

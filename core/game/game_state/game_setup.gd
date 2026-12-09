@@ -26,7 +26,9 @@ func _load_systems() -> void:
 
 
 func _setup_level() -> void:
-	var level_to_load := game.persistence_manager.get_persistence().level
+	var persistence := game.persistence_manager.get_persistence()
+	var level_to_load: LevelConfig.Level
+	level_to_load = persistence.level if is_instance_valid(persistence) else game.levels[0]
 	await _load_level(level_to_load)
 	_prepare_level()
 	_connect_level_signals()

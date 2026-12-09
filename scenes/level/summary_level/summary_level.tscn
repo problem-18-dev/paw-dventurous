@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bbosawxjvbqhg"]
 
+[ext_resource type="Script" uid="uid://cvd1w4pjghpf" path="res://scenes/level/summary_level/summary_level.gd" id="1_jawxp"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_dcp4p"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_lfwne"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_0o11a"]
@@ -7,10 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://bv0jfd8vuedte" path="res://scenes/player/player_model/player_model.tscn" id="6_1s4y2"]
 
 [sub_resource type="Environment" id="Environment_t08bl"]
-background_mode = 1
-background_color = Color(0.09065624, 0.06259572, 0.039198346, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.0253638, 0.0253638, 0.025363795, 1)
+ambient_light_color = Color(0.056291588, 0.056291603, 0.056291595, 1)
+tonemap_mode = 2
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.20423317, 0.16618872, 0.11488841, 1)
+fog_light_energy = 0.5
+adjustment_brightness = 1.09
 
 [sub_resource type="Resource" id="Resource_2132f"]
 script = ExtResource("4_0o11a")
@@ -37,7 +42,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [2.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -49,7 +54,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [1.0]
+"values": [2.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -58,6 +63,18 @@ tracks/2/path = NodePath("GeneralLight:light_energy")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GeneralLight2:light_energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -77,7 +94,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0.0, 1.0]
+"values": [0.0, 2.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -89,7 +106,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.0]
+"values": [0.0, 2.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -103,6 +120,32 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0, 2.0]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GeneralLight2:light_energy")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 2.0]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wuvis"]
 _data = {
@@ -111,6 +154,7 @@ _data = {
 }
 
 [node name="SummaryLevel" type="Node3D" unique_id=94176947]
+script = ExtResource("1_jawxp")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=155351789]
 environment = SubResource("Environment_t08bl")
@@ -195,19 +239,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000001, 0, -0.7)
 
 [node name="PlayerLight" type="SpotLight3D" parent="." unique_id=1228666932]
 transform = Transform3D(1, 0, 0, 0, -0.25881907, 0.9659258, 0, -0.9659258, -0.25881907, -1.8, 2.6000001, -1.3000003)
-light_color = Color(0.67058825, 0.5411765, 0.35686275, 1)
-shadow_enabled = true
+light_color = Color(0.7411765, 0.61960787, 0.45490196, 1)
+light_energy = 2.0
 spot_angle = 16.67
 
 [node name="CratesLight" type="SpotLight3D" parent="." unique_id=1762863465]
 transform = Transform3D(0.43529525, 0.8623724, 0.25851867, 0.30016264, -0.4097397, 0.86140335, 0.84877586, -0.29736716, -0.4372097, 0.30000013, 3, -1.3000002)
-light_color = Color(0.67058825, 0.5411765, 0.35686275, 1)
+light_color = Color(0.7411765, 0.61960787, 0.45490196, 1)
+light_energy = 2.0
 shadow_enabled = true
 spot_angle = 37.939503
 
 [node name="GeneralLight" type="OmniLight3D" parent="." unique_id=202341756]
 transform = Transform3D(0.43529525, 0.8623724, 0.25851864, -0.38792813, -0.07945939, 0.91825813, 0.8124222, -0.50000006, 0.2999502, -0.017697655, 1.9926298, 0.099999845)
-light_color = Color(0.7432592, 0.5173199, 0.32369608, 1)
+light_color = Color(0.7411765, 0.61960787, 0.45490196, 1)
+light_energy = 2.0
+shadow_enabled = true
+omni_range = 4.0
+
+[node name="GeneralLight2" type="OmniLight3D" parent="." unique_id=1175584799]
+transform = Transform3D(0.43529525, 0.8623724, 0.25851864, -0.38792813, -0.07945939, 0.91825813, 0.8124222, -0.50000006, 0.2999502, -2.6176977, 1.9926298, 0.099999845)
+light_color = Color(0.7411765, 0.61960787, 0.45490196, 1)
 light_energy = 2.0
 shadow_enabled = true
 omni_range = 4.0

@@ -2,6 +2,7 @@ class_name PlayerAirFall
 extends PlayerAir
 
 const VALID_BOUNCE_THRESHOLD := 0.5
+const FALL_GRAVITY_MULTIPLIER := 1.5
 
 
 func enter(_data := { }) -> void:
@@ -49,3 +50,8 @@ func _bounce() -> void:
 		return
 
 	finished.emit(PlayerAirJump, { "force": PlayerAirJump.WEAK_BOUNCE_FORCE })
+
+
+func _get_gravity() -> Vector3:
+	var _gravity := player.get_gravity()
+	return Vector3(_gravity.x, _gravity.y * FALL_GRAVITY_MULTIPLIER, _gravity.z)

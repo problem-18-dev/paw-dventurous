@@ -17,6 +17,7 @@ func _load_level(level: LevelConfig.Level) -> void:
 		await game.get_tree().process_frame
 
 	# Load new level.
+	game.current_level_id = level
 	game.current_level = LevelConfig.get_packed_level(level).instantiate()
 	game.level_root.add_child(game.current_level)
 

@@ -14,14 +14,6 @@ func _get_direction() -> Vector2:
 	return Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 
 
-## Applies gravity when [member player] not on floor.
-func _apply_gravity(delta: float) -> void:
-	if player.is_on_floor():
-		return
-
-	player.velocity.y += player.get_gravity().y * delta
-
-
 ## Handles rotation of model based on input.
 func _handle_rotation(weight := 0.25) -> void:
 	var direction := _get_direction()
@@ -31,3 +23,16 @@ func _handle_rotation(weight := 0.25) -> void:
 
 	var angle := Basis.looking_at(Vector3(direction.x, 0, direction.y))
 	player.basis = player.basis.slerp(angle, weight)
+
+
+## Applies gravity when [member player] not on floor.
+func _apply_gravity(delta: float) -> void:
+	if player.is_on_floor():
+		return
+
+	player.velocity.y += _get_gravity().y * delta
+
+
+## Returns the player's gravity, adjust per state.
+func _get_gravity() -> Vector3:
+	return player.get_gravity()
