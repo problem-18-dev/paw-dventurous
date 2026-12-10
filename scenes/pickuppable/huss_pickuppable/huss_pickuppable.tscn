@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://buo66kidrscn5"]
+
+[ext_resource type="PackedScene" uid="uid://3crdtviaomrl" path="res://scenes/pickuppable/pickuppable.tscn" id="1_14myx"]
+[ext_resource type="Script" uid="uid://cf4eojd3h7esh" path="res://scenes/pickuppable/huss_pickuppable/huss_pickuppable.gd" id="2_pl4ux"]
+[ext_resource type="PackedScene" uid="uid://cfjgu7jniagm7" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.tscn" id="3_uec6a"]
+[ext_resource type="PackedScene" uid="uid://cn6omhyx8lpcl" path="res://scenes/common/components/movement/huss_component/huss_component.tscn" id="4_mbbp1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_72a4x"]
+radius = 0.3
+height = 0.6
+
+[node name="HussPickuppable" unique_id=554845804 instance=ExtResource("1_14myx")]
+script = ExtResource("2_pl4ux")
+
+[node name="Hurtbox3D" parent="." index="4" unique_id=433787464 instance=ExtResource("3_uec6a")]
+collision_layer = 8
+is_invincible = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox3D" index="0" unique_id=912965087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("CapsuleShape3D_72a4x")
+
+[node name="HussComponent" parent="." index="5" unique_id=733997993 node_paths=PackedStringArray("target", "tween_target") instance=ExtResource("4_mbbp1")]
+target = NodePath("..")
+tween_target = NodePath("../Model")

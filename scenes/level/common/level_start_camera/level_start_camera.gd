@@ -1,3 +1,4 @@
+@tool
 class_name LevelStartCamera
 extends Node3D
 
@@ -17,13 +18,22 @@ const SPEED := 10.0
 
 
 func _ready() -> void:
+	if not camera_config:
+		return
+
 	_setup_path_follow()
 	_setup_camera()
 
 
+func _get_configuration_warnings() -> PackedStringArray:
+	if not camera_config:
+		return ["No camera preset assigned."]
+	return []
+
+
 ## Returns [code]true[/code] if path exists with more than 1 point.
 func is_valid() -> bool:
-	return is_instance_valid(path.curve) and path.curve.point_count > 1
+	return camera_config and is_instance_valid(path.curve) and path.curve.point_count > 1
 
 
 ## Tweens the camera from 1.0 to 0.0 of [member path]. Emits [signal finished] when done.

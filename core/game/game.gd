@@ -30,6 +30,7 @@ var player: Player
 @onready var persistence_manager: GamePersistenceManager = %GamePersistenceManager
 @onready var crates_manager: CratesManager = %CratesManager
 @onready var checkpoint_manager: CheckpointManager = %CheckpointManager
+@onready var claim_manager: ClaimManager = %ClaimManager
 @onready var fsm: StateMachine = $StateMachine
 
 
@@ -50,7 +51,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_tree().quit()
 
 
-## Returns [code]true[/code] if next level exists.
+## Returns [code]true[/code] if there's a level after the current one
 func has_next_level() -> bool:
 	var current_index := levels.find(current_level_id)
 	return current_index < levels.size() - 1
@@ -59,4 +60,4 @@ func has_next_level() -> bool:
 ## Returns the next level. Make sure to check with [method has_next_level] first.
 func get_next_level() -> LevelConfig.Level:
 	var current_index := levels.find(current_level_id)
-	return levels[current_index + 1]
+	return levels.get(current_index + 1)

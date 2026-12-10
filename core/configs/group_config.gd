@@ -5,3 +5,4 @@ extends Object
 
 const PLAYER := &"player"
 const CRATE := &"crate"
+const CLAIM := &"claim"

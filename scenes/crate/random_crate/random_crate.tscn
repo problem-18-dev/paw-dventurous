@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dllyye4c4qn5e" path="res://scenes/crate/random_crate/lottery_spinner/pickuppable_lottery.tscn" id="5_w5ypw"]
 [ext_resource type="Texture2D" uid="uid://bolegej480752" path="res://icon.svg" id="6_jvap7"]
 [ext_resource type="PackedScene" uid="uid://cap0u7c5sc3h7" path="res://scenes/common/components/effect/mesh_bounce/mesh_bounce.tscn" id="10_m5har"]
+[ext_resource type="PackedScene" uid="uid://f2r2vmavvu3v" path="res://scenes/common/components/behavior/claim_component/claim_component.tscn" id="11_3p1vn"]
 
 [sub_resource type="Curve" id="Curve_w5ypw"]
 _data = [Vector2(0, 0.099999994), 0.0, 0.0, 0, 0, Vector2(0.83, 0.42), 0.9727539, 0.9727539, 0, 0, Vector2(1, 1), 5.0565267, 0.0, 0, 0]
@@ -81,4 +82,7 @@ texture = ExtResource("6_jvap7")
 [node name="MeshBounce" parent="." index="4" unique_id=2129359367 node_paths=PackedStringArray("target") instance=ExtResource("10_m5har")]
 target = NodePath("../Mesh")
 
+[node name="ClaimComponent" parent="." index="5" unique_id=206248230 instance=ExtResource("11_3p1vn")]
+
 [connection signal="roll_finished" from="PickuppableLottery" to="." method="_on_pickuppable_lottery_roll_finished"]
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

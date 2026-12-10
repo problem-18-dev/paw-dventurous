@@ -7,7 +7,8 @@ enum Type {
 	LIFE,
 }
 
-const SCENE_UID := "uid://w3m1dk4pk1lm"
+const BASE_PICKUPPABLE_UID := "uid://3crdtviaomrl"
+const HUSS_PICKUPPABLE_UID := "uid://buo66kidrscn5"
 
 const PICKUPPABLE_UIDS := {
 	Type.DOG_TREAT: "uid://cwu5imt73klx3",

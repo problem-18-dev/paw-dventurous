@@ -8,4 +8,5 @@ script = ExtResource("1_8nsux")
 type = 1
 name = &"Tennis ball"
 model = ExtResource("1_v662p")
+is_special = true
 metadata/_custom_type_script = "uid://diq83naydi7d3"

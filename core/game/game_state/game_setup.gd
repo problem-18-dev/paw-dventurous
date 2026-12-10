@@ -15,14 +15,25 @@ func _load_systems() -> void:
 	# Load persistence data.
 	game.persistence_manager.load_persistence()
 
+	game.claim_manager.clear()
 	game.checkpoint_manager.clear()
 	game.crates_manager.reset_destroyable_crate_counts()
-	game.crates_manager.clear_random_crates()
 
 	# Update GameManager.
 	var game_persistence := game.persistence_manager.get_persistence()
-	GameManager.set_lives(game_persistence.lives)
-	GameManager.set_points(game_persistence.score)
+	var lives := game_persistence.lives if game_persistence else DefaultsConfig.DEFAULT_LIVES
+	var score := game_persistence.score if game_persistence else DefaultsConfig.DEFAULT_SCORE
+	GameManager.set_lives(lives)
+	GameManager.set_points(score)
+
+	if not is_instance_valid(game_persistence):
+		return
+
+	# Update ClaimManager.
+	var claimed_pickuppables := game_persistence.pickuppables
+	var claimed_crates := game_persistence.crates
+	game.claim_manager.set_category_claims(claimed_pickuppables, ClaimConfig.Category.PICKUPPABLE)
+	game.claim_manager.set_category_claims(claimed_crates, ClaimConfig.Category.CRATE)
 
 
 func _setup_level() -> void:

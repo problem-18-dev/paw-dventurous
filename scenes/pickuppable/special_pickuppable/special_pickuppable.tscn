@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://corcgafbqd22v"]
+
+[ext_resource type="PackedScene" uid="uid://3crdtviaomrl" path="res://scenes/pickuppable/pickuppable.tscn" id="1_kkqna"]
+[ext_resource type="Script" uid="uid://u7iafxygce1i" path="res://scenes/pickuppable/special_pickuppable/special_pickuppable.gd" id="2_g2nfy"]
+[ext_resource type="PackedScene" uid="uid://f2r2vmavvu3v" path="res://scenes/common/components/behavior/claim_component/claim_component.tscn" id="3_8ng6f"]
+
+[node name="SpecialPickuppable" unique_id=554845804 instance=ExtResource("1_kkqna")]
+script = ExtResource("2_g2nfy")
+
+[node name="Pickup3D" parent="." index="3" unique_id=27983292]
+monitoring = true
+
+[node name="ClaimComponent" parent="." index="4" unique_id=206248230 instance=ExtResource("3_8ng6f")]
+category = 1
+
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

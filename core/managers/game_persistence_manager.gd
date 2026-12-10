@@ -7,9 +7,10 @@ const GAME_PERSISTENCE_FILE_PATH := &"user://game_persistence.cfg"
 const LEVEL_KEY := &"level"
 const LIVES_KEY := &"lives"
 const SCORE_KEY := &"score"
-const GAME_SECTION := &"Game"
+const PICKUPPABLES_KEY := &"pickuppables"
+const CRATES_KEY := &"crates"
+const GAME_SECTION := &"game"
 
-var _config := ConfigFile.new()
 var _persistence_data: PersistData
 
 
@@ -29,37 +30,62 @@ static func clear_persistence() -> void:
 
 
 ## Saves game persistence data.
-func save_persistence(level: LevelConfig.Level, lives: int, score: int) -> void:
-	_config.set_value(GAME_SECTION, LEVEL_KEY, level)
-	_config.set_value(GAME_SECTION, LIVES_KEY, lives)
-	_config.set_value(GAME_SECTION, SCORE_KEY, score)
-	var persisted := _config.save(GAME_PERSISTENCE_FILE_PATH)
+func save_persistence(
+	level: LevelConfig.Level,
+	lives: int,
+	score: int,
+	claim: Dictionary[ClaimConfig.Category, ClaimManager.ClaimList] = { },
+) -> void:
+	var config := ConfigFile.new()
+	config.set_value(GAME_SECTION, LIVES_KEY, lives)
+	config.set_value(GAME_SECTION, SCORE_KEY, score)
+	config.set_value(GAME_SECTION, LEVEL_KEY, level)
+
+	var pickuppables: Array[NodePath]
+	if claim.has(ClaimConfig.Category.PICKUPPABLE):
+		pickuppables = claim.get(ClaimConfig.Category.PICKUPPABLE).claims
+		config.set_value(GAME_SECTION, PICKUPPABLES_KEY, pickuppables)
+
+	var crates: Array[NodePath]
+	if claim.has(ClaimConfig.Category.CRATE):
+		crates = claim.get(ClaimConfig.Category.CRATE).claims
+		config.set_value(GAME_SECTION, CRATES_KEY, crates)
+
+	var persisted := config.save(GAME_PERSISTENCE_FILE_PATH)
 
 	if persisted != OK:
 		Log.err("Saving persistence failed.")
 		return
 
-	_persistence_data = PersistData.new(level, lives, score)
+	_persistence_data = PersistData.new(level, lives, score, pickuppables, crates)
 
 
 ## Loads game persistence data.
 func load_persistence() -> void:
-	var loaded := _config.load(GAME_PERSISTENCE_FILE_PATH)
+	var config := ConfigFile.new()
+	var loaded := config.load(GAME_PERSISTENCE_FILE_PATH)
 
 	if loaded != OK:
 		Log.info("No persistence file found.")
-		save_persistence(
-			LevelConfig.Level.LEVEL_ONE,
-			GameManager.DEFAULT_LIVES,
-			GameManager.DEFAULT_POINTS,
-		)
 		return
 
-	var level: LevelConfig.Level = _config.get_value(GAME_SECTION, LEVEL_KEY)
-	var lives: int = _config.get_value(GAME_SECTION, LIVES_KEY)
-	var score: int = _config.get_value(GAME_SECTION, SCORE_KEY)
+	var level: LevelConfig.Level = config.get_value(
+		GAME_SECTION,
+		LEVEL_KEY,
+		DefaultsConfig.DEFAULT_LEVEL,
+	)
+	var lives: int = config.get_value(GAME_SECTION, LIVES_KEY, DefaultsConfig.DEFAULT_LIVES)
+	var score: int = config.get_value(GAME_SECTION, SCORE_KEY, DefaultsConfig.DEFAULT_SCORE)
 
-	_persistence_data = PersistData.new(level, lives, score)
+	var pickuppables: Array[NodePath]
+	if config.has_section_key(GAME_SECTION, PICKUPPABLES_KEY):
+		pickuppables = config.get_value(GAME_SECTION, PICKUPPABLES_KEY, [] as Array[NodePath])
+
+	var crates: Array[NodePath]
+	if config.has_section_key(GAME_SECTION, CRATES_KEY):
+		crates = config.get_value(GAME_SECTION, CRATES_KEY, [] as Array[NodePath])
+
+	_persistence_data = PersistData.new(level, lives, score, pickuppables, crates)
 
 
 func get_persistence() -> PersistData:
@@ -70,17 +96,27 @@ class PersistData:
 	var level: LevelConfig.Level
 	var lives: int
 	var score: int
+	var pickuppables: Array[NodePath]
+	var crates: Array[NodePath]
 
 
-	func _init(_level: LevelConfig.Level, _lives: int, _score: int) -> void:
-		set_level(_level)
-		set_lives(_lives)
-		set_score(_score)
+	func _init(
+		_level: LevelConfig.Level,
+		_lives: int,
+		_score: int,
+		_pickuppables: Array[NodePath],
+		_crates: Array[NodePath],
+	) -> void:
+		_set_level(_level)
+		_set_lives(_lives)
+		_set_score(_score)
+		_set_pickuppables(_pickuppables)
+		_set_crates(_crates)
 
 
-	func set_level(_level: LevelConfig.Level) -> void:
+	func _set_level(_level: LevelConfig.Level) -> void:
 		var level_valid := (
-			level is LevelConfig.Level and _level >= 0 and _level < LevelConfig.Level.size()
+			_level is LevelConfig.Level and _level >= 0 and _level < LevelConfig.Level.size()
 		)
 
 		if not level_valid:
@@ -89,19 +125,27 @@ class PersistData:
 		level = _level if level_valid else LevelConfig.Level.LEVEL_ONE
 
 
-	func set_lives(_lives: int) -> void:
+	func _set_lives(_lives: int) -> void:
 		var lives_valid := _lives >= 0 and _lives < 10000
 
 		if not lives_valid:
 			Log.debug("Persisted lives are not valid, defaulting.")
 
-		lives = _lives if lives_valid else GameManager.DEFAULT_LIVES
+		lives = _lives if lives_valid else DefaultsConfig.DEFAULT_LIVES
 
 
-	func set_score(_score: int) -> void:
+	func _set_score(_score: int) -> void:
 		var score_valid := _score >= 0 and _score < 100
 
 		if not score_valid:
 			Log.debug("Persisted score is not valid, defaulting.")
 
-		score = _score if score_valid else GameManager.DEFAULT_POINTS
+		score = _score if score_valid else DefaultsConfig.DEFAULT_SCORE
+
+
+	func _set_pickuppables(_pickuppables: Array[NodePath]) -> void:
+		pickuppables = _pickuppables
+
+
+	func _set_crates(_crates: Array[NodePath]) -> void:
+		crates = _crates

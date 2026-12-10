@@ -3,8 +3,6 @@ extends Node
 
 ## [BaseLevel] Sections node that contains all the camera sections to direct.
 @export var level_sections: Node3D
-## Fallback camera that is always available in case nothing else can be looked at.
-@export var fallback_camera: PhantomCamera3D
 
 var _active_section: CameraSection
 

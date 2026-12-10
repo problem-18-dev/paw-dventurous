@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://f2r2vmavvu3v"]
+
+[ext_resource type="Script" uid="uid://d3b0hfipvgxdb" path="res://scenes/common/components/behavior/claim_component/claim_component.gd" id="1_u0anv"]
+
+[node name="ClaimComponent" type="Node" unique_id=206248230]
+script = ExtResource("1_u0anv")

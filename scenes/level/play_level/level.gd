@@ -2,11 +2,11 @@
 class_name Level
 extends Node3D
 
+signal intro_finished
+signal claimed(id: NodePath, category: ClaimConfig.Category)
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal crate_destroyed
-signal random_crate_rolled(crate_id: StringName)
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
-signal intro_finished
 
 const PLAY_AREA_WIDTH := 5.5
 const PLAY_AREA_HEIGHT := 4.0
@@ -16,15 +16,19 @@ const PLAY_AREA_HEIGHT := 4.0
 @onready var _crates: Node3D = $Crates
 
 
-## Replaces all random crates which id is in the given array [param rolled_random_crates]
-## with a normal [DropCrate].[br][br]
-## [b]Make sure to do this after the level's been instantiated.[/b]
-func replace_random_crates(rolled_random_crates: Array[StringName]) -> void:
-	for crate: RandomCrate in _crates.find_children("*", "RandomCrate"):
-		if not rolled_random_crates.has(crate.crate_id):
-			continue
+func _ready() -> void:
+	_connect_claims()
 
-		crate.replace_with_drop_crate()
+
+## Calls every [ClaimComponent] in the [Level] and checks existing claim.
+func handle_claimed(claimed_data: Dictionary[ClaimConfig.Category, ClaimManager.ClaimList]) -> void:
+	for node: ClaimComponent in get_tree().get_nodes_in_group(GroupConfig.CLAIM):
+		var claim_component := node as ClaimComponent
+
+		for category: ClaimConfig.Category in claimed_data:
+			var claims: Array[NodePath] = claimed_data[category].claims
+			for node_path in claims:
+				claim_component.check_already_claimed(node_path, category)
 
 
 ## Starts the level's start camera tween (from end to spawn of level).
@@ -62,6 +66,16 @@ func get_destroyable_crates_count() -> int:
 	return count
 
 
+func _connect_claims() -> void:
+	# Getting parent will always result in the path starting from the level's name/
+	var parent: Node = get_parent()
+
+	for claim_component: ClaimComponent in get_tree().get_nodes_in_group(GroupConfig.CLAIM):
+		var node_path := parent.get_path_to(claim_component)
+		claim_component.set_id(node_path)
+		claim_component.claimed.connect(claimed.emit, CONNECT_ONE_SHOT)
+
+
 func _on_pickuppables_child_entered_tree(node: Node) -> void:
 	if node is not Pickuppable:
 		Log.err("[Base Level]", "Child in Pickuppables container is not a Pickuppable.")
@@ -87,8 +101,7 @@ func _on_crates_child_entered_tree(node: Node) -> void:
 
 	var crate := node as Crate
 
-	if crate.can_be_destroyed():
-		crate.destroyed.connect(crate_destroyed.emit)
+	if not crate.can_be_destroyed():
+		return
 
-	if crate is RandomCrate:
-		crate.rolled.connect(random_crate_rolled.emit, CONNECT_ONE_SHOT)
+	crate.destroyed.connect(crate_destroyed.emit)

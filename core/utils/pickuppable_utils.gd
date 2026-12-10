@@ -2,7 +2,7 @@ class_name PickuppableUtils
 extends Object
 
 
-static func drop(type: PickuppableConfig.Type, at: Vector3) -> Pickuppable:
+static func drop(type: PickuppableConfig.Type, at: Vector3) -> HussPickuppable:
 	return create(type, at, true)
 
 
@@ -10,8 +10,8 @@ static func drop(type: PickuppableConfig.Type, at: Vector3) -> Pickuppable:
 ## [param type] defines what to spawn, [param at] defines the global position,
 ## [param launch] defines whether to give it quick invincibility
 ## and a launch (like from a crate).
-static func create(type: PickuppableConfig.Type, at: Vector3, launch := false) -> Pickuppable:
-	var instance: Pickuppable = load(PickuppableConfig.SCENE_UID).instantiate()
+static func create(type: PickuppableConfig.Type, at: Vector3, launch := false) -> HussPickuppable:
+	var instance: HussPickuppable = load(PickuppableConfig.HUSS_PICKUPPABLE_UID).instantiate()
 	instance.data = PickuppableConfig.get_pickuppable_data(type)
 	instance.launch_on_ready = launch
 

@@ -7,12 +7,13 @@
 [ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
 [ext_resource type="PackedScene" uid="uid://1ixh5mraqk5g" path="res://scenes/common/gui/debug_overlay/debug_overlay.tscn" id="4_slpoq"]
 [ext_resource type="PackedScene" uid="uid://cvejobxnu4ug1" path="res://scenes/common/components/behavior/state_machine/state_machine.tscn" id="6_camtn"]
+[ext_resource type="Script" uid="uid://dbbvwx80ly17h" path="res://core/managers/claim_manager.gd" id="7_camtn"]
 [ext_resource type="PackedScene" uid="uid://bevruvc3wgcrb" path="res://scenes/common/gui/fade_transition/fade_transition.tscn" id="7_xmhhf"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
 script = ExtResource("1_23swt")
-levels = Array[int]([0])
+levels = Array[int]([0, 1])
 skip_intro = true
 override_level = 1
 
@@ -36,6 +37,10 @@ script = ExtResource("4_00x87")
 [node name="CheckpointManager" type="Node" parent="Systems" unique_id=823739515]
 unique_name_in_owner = true
 script = ExtResource("3_risx7")
+
+[node name="ClaimManager" type="Node" parent="Systems" unique_id=1187106757]
+unique_name_in_owner = true
+script = ExtResource("7_camtn")
 
 [node name="World" type="Node3D" parent="." unique_id=1825393418]
 process_mode = 1

@@ -9,9 +9,11 @@ signal points_changed(new_points: int)
 
 const DEFAULT_LIVES := 3
 const DEFAULT_POINTS := 0
+const DEFAULT_TENNIS_BALLS := 0
 
-var lives := 5
-var points := 99
+var lives := DEFAULT_LIVES
+var points := DEFAULT_POINTS
+var tennis_balls := DEFAULT_TENNIS_BALLS
 
 
 func set_lives(new_lives: int) -> void:

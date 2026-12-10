@@ -13,12 +13,15 @@ var _allow_input := false
 
 func enter(data := { }) -> void:
 	var fade_out: bool = data.get("fade", true)
-
 	if fade_out:
 		await game.fade_transition.fade_out()
 
 	await _show_summary()
 	_show_hud()
+
+	# Only save next level if one exists, otherwise the game is over and we save the last level.
+	var level_to_save := game.get_next_level() if game.has_next_level() else game.current_level_id
+	_save_persistence(level_to_save)
 
 	game.fade_transition.fade_in()
 
@@ -42,6 +45,7 @@ func _continue() -> void:
 		finished.emit(GamePlaySetup)
 		return
 
+	GamePersistenceManager.clear_persistence()
 	game.get_tree().change_scene_to_file(CREDITS_UID)
 
 
