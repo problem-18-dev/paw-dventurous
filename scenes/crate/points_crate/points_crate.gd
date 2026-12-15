@@ -4,7 +4,7 @@ extends Crate
 
 ## How many times to bounce before destruction. Remember that it's always one more than given.
 @export var bounces := 4
-@export var points_per_bounce := 2
+@export var score_per_bounce := 2
 
 var _bounces_left := bounces
 
@@ -13,7 +13,7 @@ var _bounces_left := bounces
 
 
 func hit() -> void:
-	_give_points()
+	_give_score()
 	_register_bounce()
 
 
@@ -23,8 +23,8 @@ func attack() -> void:
 	_destroy()
 
 
-func _give_points() -> void:
-	GameManager.add_points(points_per_bounce)
+func _give_score() -> void:
+	GameManager.add_score(score_per_bounce)
 
 
 func _register_bounce() -> void:

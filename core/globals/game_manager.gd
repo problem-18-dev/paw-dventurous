@@ -4,16 +4,11 @@ extends Node
 signal lives_changed(new_lives: int)
 ## Emitted when the lives have run out.
 signal lives_expired
-## Emitted when the total amount of points has changed.
-signal points_changed(new_points: int)
+## Emitted when the total amount of score has changed.
+signal score_changed(new_score: int)
 
-const DEFAULT_LIVES := 3
-const DEFAULT_POINTS := 0
-const DEFAULT_TENNIS_BALLS := 0
-
-var lives := DEFAULT_LIVES
-var points := DEFAULT_POINTS
-var tennis_balls := DEFAULT_TENNIS_BALLS
+var lives := DefaultsConfig.DEFAULT_LIVES
+var score := DefaultsConfig.DEFAULT_SCORE
 
 
 func set_lives(new_lives: int) -> void:
@@ -34,16 +29,16 @@ func take_life() -> void:
 		lives_expired.emit()
 
 
-func set_points(new_points: int) -> void:
-	points = new_points
-	points_changed.emit(points)
+func set_score(new_score: int) -> void:
+	score = new_score
+	score_changed.emit(score)
 
 
-func add_points(amount := 1) -> void:
-	points += amount
+func add_score(amount := 1) -> void:
+	score += amount
 
-	if points >= 100:
-		points = 0
+	if score >= 100:
+		score = 0
 		add_life()
 
-	points_changed.emit(points)
+	score_changed.emit(score)

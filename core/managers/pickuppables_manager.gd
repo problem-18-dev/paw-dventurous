@@ -7,4 +7,4 @@ func handle_pick_up(type: PickuppableConfig.Type) -> void:
 		PickuppableConfig.Type.LIFE:
 			GameManager.add_life()
 		PickuppableConfig.Type.DOG_TREAT:
-			GameManager.add_points()
+			GameManager.add_score()

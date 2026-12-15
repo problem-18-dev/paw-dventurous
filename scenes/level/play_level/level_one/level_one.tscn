@@ -113,6 +113,9 @@ curve = SubResource("Curve3D_pk0bs")
 [node name="PathFollow3D" parent="LevelStartCamera/Path3D" index="0" unique_id=916712516]
 transform = Transform3D(1, 0, 0, 0, 0.9999991, 0.0013591374, 0, -0.0013591374, 0.9999991, 0, 1.9709815, -2.2157052)
 
+[node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
+transform = Transform3D(1, 0, 0, 0, 0.9423421, 0.3431703, 0, -0.3431703, 0.9423421, 0, 0, 0)
+
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.799796e-07, -5.0000057)
 camera_preset = ExtResource("3_hvj3i")
@@ -296,10 +299,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.3841858e-07, -6.5)
 
 [node name="SpecialPickuppable" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=554845804 instance=ExtResource("17_oi112")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07470369, -9.2)
+axis_lock_angular_x = false
+axis_lock_angular_y = false
+axis_lock_angular_z = false
 data = ExtResource("18_ujjkk")
 
 [node name="SpecialPickuppable2" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="1" unique_id=1542006024 instance=ExtResource("17_oi112")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07470369, -10)
+axis_lock_angular_x = false
+axis_lock_angular_y = false
+axis_lock_angular_z = false
 data = ExtResource("18_ujjkk")
 
 [node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1548095246 instance=ExtResource("5_jopyy")]

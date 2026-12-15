@@ -1,7 +1,7 @@
 class_name PlayerWalk
 extends PlayerState
 
-const SPEED := 3.25
+const SPEED := 2.75
 const ACCELERATION := SPEED / 0.15
 const DECELERATION := SPEED / 0.1
 

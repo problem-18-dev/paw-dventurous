@@ -24,7 +24,7 @@ func _load_systems() -> void:
 	var lives := game_persistence.lives if game_persistence else DefaultsConfig.DEFAULT_LIVES
 	var score := game_persistence.score if game_persistence else DefaultsConfig.DEFAULT_SCORE
 	GameManager.set_lives(lives)
-	GameManager.set_points(score)
+	GameManager.set_score(score)
 
 	if not is_instance_valid(game_persistence):
 		return
@@ -40,6 +40,10 @@ func _setup_level() -> void:
 	var persistence := game.persistence_manager.get_persistence()
 	var level_to_load: LevelConfig.Level
 	level_to_load = persistence.level if is_instance_valid(persistence) else game.levels[0]
+
+	if game.activate_override:
+		level_to_load = game.override_level
+
 	await _load_level(level_to_load)
 	_prepare_level()
 	_connect_level_signals()

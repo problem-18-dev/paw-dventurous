@@ -42,17 +42,16 @@ environment = SubResource("Environment_fsmg5")
 [node name="Sun" parent="." index="1" unique_id=1856550816]
 transform = Transform3D(1, 0, 0, 0, 0.62742764, 0.7786749, 0, -0.7786749, 0.62742764, 0, 1.9052322, 0)
 
-[node name="Camera3D" parent="." index="2" unique_id=1863474677]
+[node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, -13.489231)
-fov = 80.0
-
-[node name="InitialSpawnMarker" parent="." index="3" unique_id=459658787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.3000002)
 
 [node name="CameraSection" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_sun5w")]
 config_resource = ExtResource("3_s0n7e")
 
 [node name="Area3D" type="Area3D" parent="Sections/CameraSection" index="0" unique_id=894407632]
+collision_layer = 0
+input_ray_pickable = false
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/CameraSection/Area3D" index="0" unique_id=1261725465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5500002)
@@ -61,10 +60,14 @@ shape = SubResource("BoxShape3D_s0n7e")
 [node name="Path3D" type="Path3D" parent="Sections/CameraSection" index="1" unique_id=72194935]
 curve = SubResource("Curve3D_7ikt1")
 
-[node name="PhantomCamera3D" type="Node3D" parent="Sections/CameraSection" index="2" unique_id=933032505]
+[node name="PhantomCamera3D" type="Node3D" parent="Sections/CameraSection" index="2" unique_id=933032505 node_paths=PackedStringArray("follow_path")]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
 script = ExtResource("2_bmbck")
+follow_mode = 4
+follow_path = NodePath("../Path3D")
 tween_resource = SubResource("Resource_ijmvd")
 tween_on_load = false
+follow_offset = Vector3(0, 0, 2)
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="0" unique_id=2020700304]
@@ -91,5 +94,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.125, 0)
 [node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="4" unique_id=1637156297 instance=ExtResource("11_ijmvd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.100000024, 0.12499993, 1.3000001)
 
-[node name="FinishArea" parent="." index="11" unique_id=1430603686]
+[node name="FinishArea" parent="." index="13" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.639232)

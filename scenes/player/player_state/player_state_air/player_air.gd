@@ -2,7 +2,7 @@
 class_name PlayerAir
 extends PlayerState
 
-const SPEED := 3.25
+const SPEED := 2.75
 const ACCELERATION := SPEED / 0.4
 const DECELERATION := SPEED / 0.35
 

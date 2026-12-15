@@ -7,7 +7,6 @@ enum Type {
 	LIFE,
 }
 
-const BASE_PICKUPPABLE_UID := "uid://3crdtviaomrl"
 const HUSS_PICKUPPABLE_UID := "uid://buo66kidrscn5"
 
 const PICKUPPABLE_UIDS := {

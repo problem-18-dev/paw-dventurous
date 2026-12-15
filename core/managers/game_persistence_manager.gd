@@ -66,6 +66,7 @@ func load_persistence() -> void:
 	var loaded := config.load(GAME_PERSISTENCE_FILE_PATH)
 
 	if loaded != OK:
+		_persistence_data = null
 		Log.info("No persistence file found.")
 		return
 
@@ -77,13 +78,15 @@ func load_persistence() -> void:
 	var lives: int = config.get_value(GAME_SECTION, LIVES_KEY, DefaultsConfig.DEFAULT_LIVES)
 	var score: int = config.get_value(GAME_SECTION, SCORE_KEY, DefaultsConfig.DEFAULT_SCORE)
 
-	var pickuppables: Array[NodePath]
+	var pickuppables: Array[NodePath] = []
 	if config.has_section_key(GAME_SECTION, PICKUPPABLES_KEY):
-		pickuppables = config.get_value(GAME_SECTION, PICKUPPABLES_KEY, [] as Array[NodePath])
+		for p: NodePath in config.get_value(GAME_SECTION, PICKUPPABLES_KEY, []):
+			pickuppables.append(p)
 
-	var crates: Array[NodePath]
+	var crates: Array[NodePath] = []
 	if config.has_section_key(GAME_SECTION, CRATES_KEY):
-		crates = config.get_value(GAME_SECTION, CRATES_KEY, [] as Array[NodePath])
+		for p: NodePath in config.get_value(GAME_SECTION, CRATES_KEY, []):
+			crates.append(p)
 
 	_persistence_data = PersistData.new(level, lives, score, pickuppables, crates)
 

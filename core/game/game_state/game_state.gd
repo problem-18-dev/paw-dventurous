@@ -35,6 +35,6 @@ func _save_persistence(level: LevelConfig.Level) -> void:
 	game.persistence_manager.save_persistence(
 		level,
 		GameManager.lives,
-		GameManager.points,
+		GameManager.score,
 		game.claim_manager.get_claimed(),
 	)

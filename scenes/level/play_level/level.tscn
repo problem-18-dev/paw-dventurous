@@ -56,5 +56,4 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [connection signal="child_entered_tree" from="Checkpoints" to="." method="_on_checkpoints_child_entered_tree"]
 [connection signal="child_entered_tree" from="Crates" to="." method="_on_crates_child_entered_tree"]
-[connection signal="child_exiting_tree" from="Crates" to="." method="_on_crates_child_exiting_tree"]
 [connection signal="child_entered_tree" from="Pickuppables" to="." method="_on_pickuppables_child_entered_tree"]

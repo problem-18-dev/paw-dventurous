@@ -7,12 +7,12 @@ extends Control
 
 func _init() -> void:
 	GameManager.lives_changed.connect(_on_lives_changed)
-	GameManager.points_changed.connect(_on_points_changed)
+	GameManager.score_changed.connect(_on_score_changed)
 
 
 func _on_lives_changed(lives: int) -> void:
 	lives_label.text = "lives: %s" % lives
 
 
-func _on_points_changed(points: int) -> void:
-	score_label.text = "score: %s" % points
+func _on_score_changed(score: int) -> void:
+	score_label.text = "score: %s" % score
