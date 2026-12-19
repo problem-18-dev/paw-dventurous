@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://craa8jr8air4j" path="res://scenes/pickuppable/pickuppable.gd" id="1_ansm5"]
 [ext_resource type="PackedScene" uid="uid://b5dppqesdtr1k" path="res://scenes/common/components/interaction/pickup_3d/pickup_3d.tscn" id="1_oylgv"]
-[ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="4_ejiuq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wf5cs"]
 size = Vector3(0.3, 0.3, 0.3)
@@ -26,10 +25,6 @@ shape = SubResource("BoxShape3D_wf5cs")
 
 [node name="Model" type="Node3D" parent="." unique_id=1560824490]
 transform = Transform3D(1.0000066, 0, 0, 0, 1, 0, 0, 0, 1.0000066, 0, 0, 0)
-
-[node name="BlobShadowCompat3D" parent="." unique_id=1512808396 instance=ExtResource("4_ejiuq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
-max_size = 0.8
 
 [node name="Pickup3D" parent="." unique_id=27983292 instance=ExtResource("1_oylgv")]
 monitoring = false

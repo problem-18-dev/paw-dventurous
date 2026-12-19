@@ -1,10 +1,10 @@
 @tool
 class_name Explosion
-extends Node3D
+extends CPUParticles3D
 
 const UID := "uid://o53lutrltpfc"
 
-@export_tool_button("Explode") var explode_action: Callable = _explode
+@export_tool_button("Explode") var explode_action: Callable = play
 
 var _particles_finished := 0
 
@@ -12,16 +12,6 @@ var _particles_finished := 0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
-## Creates and instantly plays an explosion on given global position.
-static func create(at: Vector3) -> Explosion:
-	var instance: Explosion = load(UID).instantiate()
-
-	var tree: SceneTree = Engine.get_main_loop()
-	var container: Node3D = tree.get_first_node_in_group(&"effects")
-
-	instance.position = container.to_local(at)
-	container.add_child.call_deferred(instance)
-	return instance
 
 
 func _ready() -> void:
@@ -29,15 +19,14 @@ func _ready() -> void:
 		return
 
 	_connect_particles()
-	_explode()
 
 
 func _connect_particles() -> void:
 	for particle in particles:
-		particle.finished.connect(_on_particle_finished, CONNECT_ONE_SHOT)
+		particle.finished.connect(_on_particle_finished)
 
 
-func _explode() -> void:
+func play() -> void:
 	animation_player.play(&"explode")
 
 
@@ -48,4 +37,4 @@ func _on_particle_finished() -> void:
 	_particles_finished += 1
 
 	if _particles_finished >= particles.size():
-		queue_free()
+		finished.emit()

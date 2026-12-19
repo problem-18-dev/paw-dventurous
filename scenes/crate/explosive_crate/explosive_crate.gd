@@ -40,9 +40,8 @@ func _trigger() -> void:
 
 
 func _explode() -> void:
-	var explosion_position: Vector3 = Vector3.UP * _shape.shape.size.y / 2
-	explosion_position = to_global(explosion_position)
-	Explosion.create(explosion_position)
+	var drop_position := to_global(Vector3(0, _shape.shape.size.y / 2, 0))
+	Events.particles.particle_requested.emit(ParticlesManager.Type.EXPLOSION, drop_position)
 	_destroy()
 
 

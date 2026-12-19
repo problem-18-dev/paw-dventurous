@@ -27,6 +27,7 @@ general/default_playback_type.web=0
 
 PhantomCameraManager="*uid://duq6jhf6unyis"
 GameManager="*uid://dtq2nj3aimjif"
+Events="*uid://b7tebh6hyho6q"
 
 [debug]
 
@@ -38,6 +39,7 @@ gdscript/warnings/untyped_declaration=2
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
+window/vsync/vsync_mode=0
 
 [editor_plugins]
 

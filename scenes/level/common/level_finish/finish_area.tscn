@@ -14,10 +14,10 @@ albedo_texture = ExtResource("1_vf0qh")
 
 [sub_resource type="BoxMesh" id="BoxMesh_n340e"]
 material = SubResource("StandardMaterial3D_dkr74")
-size = Vector3(5.5, 0.25, 3)
+size = Vector3(4.5, 0.25, 3)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c7ty8"]
-size = Vector3(5.5, 0.25, 3)
+size = Vector3(4.5, 0.25, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n340e"]
 albedo_color = Color(0.39321768, 0.5484829, 0.33381224, 1)
@@ -71,6 +71,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Plateau" unique_id=931089305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29999995, 0, 0)
 mesh = SubResource("CylinderMesh_1xhu4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Plateau" unique_id=792858152]
@@ -78,7 +79,7 @@ shape = SubResource("CylinderShape3D_dkr74")
 
 [node name="FinishMarker" type="Marker3D" parent="Plateau" unique_id=2125648082]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.050000012, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29999995, 0.050000012, 0)
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=58652255]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 2, 2.15)

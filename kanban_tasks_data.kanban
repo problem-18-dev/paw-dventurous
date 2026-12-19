@@ -11,12 +11,13 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
 				"31f3942b-6671-4bdb-8d09-971bc25a2db8",
 				"ff533135-9932-406c-b15a-b4284e7329e0",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
+				"3db39960-a4e0-42f4-9657-e6ee0f23f16c",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"4a7a90e1-5d52-4f89-9b4c-7c45a76dd08f",
+				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
 				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
 				"44efd528-a846-4646-8640-43b530afacec",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
@@ -29,13 +30,16 @@
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48"
+			]
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"a67ba036-f6f9-4173-8007-471ca1dfe814",
 				"dd824bc1-4268-4cd7-aa45-2b5eb294f703",
 				"253e6717-303c-4951-b22c-f9dc34a89a59",
 				"6478e45c-d78e-42c3-83d7-0508fa771d44",
@@ -816,6 +820,27 @@
 		{
 			"uuid": "4a7a90e1-5d52-4f89-9b4c-7c45a76dd08f",
 			"title": "[Feat] Floor danger ",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "a67ba036-f6f9-4173-8007-471ca1dfe814",
+			"title": "[Bug] Stuttering of particles",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "e4874ffd-82e5-4695-9c1e-df943c2e160f",
+			"title": "[Feat] Preload all particles at game start",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "3db39960-a4e0-42f4-9657-e6ee0f23f16c",
+			"title": "[Feat] Dark mist or fog on fall zones",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []

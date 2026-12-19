@@ -1,4 +1,4 @@
-## Base level class. Maximum playable level width is 5.5m.
+## Base level class. Maximum playable level width is 5.5m.$"."
 class_name Level
 extends Node3D
 

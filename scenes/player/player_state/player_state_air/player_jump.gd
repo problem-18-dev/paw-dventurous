@@ -26,7 +26,7 @@ func _check_changes() -> void:
 		_cut_velocity()
 		return
 
-	if player.velocity.y < 0:
+	if _should_fall():
 		finished.emit(PlayerAirFall)
 
 
@@ -48,11 +48,15 @@ func _check_collisions() -> void:
 ## Cut velocity to fall down quicker after bumping a crate.
 func _cut_velocity() -> void:
 	# Checks for negative zero in case of a frame or two.
-	if player.velocity.y < 0 or _already_cut_velocity:
+	if _should_fall() or _already_cut_velocity:
 		return
 
 	_already_cut_velocity = true
 	player.velocity.y *= JUMP_CUT_MULTIPLIER
+
+
+func _should_fall() -> bool:
+	return player.velocity.y < 0 or is_zero_approx(player.velocity.y)
 
 
 func _jump(force_strength: float) -> void:

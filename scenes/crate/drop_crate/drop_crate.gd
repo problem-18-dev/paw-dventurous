@@ -18,8 +18,7 @@ func hit() -> void:
 
 func attack() -> void:
 	var drop_position := to_global(Vector3(0, _mesh.mesh.size.y / 2, 0))
-
-	DebrisParticles.create(drop_position)
+	Events.particles.particle_requested.emit(ParticlesManager.Type.DEBRIS, drop_position)
 	PickuppableUtils.drop(drop_crate_data.drop_type, drop_position)
 	_destroy()
 
