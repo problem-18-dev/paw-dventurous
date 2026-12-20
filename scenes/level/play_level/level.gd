@@ -8,7 +8,7 @@ signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal crate_destroyed
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
 
-const PLAY_AREA_WIDTH := 5.5
+const PLAY_AREA_WIDTH := 4.5
 const PLAY_AREA_HEIGHT := 4.0
 
 @onready var _spawn: Spawn = $Spawn

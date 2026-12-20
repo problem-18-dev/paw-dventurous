@@ -75,6 +75,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29999995, 0, 0)
 mesh = SubResource("CylinderMesh_1xhu4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Plateau" unique_id=792858152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29999995, 0, 0)
 shape = SubResource("CylinderShape3D_dkr74")
 
 [node name="FinishMarker" type="Marker3D" parent="Plateau" unique_id=2125648082]

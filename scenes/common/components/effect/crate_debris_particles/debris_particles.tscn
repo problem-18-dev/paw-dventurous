@@ -20,6 +20,7 @@ offsets = PackedFloat32Array(0.45491803, 0.84016395)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.19607843)
 
 [node name="DebrisParticles" type="CPUParticles3D" unique_id=460548668]
+physics_interpolation_mode = 2
 emitting = false
 amount = 24
 lifetime = 0.75

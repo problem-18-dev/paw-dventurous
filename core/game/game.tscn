@@ -17,6 +17,7 @@ script = ExtResource("1_23swt")
 levels = Array[int]([0, 1])
 skip_intro = true
 activate_override = true
+override_level = 1
 
 [node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("6_camtn")]
 

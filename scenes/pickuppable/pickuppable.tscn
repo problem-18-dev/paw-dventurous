@@ -27,10 +27,11 @@ shape = SubResource("BoxShape3D_wf5cs")
 transform = Transform3D(1.0000066, 0, 0, 0, 1, 0, 0, 0, 1.0000066, 0, 0, 0)
 
 [node name="Pickup3D" parent="." unique_id=27983292 instance=ExtResource("1_oylgv")]
-monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pickup3D" unique_id=1590101095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22529614, 0)
 shape = SubResource("CapsuleShape3D_xudlx")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=1359821011]
 
 [connection signal="picked_up" from="Pickup3D" to="." method="_on_pickup_3d_picked_up"]
