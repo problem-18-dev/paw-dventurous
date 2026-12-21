@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://buo66kidrscn5" path="res://scenes/pickuppable/huss_pickuppable/huss_pickuppable.tscn" id="9_p33bu"]
 [ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="9_pok3k"]
 [ext_resource type="PackedScene" uid="uid://ohidgxr5alji" path="res://scenes/crate/points_crate/points_crate.tscn" id="9_qe351"]
+[ext_resource type="PackedScene" uid="uid://bowbv2yvb3rdu" path="res://scenes/obstacle/spikes/spikes.tscn" id="10_08saw"]
 [ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="11_lw3m3"]
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="12_mb0mu"]
 [ext_resource type="Resource" uid="uid://cvi2m2m7fd716" path="res://resources/enemy_resource/flippable_roomba.tres" id="13_q1ia3"]
@@ -101,7 +102,7 @@ shadow_opacity = 0.95
 directional_shadow_max_distance = 47.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0, 2, -2.3841858e-07)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -2.3841858e-07)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("3_kdsd8")
@@ -659,7 +660,13 @@ data = ExtResource("8_t2gqo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, 0.45649028, -55.799995)
 data = ExtResource("8_t2gqo")
 
-[node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1548095246 instance=ExtResource("12_mb0mu")]
+[node name="Spikes" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1684689664 instance=ExtResource("10_08saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.6999991, -33.75)
+
+[node name="Spikes2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="1" unique_id=389928262 instance=ExtResource("10_08saw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3113022e-06, -59.3)
+
+[node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="2" unique_id=1548095246 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, -0.0002464354, -15.7)
 data = ExtResource("13_q1ia3")
 
@@ -669,7 +676,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6999998)
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy" index="10" unique_id=132286918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3000002)
 
-[node name="Enemy2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="1" unique_id=1405888605 instance=ExtResource("12_mb0mu")]
+[node name="Enemy2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="3" unique_id=1405888605 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, -0.0002464354, -15.7)
 data = ExtResource("13_q1ia3")
 
@@ -679,7 +686,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.3000002)
 [node name="Marker3D" type="Marker3D" parent="Enemies/Enemy2" index="10" unique_id=1424828741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6999998)
 
-[node name="Enemy4" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="2" unique_id=2134750916 instance=ExtResource("12_mb0mu")]
+[node name="Enemy4" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=2134750916 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3997537, -38.6)
 data = ExtResource("13_q1ia3")
 
@@ -689,7 +696,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 0)
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy4" index="10" unique_id=1468000685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 3.8146973e-06)
 
-[node name="Enemy5" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="3" unique_id=484510675 instance=ExtResource("12_mb0mu")]
+[node name="Enemy5" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="5" unique_id=484510675 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3997537, -37.5)
 data = ExtResource("13_q1ia3")
 
@@ -699,7 +706,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 3.8146973e-06)
 [node name="Marker3D" type="Marker3D" parent="Enemies/Enemy5" index="10" unique_id=1187128158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, 0)
 
-[node name="Enemy3" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=755989921 instance=ExtResource("12_mb0mu")]
+[node name="Enemy3" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="6" unique_id=755989921 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0002464354, -23.1)
 data = ExtResource("15_kb7m5")
 
@@ -709,8 +716,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4000015)
 [node name="Marker3D" type="Marker3D" parent="Enemies/Enemy3" index="10" unique_id=313996256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.0999985)
 
-[node name="Enemy6" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="5" unique_id=1332545081 instance=ExtResource("12_mb0mu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.137, -57.7)
+[node name="Enemy6" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="7" unique_id=1332545081 instance=ExtResource("12_mb0mu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.137, -57.7)
 data = ExtResource("13_q1ia3")
 
 [node name="Marker3D" type="Marker3D" parent="Enemies/Enemy6" index="9" unique_id=1001058090]
@@ -718,7 +725,7 @@ data = ExtResource("13_q1ia3")
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy6" index="10" unique_id=680944789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9008988, 7)
 
-[node name="Enemy7" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="6" unique_id=422868126 instance=ExtResource("12_mb0mu")]
+[node name="Enemy7" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="8" unique_id=422868126 instance=ExtResource("12_mb0mu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.137, -57.7)
 data = ExtResource("13_q1ia3")
 
@@ -727,32 +734,14 @@ data = ExtResource("13_q1ia3")
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy7" index="10" unique_id=61692438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9008988, 7)
 
-[node name="Enemy8" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="7" unique_id=114593306 instance=ExtResource("12_mb0mu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.137, -57.7)
+[node name="Enemy8" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="9" unique_id=114593306 instance=ExtResource("12_mb0mu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.137, -57.7)
 data = ExtResource("13_q1ia3")
 
 [node name="Marker3D" type="Marker3D" parent="Enemies/Enemy8" index="9" unique_id=107240700]
 
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy8" index="10" unique_id=1472111994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9008988, 7)
-
-[node name="Enemy9" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="8" unique_id=1179465812 instance=ExtResource("12_mb0mu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.137, -57.7)
-data = ExtResource("13_q1ia3")
-
-[node name="Marker3D" type="Marker3D" parent="Enemies/Enemy9" index="9" unique_id=313979288]
-
-[node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy9" index="10" unique_id=695889504]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9008988, 7)
-
-[node name="Enemy10" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="9" unique_id=1097986328 instance=ExtResource("12_mb0mu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.13669966, -57.7)
-data = ExtResource("13_q1ia3")
-
-[node name="Marker3D" type="Marker3D" parent="Enemies/Enemy10" index="9" unique_id=1098219112]
-
-[node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy10" index="10" unique_id=1906374493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.90119934, 7)
 
 [node name="FallArea" parent="." index="12" unique_id=428960707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)

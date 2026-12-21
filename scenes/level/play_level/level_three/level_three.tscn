@@ -29,6 +29,7 @@
 [ext_resource type="Resource" uid="uid://beqgo12l8n0ma" path="res://resources/pickuppable_resource/life_data.tres" id="16_2koov"]
 [ext_resource type="PackedScene" uid="uid://cu8rxxtwmebfv" path="res://scenes/enemy/enemy_model/roomba/roomba_model.tscn" id="21_pg7r4"]
 [ext_resource type="Script" uid="uid://bk58wm7iaaktw" path="res://resources/enemy_resource/enemy_resource.gd" id="22_4qgm0"]
+[ext_resource type="PackedScene" uid="uid://bowbv2yvb3rdu" path="res://scenes/obstacle/spikes/spikes.tscn" id="25_23iga"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_risx7"]
 sky_top_color = Color(0.67378753, 0.8211952, 0.98309, 1)
@@ -1330,21 +1331,63 @@ data = ExtResource("10_5f5j1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07500014, -4)
 data = ExtResource("10_5f5j1")
 
-[node name="FallingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=201381457 instance=ExtResource("6_dmcy8")]
+[node name="Spikes" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="0" unique_id=1684689664 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -3.2)
+
+[node name="Spikes3" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="1" unique_id=427129856 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -4.2)
+
+[node name="Spikes5" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="2" unique_id=178067241 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -5.2)
+
+[node name="Spikes7" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="3" unique_id=1594841096 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -6.2)
+
+[node name="Spikes9" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=965214373 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -7.2)
+
+[node name="Spikes11" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="5" unique_id=1063313017 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1, -8)
+
+[node name="Spikes2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="6" unique_id=765436995 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -3.2)
+
+[node name="Spikes4" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="7" unique_id=2001845587 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -4.2)
+
+[node name="Spikes6" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="8" unique_id=2024260924 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -5.2)
+
+[node name="Spikes8" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="9" unique_id=1959380103 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -6.2)
+
+[node name="Spikes10" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="10" unique_id=838983169 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -7.2)
+
+[node name="Spikes12" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="11" unique_id=1721488803 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1, -8)
+
+[node name="Spikes13" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="12" unique_id=1919606585 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2000003, 0, -31.4)
+
+[node name="Spikes14" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="13" unique_id=2045186992 instance=ExtResource("25_23iga")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2000003, 0, -30.4)
+
+[node name="FallingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="14" unique_id=201381457 instance=ExtResource("6_dmcy8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -72)
 
-[node name="FallingObstacle2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="1" unique_id=1619792240 instance=ExtResource("6_dmcy8")]
+[node name="FallingObstacle2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="15" unique_id=1619792240 instance=ExtResource("6_dmcy8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -79.5)
 min_drop_interval = 0.75
 max_drop_interval = 1.25
 
-[node name="SweepingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="2" unique_id=1755505629 instance=ExtResource("7_rwyvl")]
+[node name="SweepingObstacle" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="16" unique_id=1755505629 instance=ExtResource("7_rwyvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -84)
 
-[node name="SweepingObstacle2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="3" unique_id=708457000 instance=ExtResource("7_rwyvl")]
+[node name="SweepingObstacle2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="17" unique_id=708457000 instance=ExtResource("7_rwyvl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -85.5)
 
-[node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="4" unique_id=1548095246 instance=ExtResource("13_8a671")]
+[node name="Enemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="18" unique_id=1548095246 instance=ExtResource("13_8a671")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.0002464354, -29)
 data = SubResource("Resource_0jhew")
 
@@ -1353,7 +1396,7 @@ data = SubResource("Resource_0jhew")
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy" index="10" unique_id=1657083932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
-[node name="Enemy4" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="5" unique_id=1744883200 instance=ExtResource("13_8a671")]
+[node name="Enemy4" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="19" unique_id=1744883200 instance=ExtResource("13_8a671")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, -0.0002464354, -97)
 data = SubResource("Resource_pg7r4")
 
@@ -1363,7 +1406,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.40000153)
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy4" index="10" unique_id=1011656713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5999985)
 
-[node name="Enemy5" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="6" unique_id=399230345 instance=ExtResource("13_8a671")]
+[node name="Enemy5" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="20" unique_id=399230345 instance=ExtResource("13_8a671")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -97)
 data = SubResource("Resource_e44sc")
 
@@ -1373,7 +1416,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.4000015)
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy5" index="10" unique_id=1332578163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5999985)
 
-[node name="Enemy6" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="7" unique_id=1819969825 instance=ExtResource("13_8a671")]
+[node name="Enemy6" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="21" unique_id=1819969825 instance=ExtResource("13_8a671")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, -114.5)
 data = SubResource("Resource_3cd5p")
 
@@ -1383,7 +1426,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.4000015)
 [node name="Marker3D2" type="Marker3D" parent="Enemies/Enemy6" index="10" unique_id=1709477750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.5999985)
 
-[node name="Enemy2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="8" unique_id=1679427570 instance=ExtResource("13_8a671")]
+[node name="Enemy2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="22" unique_id=1679427570 instance=ExtResource("13_8a671")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.0002464354, -29)
 data = SubResource("Resource_4qgm0")
 

@@ -11,8 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"3db39960-a4e0-42f4-9657-e6ee0f23f16c",
-				"4a7a90e1-5d52-4f89-9b4c-7c45a76dd08f",
 				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
 				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
 				"44efd528-a846-4646-8640-43b530afacec",
@@ -22,7 +20,8 @@
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"f5829c40-1d82-4bf4-964b-042b40b9c245",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
-				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763"
+				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763",
+				"3db39960-a4e0-42f4-9657-e6ee0f23f16c"
 			]
 		},
 		{
@@ -38,6 +37,7 @@
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
 				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
+				"4a7a90e1-5d52-4f89-9b4c-7c45a76dd08f",
 				"ff533135-9932-406c-b15a-b4284e7329e0",
 				"31f3942b-6671-4bdb-8d09-971bc25a2db8",
 				"a67ba036-f6f9-4173-8007-471ca1dfe814",
@@ -842,7 +842,7 @@
 		{
 			"uuid": "3db39960-a4e0-42f4-9657-e6ee0f23f16c",
 			"title": "[Feat] Dark mist or fog on fall zones",
-			"description": "",
+			"description": "Abandoned\n",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},

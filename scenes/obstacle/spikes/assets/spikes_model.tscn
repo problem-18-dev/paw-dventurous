@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dvkvs8tlo8utk"]
+
+[ext_resource type="PackedScene" uid="uid://lgxfpinhu6wk" path="res://scenes/obstacle/knife_model/knife_model.tscn" id="1_nqnjt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_20ekp"]
+size = Vector3(1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20ekp"]
+albedo_color = Color(0.2901961, 0, 0.003921569, 1)
+
+[node name="SpikesModel" type="Node3D" unique_id=278606099]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=243836661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049999997, 0)
+mesh = SubResource("BoxMesh_20ekp")
+surface_material_override/0 = SubResource("StandardMaterial3D_20ekp")
+
+[node name="KnifeModel" parent="." unique_id=1853983746 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(0.4829629, 0.12940952, 0, -0.12940952, 0.4829629, 0, 0, 0, 0.5, 0.3, 0, 0)
+
+[node name="KnifeModel2" parent="." unique_id=952440844 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-2.111098e-08, -5.6566707e-09, -0.5, -0.12940952, 0.4829629, -1.0822903e-15, 0.4829629, 0.12940952, -2.1855694e-08, 0, 0, 0.4)
+
+[node name="KnifeModel12" parent="." unique_id=1250565398 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(0.24148144, 0.06470475, -0.4330127, -0.12940954, 0.48296297, -1.2764023e-15, 0.4182582, 0.112071946, 0.25, 0.4, 0, 0.4)
+
+[node name="KnifeModel3" parent="." unique_id=1230725098 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-0.4829629, -0.1294095, 7.54979e-08, -0.1294095, 0.4829629, 9.339051e-16, -7.2925374e-08, -1.9540291e-08, -0.5, -0.4, 0, -7.450581e-09)
+
+[node name="KnifeModel4" parent="." unique_id=1148736827 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(3.6462687e-08, 9.770145e-09, 0.5, -0.1294095, 0.4829629, 1.4190577e-15, -0.4829629, -0.1294095, 3.774895e-08, 0, 0, -0.40000004)
+
+[node name="KnifeModel5" parent="." unique_id=2095096044 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(3.774895e-08, 9.770146e-09, 0.5, 9.934107e-09, 0.5, -9.7701465e-09, -0.5, 9.934108e-09, 3.774895e-08, -0.08, 0, -0.050000027)
+
+[node name="KnifeModel6" parent="." unique_id=347059715 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(0.43301272, -3.7181178e-09, 0.24999996, 9.934108e-09, 0.5, -9.7701465e-09, -0.24999996, 1.3428249e-08, 0.43301272, 0.06, 0, 0.10999997)
+
+[node name="KnifeModel7" parent="." unique_id=158367027 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(0.43301272, -3.7181178e-09, 0.24999996, 9.934108e-09, 0.5, -9.7701465e-09, -0.24999996, 1.3428249e-08, 0.43301272, 0.36, 0, -0.29000002)
+
+[node name="KnifeModel13" parent="." unique_id=59412626 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(0.41825816, 0.12940952, 0.24148141, -0.11207193, 0.4829629, -0.06470475, -0.24999996, 1.342825e-08, 0.43301272, 0.34, 0, -0.44)
+
+[node name="KnifeModel8" parent="." unique_id=596283214 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-0.12940946, 1.2008371e-08, 0.4829629, 9.934108e-09, 0.5, -9.770146e-09, -0.4829629, 7.066914e-09, -0.12940946, -0.34, 0, 0.20999998)
+
+[node name="KnifeModel9" parent="." unique_id=1255154099 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-0.12940946, 1.2008371e-08, 0.4829629, 9.934108e-09, 0.5, -9.770146e-09, -0.4829629, 7.066914e-09, -0.12940946, -0.24000001, 0, -0.29000002)
+
+[node name="KnifeModel11" parent="." unique_id=266725171 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-0.41825807, -0.1294095, 0.24148148, -0.11207191, 0.4829629, 0.06470476, -0.25000003, -3.4941379e-09, -0.43301263, -0.44, 0, -0.39000002)
+
+[node name="KnifeModel10" parent="." unique_id=284889833 instance=ExtResource("1_nqnjt")]
+transform = Transform3D(-0.43301263, 1.3488265e-08, 0.25000003, 9.934108e-09, 0.5, -9.770145e-09, -0.25000003, -3.4941379e-09, -0.43301263, 0.16, 0, 0.20999998)
