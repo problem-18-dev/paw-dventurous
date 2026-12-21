@@ -725,40 +725,54 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6510626e-07, -56)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -10.7)
 stay_up_duration = 4.0
 stay_down_duration = 2.5
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform2" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="1" unique_id=1413945219 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -13.5)
 start_delay = 1.0
 stay_up_duration = 4.0
 stay_down_duration = 2.5
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform3" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="2" unique_id=929483487 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -16.3)
 start_delay = 2.0
 stay_up_duration = 4.0
 stay_down_duration = 2.5
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable1" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="3" unique_id=1764079564 instance=ExtResource("3_0hd4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -33.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -36.5)
 auto_start = false
 stay_up_duration = 2.0
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform5" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="4" unique_id=1141499021 instance=ExtResource("3_0hd4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -36.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -33.7)
 stay_up_duration = 5.0
 stay_down_duration = 2.5
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform6" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="5" unique_id=227422629 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -39.3)
 stay_up_duration = 5.0
 stay_down_duration = 2.5
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable2" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="6" unique_id=81155195 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -45.100002)
 auto_start = false
 stay_up_duration = 3.5
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable3" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="7" unique_id=1893818439 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -47.9)
@@ -766,6 +780,8 @@ auto_start = false
 stay_up_duration = 3.5
 stay_down_duration = 2.5
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable4" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="8" unique_id=62475624 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -50.7)
@@ -773,24 +789,34 @@ auto_start = false
 stay_up_duration = 3.5
 stay_down_duration = 2.5
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalPlatform" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="9" unique_id=671987701 instance=ExtResource("4_iqblc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -64.3)
 
 [node name="VerticalMovingPlatform4" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="10" unique_id=1606959342 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -61.5)
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform7" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="11" unique_id=454331680 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -67.1)
 stay_up_duration = 0.5
 stay_down_duration = 1.0
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform9" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="12" unique_id=1841421338 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -104.5)
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform10" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="13" unique_id=767696894 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -107.3)
 stay_up_duration = 2.0
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable6" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="14" unique_id=1599327810 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -110.1)
@@ -798,6 +824,8 @@ auto_start = false
 stay_up_duration = 4.0
 stay_down_duration = 1.0
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="Triggerable5" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="15" unique_id=1428775316 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -112.9)
@@ -805,17 +833,25 @@ auto_start = false
 stay_up_duration = 4.0
 stay_down_duration = 1.0
 move_loops = 1
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform13" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="16" unique_id=743833445 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -115.700005)
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform14" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="17" unique_id=1277251899 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -118.50001)
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="VerticalMovingPlatform8" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="18" unique_id=1270540852 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1999999, -3, -76.5)
 stay_up_duration = 0.75
 stay_down_duration = 0.75
+tween_down_ease = 0
+tween_down_trans = 10
 
 [node name="TriggerCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="0" unique_id=2116216175 instance=ExtResource("3_djdl3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -31)

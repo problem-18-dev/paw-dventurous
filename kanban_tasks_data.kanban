@@ -18,7 +18,9 @@
 				"44efd528-a846-4646-8640-43b530afacec",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
 				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
+				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
+				"f5829c40-1d82-4bf4-964b-042b40b9c245",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763"
 			]
@@ -27,8 +29,7 @@
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
 			"tasks": [
-				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
-				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629"
+				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc"
 			]
 		},
 		{
@@ -615,7 +616,7 @@
 		{
 			"uuid": "0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 			"title": "[Feat] Backwards level",
-			"description": "A level where the player runs away from something, backwards.\n",
+			"description": "A level where the player runs away from something, backwards.\nThis level should occur when all crates in the game have been destroyed.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},
@@ -711,7 +712,7 @@
 		{
 			"uuid": "23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 			"title": "[Feat] Oo ii aa ii easter egg",
-			"description": "",
+			"description": "This easter egg should occur when all the tennis balls in the game have been collected.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},
@@ -841,6 +842,13 @@
 		{
 			"uuid": "3db39960-a4e0-42f4-9657-e6ee0f23f16c",
 			"title": "[Feat] Dark mist or fog on fall zones",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "f5829c40-1d82-4bf4-964b-042b40b9c245",
+			"title": "[Bug] Player sometimes flies together with huss'd enemy.",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
