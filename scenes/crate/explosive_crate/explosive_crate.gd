@@ -26,7 +26,13 @@ func hit() -> void:
 
 
 func attack() -> void:
-	_explode()
+	explode()
+
+
+func explode() -> void:
+	var drop_position := to_global(Vector3(0, _shape.shape.size.y / 2, 0))
+	Events.particles.particle_requested.emit(ParticlesManager.Type.EXPLOSION, drop_position)
+	_destroy()
 
 
 func _trigger() -> void:
@@ -37,12 +43,6 @@ func _trigger() -> void:
 	_mesh_bounce.bounce()
 	_trigger_timer.start()
 	_update_explosion_countdown(_time_remaining)
-
-
-func _explode() -> void:
-	var drop_position := to_global(Vector3(0, _shape.shape.size.y / 2, 0))
-	Events.particles.particle_requested.emit(ParticlesManager.Type.EXPLOSION, drop_position)
-	_destroy()
 
 
 func _update_explosion_countdown(time: float) -> void:
@@ -56,8 +56,8 @@ func _on_trigger_timer_timeout() -> void:
 	_update_explosion_countdown(_time_remaining)
 
 	if _time_remaining <= 0:
-		_explode()
+		explode()
 
 
 func _on_hurtbox_3d_hit_taken(_hitbox: Hitbox3D) -> void:
-	_explode()
+	explode()

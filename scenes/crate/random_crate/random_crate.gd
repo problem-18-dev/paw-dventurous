@@ -30,11 +30,12 @@ func attack() -> void:
 
 
 func _roll() -> void:
+	_mesh_bounce.bounce()
+
 	if _rolling:
 		return
 
 	_rolling = true
-	_mesh_bounce.bounce()
 	_pickuppable_lottery.roll()
 	_claim_component.claim()
 

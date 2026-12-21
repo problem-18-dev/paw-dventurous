@@ -37,7 +37,7 @@ func _launch() -> void:
 	linear_velocity = direction * LAUNCH_SPEED + Vector3.UP * LAUNCH_UP_SPEED
 
 	# Sleeping can sometimes take too long.
-	await get_tree().create_timer(LAUNCH_ENABLE_WAIT_TIME, false, true).timeout
+	await get_tree().create_timer(LAUNCH_ENABLE_WAIT_TIME, false).timeout
 	_enable()
 
 

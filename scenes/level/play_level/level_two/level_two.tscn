@@ -26,11 +26,12 @@
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="24_mo117"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ivahd"]
-sky_top_color = Color(0.94490623, 0.97726494, 1, 1)
-sky_horizon_color = Color(0.92941177, 0.7529412, 0.34509805, 1)
-ground_bottom_color = Color(0.86096525, 0.73905927, 0.6134867, 1)
-ground_horizon_color = Color(0.92941177, 0.7529412, 0.34509805, 1)
-ground_energy_multiplier = 0.9
+sky_top_color = Color(0.6272, 0.7977199, 0.98, 1)
+sky_horizon_color = Color(0.9860919, 0.90475154, 0.72988063, 1)
+sky_energy_multiplier = 1.25
+ground_bottom_color = Color(1, 0.93333334, 0.78039217, 1)
+ground_horizon_color = Color(0.9843137, 0.90588236, 0.7294118, 1)
+ground_energy_multiplier = 0.75
 
 [sub_resource type="Sky" id="Sky_77aj0"]
 sky_material = SubResource("ProceduralSkyMaterial_ivahd")
@@ -40,10 +41,11 @@ background_mode = 2
 sky = SubResource("Sky_77aj0")
 tonemap_mode = 2
 tonemap_exposure = 0.75
+ssao_intensity = 1.0
 glow_enabled = true
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.9856042, 0.86285824, 0.6027236, 1)
+fog_light_color = Color(0.99, 0.74448, 0.3762, 1)
 fog_light_energy = 0.7
 fog_density = 0.8
 fog_sky_affect = 0.0
@@ -123,8 +125,15 @@ transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 1, 1, 0.019607844)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mo117"]
+transparency = 1
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+
 [node name="LevelTwo" unique_id=592541545 instance=ExtResource("1_fcc2y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.056064963, 0.09892273)
 
 [node name="WorldEnvironment" parent="." index="0" unique_id=688554430]
 environment = SubResource("Environment_gnrxu")
@@ -132,13 +141,13 @@ environment = SubResource("Environment_gnrxu")
 [node name="Sun" parent="." index="1" unique_id=1856550816]
 transform = Transform3D(-0.13917305, -0.40277824, 0.9046546, 0, 0.91354525, 0.40673655, -0.9902678, 0.056606777, -0.1271409, 29, -9, -5.7)
 light_color = Color(1, 0.8, 0.32941177, 1)
-light_energy = 3.0
+light_energy = 3.5
 shadow_enabled = true
 shadow_opacity = 0.95
 directional_shadow_max_distance = 58.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2.0560663, -0.8010802)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2.0000014, -0.90000296)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("4_vj5eo")
@@ -150,10 +159,10 @@ curve = SubResource("Curve3D_mo117")
 transform = Transform3D(1, 0, 0, 0, 0.99998367, 0.005718377, 0, -0.005718377, 0.99998367, 0, 1.9868933, -0.5011592)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(0.9999661, 0, 0, 0, 0.9398536, 0.34208563, 0, -0.34208563, 0.9398536, 0, 0, 0)
+transform = Transform3D(0.9999661, 0, 0, 0, 0.93998206, 0.34213266, 0, -0.34213266, 0.93998206, 0, 0, 0)
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3113022e-06, -2.900003)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3709068e-06, -2.900003)
 camera_preset = ExtResource("2_a3ddr")
 
 [node name="Start" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_c5onr")]
@@ -729,6 +738,13 @@ size = Vector3(4.5, 0.2, 49.7)
 [node name="Ceiling2" type="CSGBox3D" parent="Geometry/Walls/Ceiling" index="2" unique_id=1044159127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -36.1)
 size = Vector3(4.5, 1.8, 0.2)
+
+[node name="PitWall" type="CSGCombiner3D" parent="Geometry/Walls" index="4" unique_id=306826994]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Geometry/Walls/PitWall" index="0" unique_id=802829755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, -43.300003)
+size = Vector3(5, 0.1, 84.2)
+material = SubResource("StandardMaterial3D_mo117")
 
 [node name="LevelCheckpoint" parent="Checkpoints" parent_id_path=PackedInt32Array(575789235) index="0" unique_id=2020642077 instance=ExtResource("2_77aj0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6000013, -55.899998)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bmidc64krm1hv" path="res://scenes/obstacle/falling_obstacle/knife/knife.gd" id="1_fv6lf"]
 [ext_resource type="PackedScene" uid="uid://lgxfpinhu6wk" path="res://scenes/obstacle/knife_model/knife_model.tscn" id="1_uxbui"]
 [ext_resource type="PackedScene" uid="uid://dxtmtebfqe5cj" path="res://scenes/common/components/interaction/hitbox_3d/hitbox_3d.tscn" id="2_fv6lf"]
+[ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="4_mtw8d"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1xhu4"]
 bounce = 0.2
@@ -35,5 +36,17 @@ shape = SubResource("BoxShape3D_1xhu4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 shape = SubResource("BoxShape3D_mtw8d")
 
+[node name="BlobShadowCompat3D" parent="." unique_id=1512808396 instance=ExtResource("4_mtw8d")]
+min_size = 0.75
+max_size = 2.0
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=1444655458]
+
+[node name="TimeoutTimer" type="Timer" parent="." unique_id=1342542710]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]
+[connection signal="timeout" from="TimeoutTimer" to="." method="_on_timeout_timer_timeout"]

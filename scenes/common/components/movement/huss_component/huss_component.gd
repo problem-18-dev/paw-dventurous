@@ -23,15 +23,6 @@ const HUSS_TIME := 1.0
 var _rotation_direction := 1.0
 
 
-func _get_configuration_warnings() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if not target:
-		errors.append("Target must be PhysicsBody3D.")
-	if not tween_target:
-		errors.append("No tween target, will not rotate.")
-	return errors
-
-
 func _ready() -> void:
 	var parent := get_parent()
 	if not target and parent is PhysicsBody3D:
@@ -43,6 +34,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	tween_target.rotate_y(HUSS_ROTATION * _rotation_direction * delta)
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if not target:
+		errors.append("Target must be PhysicsBody3D.")
+	if not tween_target:
+		errors.append("No tween target, will not rotate.")
+	return errors
 
 
 ## Applies velocity to [member target] from position. Tweens scale to 0 and frees target.

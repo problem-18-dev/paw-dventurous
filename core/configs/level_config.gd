@@ -4,6 +4,7 @@ extends Object
 enum Level {
 	LEVEL_ONE,
 	LEVEL_TWO,
+	LEVEL_THREE,
 	LEVEL_SUMMARY,
 	TEST_LEVEL,
 	TEST_CHECKPOINT,
@@ -16,6 +17,7 @@ const LEVEL_UIDS := {
 	Level.TEST_CRATE: "uid://bs3qwie0qnt7y",
 	Level.LEVEL_ONE: "uid://cmkx1iadkv0aw",
 	Level.LEVEL_TWO: "uid://bn4as54incilb",
+	Level.LEVEL_THREE: "uid://j3lr6kj2qpgt",
 	Level.LEVEL_SUMMARY: "uid://bbosawxjvbqhg",
 }
 

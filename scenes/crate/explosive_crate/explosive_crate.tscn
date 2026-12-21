@@ -76,7 +76,6 @@ libraries/ = SubResource("AnimationLibrary_4rl1u")
 libraries/crate_animations = ExtResource("2_qoow7")
 
 [node name="TriggerTimer" type="Timer" parent="." index="6" unique_id=1782602601]
-process_callback = 0
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]
 [connection signal="timeout" from="TriggerTimer" to="." method="_on_trigger_timer_timeout"]

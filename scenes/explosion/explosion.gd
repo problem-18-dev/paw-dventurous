@@ -12,8 +12,6 @@ var _particles_finished := 0
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
-
-
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -21,13 +19,13 @@ func _ready() -> void:
 	_connect_particles()
 
 
+func play() -> void:
+	animation_player.play(&"explode")
+
+
 func _connect_particles() -> void:
 	for particle in particles:
 		particle.finished.connect(_on_particle_finished)
-
-
-func play() -> void:
-	animation_player.play(&"explode")
 
 
 func _on_particle_finished() -> void:
@@ -37,4 +35,10 @@ func _on_particle_finished() -> void:
 	_particles_finished += 1
 
 	if _particles_finished >= particles.size():
+		animation_player.play(&"RESET")
 		finished.emit()
+
+
+func _on_visible_on_screen_enabler_3d_screen_exited() -> void:
+	animation_player.play(&"RESET")
+	finished.emit()

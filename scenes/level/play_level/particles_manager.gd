@@ -35,6 +35,7 @@ func request_particle(type: Type, at: Vector3) -> void:
 
 	var particle: CPUParticles3D = available.pop_back()
 	particle.global_position = at
+	particle.show()
 	particle.play()
 
 
@@ -44,6 +45,7 @@ func _instantiate_scenes() -> void:
 			var particle: CPUParticles3D = scenes[type].instantiate()
 			particle.finished.connect(_on_particles_finished.bind(type, particle))
 			spawn_target.add_child(particle)
+			particle.hide()
 
 			if _available_particles.has(type):
 				_available_particles[type].append(particle)
@@ -52,8 +54,9 @@ func _instantiate_scenes() -> void:
 
 
 func _on_particles_finished(type: Type, particle: CPUParticles3D) -> void:
-	var list := _available_particles[type]
+	particle.hide()
 
+	var list := _available_particles[type]
 	if list.has(particle):
 		return
 

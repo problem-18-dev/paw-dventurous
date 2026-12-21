@@ -12,6 +12,9 @@ height = 0.6
 [node name="HussPickuppable" unique_id=554845804 instance=ExtResource("1_14myx")]
 script = ExtResource("2_pl4ux")
 
+[node name="Pickup3D" parent="." index="2" unique_id=27983292]
+monitoring = false
+
 [node name="Hurtbox3D" parent="." index="3" unique_id=433787464 instance=ExtResource("3_uec6a")]
 collision_layer = 8
 is_invincible = true
@@ -23,3 +26,5 @@ shape = SubResource("CapsuleShape3D_72a4x")
 [node name="HussComponent" parent="." index="4" unique_id=733997993 node_paths=PackedStringArray("target", "tween_target") instance=ExtResource("4_mbbp1")]
 target = NodePath("..")
 tween_target = NodePath("../Model")
+
+[connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]

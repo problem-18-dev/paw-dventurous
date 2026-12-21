@@ -23,17 +23,18 @@ extends Node3D
 @export var tween_down_trans := Tween.TransitionType.TRANS_BACK
 @export_group("")
 @export_tool_button("Test") var tween_action: Callable = start
-@export_tool_button("Stop") var stop_action: Callable = stop
+@export_tool_button("Stop") var stop_action: Callable = func() -> void:
+	stop(true)
 
 var _tween: Tween
 
-@onready var _platform: AnimatableBody3D = $VerticalMovingPlatform
+@onready var _platform: StaticBody3D = $VerticalMovingPlatform
 @onready var _shape: CollisionShape3D = $VerticalMovingPlatform/Shape
 @onready var _movement_height: float = _shape.shape.height
 
 
 func _ready() -> void:
-	_platform.position = Vector3.ZERO
+	stop(true)
 
 	if Engine.is_editor_hint():
 		return
@@ -66,7 +67,11 @@ func stay_down() -> void:
 	_platform.position.y = -_movement_height
 
 
-## Stops the tween.
-func stop() -> void:
+## Stops the tween. Resets position if [param reset] is set to [code]true[/code].
+func stop(reset := false) -> void:
 	if _tween:
 		_tween.kill()
+
+	if reset:
+		_platform.position = Vector3.ZERO
+		reset_physics_interpolation()

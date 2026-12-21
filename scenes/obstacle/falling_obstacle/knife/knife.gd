@@ -1,11 +1,12 @@
 class_name Knife
 extends RigidBody3D
 
-@export var fade_duration := 0.75
-@export var active_on_ready := false
-
+const UID := "uid://dth2hlscuslpi"
 ## 90 degrees around Y-axis per second.
 const SPIN_VEL := Vector3.UP * deg_to_rad(90)
+
+@export var fade_duration := 0.75
+@export var active_on_ready := false
 
 @onready var knife_model: Node3D = $KnifeModel
 @onready var shape: CollisionShape3D = $Shape
@@ -28,7 +29,7 @@ func activate() -> void:
 ## Freezes and unsets spinning velocity.
 func deactivate() -> void:
 	freeze = true
-	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
 
 
 func _disable() -> void:
@@ -47,4 +48,11 @@ func _on_body_entered(_body: Node) -> void:
 
 
 func _on_sleeping_state_changed() -> void:
+	if not sleeping:
+		return
+
+	_fade_out()
+
+
+func _on_timeout_timer_timeout() -> void:
 	_fade_out()

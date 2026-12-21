@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmkx1iadkv0aw"]
 
 [ext_resource type="PackedScene" uid="uid://cisy15wku6uda" path="res://scenes/level/play_level/level.tscn" id="1_8ldsh"]
+[ext_resource type="Environment" uid="uid://dv4rqjlf4thsf" path="res://resources/environment_resource/default_environment.tres" id="2_fqfqm"]
 [ext_resource type="PackedScene" uid="uid://ceaacb5dy6b65" path="res://scenes/level/common/level_camera_section/camera_section.tscn" id="2_wb8nf"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_2741c"]
 [ext_resource type="Resource" uid="uid://d1y120tc58bw6" path="res://resources/camera_resource/spawn_camera_config.tres" id="3_hvj3i"]
@@ -19,30 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="12_mb0mu"]
 [ext_resource type="Resource" uid="uid://cvi2m2m7fd716" path="res://resources/enemy_resource/flippable_roomba.tres" id="13_q1ia3"]
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="15_kb7m5"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_risx7"]
-sky_top_color = Color(0.95, 0.9925, 1, 1)
-sky_horizon_color = Color(0.9098039, 0.7882353, 0.6039216, 1)
-ground_bottom_color = Color(1, 0.90588236, 0.7490196, 1)
-ground_horizon_color = Color(0.78039217, 0.68235296, 0.5137255, 1)
-ground_energy_multiplier = 0.8
-
-[sub_resource type="Sky" id="Sky_slpoq"]
-sky_material = SubResource("ProceduralSkyMaterial_risx7")
-
-[sub_resource type="Environment" id="Environment_4gkfv"]
-background_mode = 2
-sky = SubResource("Sky_slpoq")
-tonemap_mode = 2
-tonemap_exposure = 0.75
-glow_enabled = true
-fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.921793, 0.8710977, 0.7935307, 1)
-fog_density = 0.9
-fog_sky_affect = 0.0
-fog_depth_begin = 15.0
-fog_depth_end = 125.0
 
 [sub_resource type="Curve3D" id="Curve3D_08saw"]
 _data = {
@@ -113,7 +90,7 @@ size = Vector3(5.5, 3.2, 0.2)
 [node name="LevelOne" unique_id=592541545 instance=ExtResource("1_8ldsh")]
 
 [node name="WorldEnvironment" parent="." index="0" unique_id=688554430]
-environment = SubResource("Environment_4gkfv")
+environment = ExtResource("2_fqfqm")
 
 [node name="Sun" parent="." index="1" unique_id=1856550816]
 transform = Transform3D(-0.258819, -0.21728599, 0.9411691, 0, 0.97436994, 0.22495101, -0.9659257, 0.05822161, -0.2521855, 29, 4, -5.7)
@@ -124,7 +101,7 @@ shadow_opacity = 0.95
 directional_shadow_max_distance = 47.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -2.3841858e-07)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0, 2, -2.3841858e-07)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("3_kdsd8")

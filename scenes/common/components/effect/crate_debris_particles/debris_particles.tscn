@@ -41,3 +41,7 @@ scale_amount_curve = SubResource("Curve_jpei4")
 color = Color(0.99999994, 0.7413367, 0.39329877, 1)
 color_ramp = SubResource("Gradient_ssudb")
 script = ExtResource("1_k3vt4")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=652521813]
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler3D" to="." method="_on_visible_on_screen_enabler_3d_screen_exited"]
