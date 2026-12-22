@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://dbbvwx80ly17h" path="res://core/managers/claim_manager.gd" id="7_camtn"]
 [ext_resource type="PackedScene" uid="uid://bevruvc3wgcrb" path="res://scenes/common/gui/fade_transition/fade_transition.tscn" id="7_xmhhf"]
 [ext_resource type="PackedScene" uid="uid://dvy5nsh3x6a3v" path="res://core/managers/particles_manager/particles_manager.tscn" id="8_edoqx"]
+[ext_resource type="Script" uid="uid://c6yvfq7ynqv21" path="res://core/managers/level_loader.gd" id="9_o7dow"]
+[ext_resource type="PackedScene" uid="uid://brt1lxrovstmi" path="res://scenes/gui/loading_screen/loading_screen.tscn" id="10_6fyre"]
 
 [node name="Game" type="Node" unique_id=838116718]
 process_mode = 3
@@ -47,6 +49,13 @@ script = ExtResource("7_camtn")
 [node name="ParticlesManager" parent="Systems" unique_id=1878848107 node_paths=PackedStringArray("spawn_target") instance=ExtResource("8_edoqx")]
 unique_name_in_owner = true
 spawn_target = NodePath("../../World/EffectsRoot")
+
+[node name="LevelLoader" type="Node" parent="Systems" unique_id=450312317 node_paths=PackedStringArray("game", "level_root", "loading_root")]
+script = ExtResource("9_o7dow")
+game = NodePath("../..")
+level_root = NodePath("../../World/LevelRoot")
+loading_screen_scene = ExtResource("10_6fyre")
+loading_root = NodePath("../../LoadingLayer/LoadingRoot")
 
 [node name="World" type="Node3D" parent="." unique_id=1825393418]
 process_mode = 1
@@ -109,6 +118,22 @@ mouse_behavior_recursive = 1
 [node name="FadeTransition" parent="TransitionLayer/TransitionRoot" unique_id=1517267118 instance=ExtResource("7_xmhhf")]
 unique_name_in_owner = true
 layout_mode = 1
+
+[node name="LoadingLayer" type="CanvasLayer" parent="." unique_id=397272239]
+process_mode = 3
+layer = 40
+
+[node name="LoadingRoot" type="Control" parent="LoadingLayer" unique_id=808740094]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
 
 [node name="DebugLayer" type="CanvasLayer" parent="." unique_id=373099362]
 layer = 40

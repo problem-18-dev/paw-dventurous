@@ -1,6 +1,7 @@
 class_name Credits
 extends Node3D
 
+const UID := "uid://boe0k4iupyv76"
 const MAIN_MENU_UID := "uid://d0b07hmqa1wmt"
 
 

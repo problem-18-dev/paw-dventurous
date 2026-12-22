@@ -10,16 +10,8 @@ func set_parent(new_parent: Node) -> void:
 
 
 func _load_level(level: LevelConfig.Level) -> void:
-	# Clear current level if exists.
-	if is_instance_valid(game.current_level):
-		game.current_level.queue_free()
-		game.current_level = null
-		await game.get_tree().process_frame
-
-	# Load new level.
-	game.current_level_id = level
-	game.current_level = LevelConfig.get_packed_level(level).instantiate()
-	game.level_root.add_child(game.current_level)
+	await game.level_loader.load_level(level)
+	await game.level_loader.level_loaded
 
 
 func _load_hud(hud_uid: String) -> void:

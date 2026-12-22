@@ -11,6 +11,7 @@ const SPIN_VEL := Vector3.UP * deg_to_rad(90)
 @onready var knife_model: Node3D = $KnifeModel
 @onready var shape: CollisionShape3D = $Shape
 @onready var hitbox: Hitbox3D = $Hitbox3D
+@onready var blob_shadow: BlobShadowCompat = $BlobShadowCompat3D
 
 
 func _ready() -> void:
@@ -33,6 +34,7 @@ func deactivate() -> void:
 
 
 func _disable() -> void:
+	blob_shadow.hide()
 	hitbox.disable()
 
 
@@ -51,8 +53,10 @@ func _on_sleeping_state_changed() -> void:
 	if not sleeping:
 		return
 
+	_disable()
 	_fade_out()
 
 
 func _on_timeout_timer_timeout() -> void:
+	_disable()
 	_fade_out()

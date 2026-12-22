@@ -33,3 +33,7 @@ metadata/_custom_type_script = "uid://ftnulhj1u5l7"
 shape = SubResource("BoxShape3D_1xhu4")
 debug_color = Color(0, 1, 0.08235294, 1)
 debug_fill = false
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=721396050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+aabb = AABB(-0.4, -0.3, -0.4, 0.8, 0.6, 0.8)

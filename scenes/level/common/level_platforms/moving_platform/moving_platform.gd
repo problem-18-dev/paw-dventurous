@@ -79,8 +79,6 @@ func stay_down() -> void:
 
 ## Stops the tween. Resets position if [param reset] is set to [code]true[/code].
 func stop(reset := false) -> void:
-	_animation_player.play(&"RESET")
-
 	if _tween:
 		_tween.kill()
 

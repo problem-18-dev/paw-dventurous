@@ -1,11 +1,11 @@
 class_name GamePlaySetup
 extends GamePlayState
 
-const HUD_UID := "uid://c5krkfgodfymr"
-
 
 func enter(_data := { }) -> void:
-	_load_hud(HUD_UID)
+	await game.level_loader.prepare_loading()
+
+	_load_hud(HUD.UID)
 	_load_systems()
 	await _setup_level()
 	finished.emit(GamePlayIntro)

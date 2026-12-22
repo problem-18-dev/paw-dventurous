@@ -1,6 +1,8 @@
 class_name LevelSummaryHUD
 extends Control
 
+const UID := "uid://dlmvgg0cw8ptb"
+
 @onready var label: Label = $MarginContainer/VBoxContainer/Label
 @onready var continue_label: Label = $MarginContainer/VBoxContainer/ContinueLabel
 

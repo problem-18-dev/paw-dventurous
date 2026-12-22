@@ -11,8 +11,6 @@ extends Node
 ## Which level to use for override.
 @export var override_level: LevelConfig.Level
 
-var current_level_id: LevelConfig.Level
-var current_level: Level
 var current_hud: Control
 var player: Player
 
@@ -31,6 +29,7 @@ var player: Player
 @onready var crates_manager: CratesManager = %CratesManager
 @onready var checkpoint_manager: CheckpointManager = %CheckpointManager
 @onready var claim_manager: ClaimManager = %ClaimManager
+@onready var level_loader: LevelLoader = $Systems/LevelLoader
 @onready var fsm: StateMachine = $StateMachine
 
 
@@ -53,11 +52,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 ## Returns [code]true[/code] if there's a level after the current one
 func has_next_level() -> bool:
-	var current_index := levels.find(current_level_id)
+	var current_index := levels.find(level_loader.current_level_id)
 	return current_index < levels.size() - 1
 
 
 ## Returns the next level. Make sure to check with [method has_next_level] first.
 func get_next_level() -> LevelConfig.Level:
-	var current_index := levels.find(current_level_id)
+	var current_index := levels.find(level_loader.current_level_id)
 	return levels.get(current_index + 1)

@@ -57,17 +57,17 @@ fog_depth_end = 125.0
 
 [sub_resource type="Curve3D" id="Curve3D_pg7r4"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 0.995, 0, 0, 1, 0, 0, -1, 0, 3, -56, 0, 0, 2, 0, 0, -2, 0, 3, -64, 0, 0, 1, 0, 0, -1, 0, 3, -74.011, 0, 0, 1, 0, 0, -1, 0, 2, -79.009, 0, 0, 0, 0, 0, 0, 0, 2, -134.342),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, -0.505, 0, 0, 1, 0, 0, -1, 0, 3, -56, 0, 0, 2, 0, 0, -2, 0, 3, -64, 0, 0, 1, 0, 0, -1, 0, 3, -74.011, 0, 0, 1, 0, 0, -1, 0, 2, -79.009, 0, 0, 0, 0, 0, 0, 0, 2, -127.142),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
 point_count = 6
 
 [sub_resource type="Curve3D" id="Curve3D_41y1i"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 1, 0, 0, -1, 0, 1.987, -56.5, 0, 0, 1, 0, 0, -1, 0, 3, -62, 0, 0, 1, 0, 0, -1, 0, 2, -70, 0, 0, 0, 0, 0, 0, 0, 1.9916947, -97.49293),
-"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, -1, 0, 2, -97.493),
+"tilts": PackedFloat32Array(0, 0)
 }
-point_count = 5
+point_count = 2
 
 [sub_resource type="Resource" id="Resource_cwxw3"]
 script = ExtResource("4_d0bcb")
@@ -78,9 +78,12 @@ size = Vector3(4.5, 4, 53)
 [sub_resource type="BoxShape3D" id="BoxShape3D_cwxw3"]
 size = Vector3(1, 4, 25)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_41y1i"]
+size = Vector3(4.5, 4, 10)
+
 [sub_resource type="Curve3D" id="Curve3D_d0bcb"]
 _data = {
-"points": PackedVector3Array(0, 0, 2, 0, 0, -2, 0, 1.987, -55.5, 0, 0, 3, 0, 0, -3, 0, 3, -61.5, 0, 0, 1, 0, 0, -1, 0, 3, -68.998, 0, 0.4, 2, 0, -0.4, -1.9, 0, 2, -74),
+"points": PackedVector3Array(0, 0, 2, 0, 0, -2, 0, 3, -55.5, 0, 0, 3, 0, 0, -3, 0, 3, -61.5, 0, 0, 1, 0, 0, -1, 0, 3, -68.998, 0, 0.4, 2, 0, -0.4, -1.9, 0, 2, -74),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -90,30 +93,20 @@ size = Vector3(4.5, 4, 16)
 
 [sub_resource type="Curve3D" id="Curve3D_cwxw3"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, -1, 2.2, 2, -97.1, 0, 0, 0, 0, 0, 0, 2.2, 2, -128),
+"points": PackedVector3Array(0, 0, 0, 0, 0, -1, 1.5, 2, -97.1, 0, 0, 0, 0, 0, 0, 1.5, 2, -128),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xk2qn"]
-size = Vector3(2.2, 4, 29.9)
+size = Vector3(1.8000001, 4, 29.9)
 
 [sub_resource type="Curve3D" id="Curve3D_w5jpp"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, -1, -2.2, 2, -97.1, 0, 0, 0, 0, 0, 0, -2.2, 2, -128),
+"points": PackedVector3Array(0, 0, 0, 0, 0, -1, -1.5, 2, -97.1, 0, 0, 0, 0, 0, 0, -1.5, 2, -128),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
-
-[sub_resource type="Curve3D" id="Curve3D_5ow5e"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, -127.786, 0, 0, 0, 0, 0, 0, 0, 2, -134.337),
-"tilts": PackedFloat32Array(0, 0)
-}
-point_count = 2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_41y1i"]
-size = Vector3(4.5, 4, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_avce2"]
 size = Vector3(5.5, 3.2, 0.2)
@@ -228,10 +221,10 @@ camera_config = ExtResource("2_xk2qn")
 curve = SubResource("Curve3D_pg7r4")
 
 [node name="PathFollow3D" parent="LevelStartCamera/Path3D" index="0" unique_id=916712516]
-transform = Transform3D(1, 0, 0, 0, 0.9998406, -0.0178559, 0, 0.0178559, 0.9998406, 0, 2, 0.995)
+transform = Transform3D(1, 0, 0, 0, 0.9998317, -0.018347219, 0, 0.018347219, 0.9998317, 0, 2, -0.505)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(1, 0, 0, 0, 0.9396196, 0.34199354, 0, -0.34199354, 0.9396196, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9396195, 0.3419935, 0, -0.3419935, 0.9396195, 0, 0, 0)
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
@@ -265,6 +258,10 @@ shape = SubResource("BoxShape3D_23iga")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Sections/Start/Area3D" index="1" unique_id=34024186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -81.399994)
 shape = SubResource("BoxShape3D_cwxw3")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Sections/Start/Area3D" index="2" unique_id=1510121239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -126.19998)
+shape = SubResource("BoxShape3D_41y1i")
 
 [node name="Checkpoint" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="1" unique_id=1046360576 instance=ExtResource("2_0jhew")]
 config_resource = ExtResource("6_cwxw3")
@@ -316,7 +313,7 @@ input_ray_pickable = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/SplitRight/Area3D" index="0" unique_id=670069218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.5, -107)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.5, -107)
 shape = SubResource("BoxShape3D_xk2qn")
 
 [node name="SplitLeft" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="3" unique_id=1199499005 instance=ExtResource("2_0jhew")]
@@ -343,35 +340,8 @@ input_ray_pickable = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/SplitLeft/Area3D" index="0" unique_id=1971929082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.5, -107)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.5, -107)
 shape = SubResource("BoxShape3D_xk2qn")
-
-[node name="End" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="4" unique_id=601038715 instance=ExtResource("2_0jhew")]
-config_resource = ExtResource("4_cwxw3")
-
-[node name="Path3D" type="Path3D" parent="Sections/End" index="1" unique_id=455855524]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7)
-curve = SubResource("Curve3D_5ow5e")
-debug_custom_color = Color(3.272891e-06, 0.7355039, 0.8920987, 1)
-
-[node name="PhantomCamera3D" type="Node3D" parent="Sections/End" index="2" unique_id=1080937486 node_paths=PackedStringArray("follow_path")]
-transform = Transform3D(1, 0, 0, 0, 0.93969256, 0.3420201, 0, -0.3420201, 0.93969256, 0, 0, 0)
-script = ExtResource("3_xk2qn")
-follow_mode = 4
-follow_path = NodePath("../Path3D")
-tween_resource = SubResource("Resource_cwxw3")
-tween_on_load = false
-follow_offset = Vector3(0, 0, 2)
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
-
-[node name="Area3D" type="Area3D" parent="Sections/End" index="3" unique_id=836440647]
-collision_layer = 0
-input_ray_pickable = false
-monitorable = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/End/Area3D" index="0" unique_id=1252970501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -126.19998)
-shape = SubResource("BoxShape3D_41y1i")
 
 [node name="InvisibleWall" type="StaticBody3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="0" unique_id=1678006653]
 collision_layer = 2
@@ -473,11 +443,11 @@ collision_mask = 0
 size = Vector3(1.5, 2.1, 11.8)
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="Geometry/Floor" index="12" unique_id=1803279279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -108.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999986, -108.2)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
-size = Vector3(0.2, 4, 30)
+size = Vector3(0.2, 4.2000003, 30)
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="Geometry/Floor" index="13" unique_id=1744682220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.15000007, -76.700005)
@@ -724,56 +694,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6510626e-07, -56)
 
 [node name="VerticalMovingPlatform" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="0" unique_id=1610650084 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -10.7)
-stay_up_duration = 4.0
+stay_up_duration = 3.3
 stay_down_duration = 2.5
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform2" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="1" unique_id=1413945219 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -13.5)
 start_delay = 1.0
-stay_up_duration = 4.0
+stay_up_duration = 3.3
 stay_down_duration = 2.5
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform3" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="2" unique_id=929483487 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -16.3)
 start_delay = 2.0
-stay_up_duration = 4.0
+stay_up_duration = 3.3
 stay_down_duration = 2.5
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable1" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="3" unique_id=1764079564 instance=ExtResource("3_0hd4q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -36.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10000004, -3, -36.500004)
 auto_start = false
-stay_up_duration = 2.0
+stay_up_duration = 4.0
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform5" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="4" unique_id=1141499021 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -33.7)
 stay_up_duration = 5.0
 stay_down_duration = 2.5
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform6" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="5" unique_id=227422629 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -39.3)
 stay_up_duration = 5.0
 stay_down_duration = 2.5
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable2" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="6" unique_id=81155195 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -45.100002)
 auto_start = false
 stay_up_duration = 3.5
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable3" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="7" unique_id=1893818439 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -47.9)
@@ -781,8 +737,6 @@ auto_start = false
 stay_up_duration = 3.5
 stay_down_duration = 2.5
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable4" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="8" unique_id=62475624 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -50.7)
@@ -790,34 +744,24 @@ auto_start = false
 stay_up_duration = 3.5
 stay_down_duration = 2.5
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalPlatform" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="9" unique_id=671987701 instance=ExtResource("4_iqblc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -64.3)
 
 [node name="VerticalMovingPlatform4" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="10" unique_id=1606959342 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -61.5)
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform7" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="11" unique_id=454331680 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, -67.1)
 stay_up_duration = 0.5
 stay_down_duration = 1.0
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform9" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="12" unique_id=1841421338 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -104.5)
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform10" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="13" unique_id=767696894 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -107.3)
 stay_up_duration = 2.0
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable6" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="14" unique_id=1599327810 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -110.1)
@@ -825,8 +769,6 @@ auto_start = false
 stay_up_duration = 4.0
 stay_down_duration = 1.0
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="Triggerable5" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="15" unique_id=1428775316 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -112.9)
@@ -834,25 +776,17 @@ auto_start = false
 stay_up_duration = 4.0
 stay_down_duration = 1.0
 move_loops = 1
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform13" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="16" unique_id=743833445 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -115.700005)
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform14" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="17" unique_id=1277251899 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -3, -118.50001)
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="VerticalMovingPlatform8" parent="Platforms" parent_id_path=PackedInt32Array(2141573530) index="18" unique_id=1270540852 instance=ExtResource("3_0hd4q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1999999, -3, -76.5)
 stay_up_duration = 0.75
 stay_down_duration = 0.75
-tween_down_ease = 0
-tween_down_trans = 10
 
 [node name="TriggerCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="0" unique_id=2116216175 instance=ExtResource("3_djdl3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -31)

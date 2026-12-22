@@ -1,6 +1,8 @@
 class_name HUD
 extends Control
 
+const UID := "uid://c5krkfgodfymr"
+
 @onready var lives_label: Label = %LivesLabel
 @onready var score_label: Label = %ScoreLabel
 
