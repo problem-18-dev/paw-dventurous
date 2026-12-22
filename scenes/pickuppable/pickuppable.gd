@@ -18,10 +18,6 @@ func _ready() -> void:
 	_float()
 
 
-func _process(delta: float) -> void:
-	_model.rotate_y(ROTATE_SPEED * delta)
-
-
 func _apply_data() -> void:
 	if not data:
 		return

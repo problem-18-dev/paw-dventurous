@@ -12,6 +12,7 @@ var positions: Array[Vector3] = []
 var previous_position_pointer := 0
 var next_position_pointer := 0
 var is_flipped := false
+var is_hussed := false
 
 @onready var fsm: StateMachine = $StateMachine
 @onready var shape: CollisionShape3D = $Shape
@@ -25,17 +26,6 @@ var is_flipped := false
 @onready var huss_component: HussComponent = $HussComponent
 
 
-func _get_configuration_warnings() -> PackedStringArray:
-	var errors: PackedStringArray = []
-	if find_children("*", "Marker3D").is_empty():
-		errors.append("No patrol positions given. Add markers as a child. Order matters!")
-
-	if not data:
-		errors.append("No enemy data given.")
-
-	return errors
-
-
 func _ready() -> void:
 	_apply_data()
 
@@ -47,9 +37,20 @@ func _ready() -> void:
 	fsm.change_state(EnemyTurn)
 
 
+func _get_configuration_warnings() -> PackedStringArray:
+	var errors: PackedStringArray = []
+	if find_children("*", "Marker3D").is_empty():
+		errors.append("No patrol positions given. Add markers as a child. Order matters!")
+
+	if not data:
+		errors.append("No enemy data given.")
+
+	return errors
+
+
 ## Flips the enemy if can be flipped.
 func flip() -> void:
-	if not data.can_flip:
+	if not data.can_flip and not is_hussed:
 		return
 
 	if is_flipped:
@@ -61,7 +62,7 @@ func flip() -> void:
 
 ## Returns [code]true[/code] enemy can be bounced off of.
 func can_bounce() -> bool:
-	return not is_flipped
+	return not is_flipped and not is_hussed
 
 
 ## Returns [code]true[/code] if the enemy has more than two positions to loop between.

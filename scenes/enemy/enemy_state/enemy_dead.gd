@@ -18,6 +18,7 @@ func _physics_update(_delta: float) -> void:
 
 
 func _huss(hitbox: Hitbox3D) -> void:
+	enemy.is_hussed = true
 	enemy.shape.set_deferred(&"disabled", true)
 	enemy.hitbox.disable()
 	enemy.hurtbox.is_invincible = true

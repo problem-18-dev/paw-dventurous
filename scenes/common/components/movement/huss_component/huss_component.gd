@@ -72,7 +72,7 @@ func _handle_velocity_change(direction: Vector3) -> void:
 		random.y,
 		(direction.z + random.z) * HUSS_FORCE,
 	)
-	target.set(property, velocity_direction)
+	target.set_deferred(property, velocity_direction)
 
 
 func _tween_scale_and_free() -> void:

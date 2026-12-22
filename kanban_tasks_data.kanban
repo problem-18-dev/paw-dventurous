@@ -11,25 +11,24 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
 				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
-				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
 				"44efd528-a846-4646-8640-43b530afacec",
-				"b83878fb-08d4-4eda-ae24-2319dd78f565",
-				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"bc260755-cf07-408b-8f71-3b09d7e7e014",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
+				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"f5829c40-1d82-4bf4-964b-042b40b9c245",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
+				"b83878fb-08d4-4eda-ae24-2319dd78f565",
 				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763",
-				"3db39960-a4e0-42f4-9657-e6ee0f23f16c"
+				"cfc56548-697d-45cf-9b2d-5e3de0693b65"
 			]
 		},
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
 			"tasks": [
+				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc"
 			]
 		},
@@ -690,16 +689,20 @@
 		},
 		{
 			"uuid": "61399d34-6f3e-4560-8e9d-e3dd43224f94",
-			"title": "[Feat] Attack juice",
+			"title": "[Feat] Game juice",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": [
 				{
-					"details": "Enemies flash on attack",
+					"details": "Enemies mesh flash on attack",
 					"done": false
 				},
 				{
-					"details": "Crates juice on attack",
+					"details": "Better crates juice on attack",
+					"done": false
+				},
+				{
+					"details": "Player model stretch/squash",
 					"done": false
 				}
 			]
@@ -801,7 +804,7 @@
 		},
 		{
 			"uuid": "b83878fb-08d4-4eda-ae24-2319dd78f565",
-			"title": "[Feat] Convert player state stats into a resource",
+			"title": "[Bonus] Convert player state stats into a resource",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
@@ -809,13 +812,13 @@
 		{
 			"uuid": "44efd528-a846-4646-8640-43b530afacec",
 			"title": "[Feat] Handle death",
-			"description": "",
+			"description": "Pause for 0.5s, fade to black.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},
 		{
 			"uuid": "cfc56548-697d-45cf-9b2d-5e3de0693b65",
-			"title": "[Feat] Improve explosion particles",
+			"title": "[Bonus] Improve explosion particles",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
@@ -837,14 +840,7 @@
 		{
 			"uuid": "e4874ffd-82e5-4695-9c1e-df943c2e160f",
 			"title": "[Feat] Preload all particles at game start",
-			"description": "",
-			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
-		},
-		{
-			"uuid": "3db39960-a4e0-42f4-9657-e6ee0f23f16c",
-			"title": "[Feat] Dark mist or fog on fall zones",
-			"description": "Abandoned\n",
+			"description": "All particles should render for a two or three frames on game start, preferably during loading screen.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
 		},
