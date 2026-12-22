@@ -15,16 +15,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func enter(data := { }) -> void:
-	var fade_out: bool = data.get("fade", true)
-	if fade_out:
-		await game.fade_transition.fade_out()
-
+	await _fade(data.get("fade", true))
 	await _show_summary()
 	_show_hud()
 
 	# Only save next level if one exists, otherwise the game is over and we save the last level.
 	var level_to_save := game.get_next_level() \
-			if game.has_next_level() else game.level_loader.current_level_id
+			if game.has_next_level() else game.get_current_level_id()
 	_save_persistence(level_to_save)
 
 	game.fade_transition.fade_in()
@@ -52,7 +49,7 @@ func _show_summary() -> void:
 	await game.level_loader.prepare_loading()
 	await game.level_loader.load_level(LevelConfig.Level.LEVEL_SUMMARY)
 	await game.level_loader.level_loaded
-	game.level_loader.current_level.ready_to_continue.connect(
+	(game.get_current_level() as Node as SummaryLevel).ready_to_continue.connect(
 		_on_ready_to_continue,
 		CONNECT_ONE_SHOT,
 	)
@@ -60,6 +57,13 @@ func _show_summary() -> void:
 	if is_instance_valid(game.player):
 		game.player.queue_free()
 		game.player = null
+
+
+func _fade(should_fade: bool) -> void:
+	if not should_fade:
+		return
+
+	await game.fade_transition.fade_out()
 
 
 func _on_ready_to_continue() -> void:

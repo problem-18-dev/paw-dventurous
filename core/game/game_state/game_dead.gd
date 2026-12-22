@@ -4,7 +4,7 @@ extends GamePlayState
 
 func enter(_data := { }) -> void:
 	GameManager.take_life()
-	_save_persistence(game.level_loader.current_level_id)
+	_save_persistence(game.get_current_level_id())
 	_restart()
 
 

@@ -60,3 +60,13 @@ func has_next_level() -> bool:
 func get_next_level() -> LevelConfig.Level:
 	var current_index := levels.find(level_loader.current_level_id)
 	return levels.get(current_index + 1)
+
+
+## Returns the current level appointed in the [LevelLoader].
+func get_current_level() -> Level:
+	return level_loader.current_level
+
+
+## Returns the current level id appointed in the [LevelLoader].
+func get_current_level_id() -> LevelConfig.Level:
+	return level_loader.current_level_id

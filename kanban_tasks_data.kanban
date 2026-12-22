@@ -28,7 +28,6 @@
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
 			"tasks": [
-				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc"
 			]
 		},
@@ -37,6 +36,7 @@
 			"title": "Done",
 			"tasks": [
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
+				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
 				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
 				"4a7a90e1-5d52-4f89-9b4c-7c45a76dd08f",
 				"ff533135-9932-406c-b15a-b4284e7329e0",

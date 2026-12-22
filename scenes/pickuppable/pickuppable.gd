@@ -11,10 +11,12 @@ const FLOAT_DURATION := 5.0
 @export var data: PickuppableResource
 
 @onready var _model: Node3D = $Model
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:
 	_apply_data()
+	_rotate()
 	_float()
 
 
@@ -26,6 +28,10 @@ func _apply_data() -> void:
 		name = data.name
 
 	_model.add_child(data.model.instantiate())
+
+
+func _rotate() -> void:
+	_animation_player.play(&"rotate", -1, signf(randf() - 0.5))
 
 
 func _float() -> void:
