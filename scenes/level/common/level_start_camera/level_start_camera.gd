@@ -6,11 +6,14 @@ extends Node3D
 signal finished
 
 const SPEED := 10.0
+const SKIP_SPEED_SCALE := 3.0
 
 @export var camera_config: CameraSectionConfigResource
 @export_group("Tween")
 @export var ease_type := Tween.EaseType.EASE_IN_OUT
 @export var trans_type := Tween.TransitionType.TRANS_EXPO
+
+var _tween: Tween
 
 @onready var path: Path3D = $Path3D
 @onready var path_follow: PathFollow3D = $Path3D/PathFollow3D
@@ -23,6 +26,11 @@ func _ready() -> void:
 
 	_setup_path_follow()
 	_setup_camera()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"jump"):
+		_skip()
 
 
 func _get_configuration_warnings() -> PackedStringArray:
@@ -40,14 +48,20 @@ func is_valid() -> bool:
 func tween_camera() -> void:
 	camera.priority = CameraConfig.PRIORITY_INTRO
 
-	var tween := create_tween()
-	tween.set_ease(ease_type).set_trans(trans_type)
+	_tween = create_tween()
+	_tween.set_ease(ease_type).set_trans(trans_type)
 	var speed := path.curve.get_baked_length() / SPEED
-	tween.tween_property(path_follow, "progress_ratio", 0.0, speed).from(1.0)
-	await tween.finished
+	_tween.tween_property(path_follow, "progress_ratio", 0.0, speed).from(1.0)
+	await _tween.finished
 
 	camera.priority = CameraConfig.PRIORITY_INACTIVE
 	finished.emit()
+
+
+## Skips the intro tween by speeding up with [member SKIP_SPEED_SCALE] if valid.
+func _skip() -> void:
+	if _tween and _tween.is_running():
+		_tween.set_speed_scale(SKIP_SPEED_SCALE)
 
 
 func _setup_path_follow() -> void:

@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://d0b07hmqa1wmt"]
 
 [ext_resource type="Script" uid="uid://dnjd55086cvow" path="res://scenes/gui/main_menu/main_menu.gd" id="1_7fxqr"]
+[ext_resource type="Script" uid="uid://cfqiw2m0mmtiy" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="2_dioda"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_00x87"]
 font_size = 32
+
+[sub_resource type="Texture2D" id="Texture2D_myec3"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_dioda")
+path = "jump"
+metadata/_custom_type_script = "uid://cfqiw2m0mmtiy"
 
 [node name="MainMenu" type="Control" unique_id=398232559]
 layout_mode = 3
@@ -57,6 +65,23 @@ layout_mode = 2
 size_flags_horizontal = 4
 disabled = true
 text = "Settings"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=898756782]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 12
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1480757405]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+texture = SubResource("Texture2D_myec3")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2145684222]
+layout_mode = 2
+text = "Confirm"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]

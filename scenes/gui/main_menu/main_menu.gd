@@ -9,12 +9,22 @@ const UID := "uid://d0b07hmqa1wmt"
 
 func _ready() -> void:
 	_check_continue()
+	_grab_focus()
 
 
 func _check_continue() -> void:
 	var should_continue := GamePersistenceManager.game_persistence_exists()
 	continue_button.visible = should_continue
 	continue_button.disabled = not should_continue
+	continue_button.grab_focus.call_deferred()
+
+
+func _grab_focus() -> void:
+	if continue_button.visible:
+		continue_button.grab_focus.call_deferred()
+		return
+
+	new_game_button.grab_focus.call_deferred()
 
 
 func _go_to_game() -> void:

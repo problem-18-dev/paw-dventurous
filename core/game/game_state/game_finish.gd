@@ -4,15 +4,6 @@ extends GameState
 const NO_FADE := false
 
 var _summary: SummaryLevel
-var _allow_input := false
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not _allow_input:
-		return
-
-	if event.is_action_pressed(&"jump"):
-		_continue()
 
 
 func enter(data := { }) -> void:
@@ -54,7 +45,7 @@ func _show_summary() -> void:
 	_summary = LevelConfig.get_packed_level(LevelConfig.Level.LEVEL_SUMMARY).instantiate()
 	game.level_root.add_child(_summary)
 
-	_summary.ready_to_continue.connect(_on_ready_to_continue, CONNECT_ONE_SHOT)
+	_summary.ready_to_continue.connect(_continue, CONNECT_ONE_SHOT)
 
 	if is_instance_valid(game.player):
 		game.player.queue_free()
@@ -66,7 +57,3 @@ func _fade(should_fade: bool) -> void:
 		return
 
 	await game.fade_transition.fade_out()
-
-
-func _on_ready_to_continue() -> void:
-	_allow_input = true

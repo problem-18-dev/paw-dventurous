@@ -11,17 +11,22 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
+				"56b31168-05c4-48d0-9897-05489c6f9386",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"bc260755-cf07-408b-8f71-3b09d7e7e014",
+				"a2a8dda4-9cf8-41dc-ac2d-a021aba78e55",
+				"93a98852-4854-423d-84c0-3e34f7ee20ac",
+				"f23550a5-90e9-4c19-8e87-93e9f955c395",
+				"6caa7717-de5c-4041-b7d1-e7257caf4af6",
 				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
-				"f5829c40-1d82-4bf4-964b-042b40b9c245",
 				"0ca76de3-890d-4d7b-b0c9-693d7784ed6f",
 				"2e9290d8-c7d7-4626-8e54-6decb3817b2d",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
-				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763"
+				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763",
+				"f5829c40-1d82-4bf4-964b-042b40b9c245"
 			]
 		},
 		{
@@ -33,6 +38,7 @@
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
 			"title": "Done",
 			"tasks": [
+				"8266908b-848d-458b-b0d8-28b8213a79b8",
 				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
 				"44efd528-a846-4646-8640-43b530afacec",
 				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
@@ -720,7 +726,24 @@
 			"title": "[Feat] Oo ii aa ii easter egg",
 			"description": "This easter egg should occur when all the tennis balls in the game have been collected.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
+			"steps": [
+				{
+					"details": "At end of game",
+					"done": false
+				},
+				{
+					"details": "When all tennis balls collected (levels x 3)",
+					"done": false
+				},
+				{
+					"details": "Teddy and cats doing the \"oo ii oo\" dance",
+					"done": false
+				},
+				{
+					"details": "Disco lights",
+					"done": false
+				}
+			]
 		},
 		{
 			"uuid": "9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
@@ -864,7 +887,56 @@
 			"title": "[Feat] Replace all levels with blender models",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
-			"steps": []
+			"steps": [
+				{
+					"details": "Wall (variants?)",
+					"done": false
+				},
+				{
+					"details": "Floor",
+					"done": false
+				},
+				{
+					"details": "Ceiling",
+					"done": false
+				},
+				{
+					"details": "Window",
+					"done": false
+				},
+				{
+					"details": "Door",
+					"done": false
+				},
+				{
+					"details": "Checkpoint",
+					"done": false
+				},
+				{
+					"details": "Door frame",
+					"done": false
+				},
+				{
+					"details": "Finish area",
+					"done": false
+				},
+				{
+					"details": "Knife\n",
+					"done": false
+				},
+				{
+					"details": "Sweeping mom",
+					"done": false
+				},
+				{
+					"details": "Spikes",
+					"done": false
+				},
+				{
+					"details": "All crates",
+					"done": false
+				}
+			]
 		},
 		{
 			"uuid": "0ca76de3-890d-4d7b-b0c9-693d7784ed6f",
@@ -879,6 +951,146 @@
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
+		},
+		{
+			"uuid": "8266908b-848d-458b-b0d8-28b8213a79b8",
+			"title": "[Feat] Add controller support",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "All buttons works with controller",
+					"done": true
+				},
+				{
+					"details": "All menu interactions",
+					"done": true
+				},
+				{
+					"details": "All gameplay interactions",
+					"done": true
+				},
+				{
+					"details": "Pause menu",
+					"done": true
+				}
+			]
+		},
+		{
+			"uuid": "93a98852-4854-423d-84c0-3e34f7ee20ac",
+			"title": "[Feat] Pause menu",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Continue",
+					"done": false
+				},
+				{
+					"details": "Settings",
+					"done": false
+				},
+				{
+					"details": "Exit to main menu",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "f23550a5-90e9-4c19-8e87-93e9f955c395",
+			"title": "[Feat] Settings menu",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Toggle vsync",
+					"done": false
+				},
+				{
+					"details": "Toggle fog\n",
+					"done": false
+				},
+				{
+					"details": "Toggle glow",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "6caa7717-de5c-4041-b7d1-e7257caf4af6",
+			"title": "[Feat] Level select",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Allow level selection",
+					"done": false
+				},
+				{
+					"details": "Level selectable only after completion",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "56b31168-05c4-48d0-9897-05489c6f9386",
+			"title": "Feat] Add life protection",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Drops from crate",
+					"done": false
+				},
+				{
+					"details": "Protects player from spike/enemy damage",
+					"done": false
+				},
+				{
+					"details": "Doesn't protect from fall",
+					"done": false
+				}
+			]
+		},
+		{
+			"uuid": "a2a8dda4-9cf8-41dc-ac2d-a021aba78e55",
+			"title": "[Feat] Create player model and animations",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": [
+				{
+					"details": "Idle",
+					"done": false
+				},
+				{
+					"details": "Walk",
+					"done": false
+				},
+				{
+					"details": "Jump",
+					"done": false
+				},
+				{
+					"details": "Fall",
+					"done": false
+				},
+				{
+					"details": "Attack",
+					"done": false
+				},
+				{
+					"details": "Death from fall",
+					"done": false
+				},
+				{
+					"details": "Death from damage",
+					"done": false
+				},
+				{
+					"details": "Finish dance",
+					"done": false
+				}
+			]
 		}
 	],
 	"layout": {
