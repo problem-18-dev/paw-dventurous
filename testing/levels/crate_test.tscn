@@ -72,11 +72,11 @@ follow_offset = Vector3(0, 0, 2)
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="0" unique_id=2020700304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.60000014)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.1551756)
 use_collision = true
 collision_layer = 2
 collision_mask = 0
-size = Vector3(5.5, 0.25, 6.7000003)
+size = Vector3(5.5, 0.25, 10.210352)
 
 [node name="DropCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="0" unique_id=2116216175 instance=ExtResource("6_7ikt1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.125, 0)
@@ -94,6 +94,56 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.125, 0)
 
 [node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="4" unique_id=1637156297 instance=ExtResource("11_ijmvd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.100000024, 0.12499993, 1.3000001)
+
+[node name="DropCrate9" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="5" unique_id=560844853 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714566, 0.19426978, -3.3463173)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate13" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="6" unique_id=883698904 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.5442698, -3.3463173)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate15" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="7" unique_id=711795575 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.5442698, -2.9463177)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate16" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="8" unique_id=670951375 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.5442698, -2.9463177)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate17" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="9" unique_id=1680068526 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.5442698, -3.7463188)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate18" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="10" unique_id=937203906 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.5442698, -3.7463188)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate14" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="11" unique_id=1069420711 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.5442698, -3.3463173)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate10" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="12" unique_id=1079032608 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.19426978, -2.9463177)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate11" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="13" unique_id=2146754818 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.19426978, -3.746317)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate12" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="14" unique_id=192946972 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.19426978, -3.746317)
+drop_crate_data = ExtResource("7_sun5w")
+
+[node name="DropCrate19" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="15" unique_id=18493878 instance=ExtResource("6_7ikt1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.8942697, -3.3463173)
+drop_crate_data = ExtResource("8_7ikt1")
+
+[node name="RandomCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="16" unique_id=1780195240 instance=ExtResource("11_ijmvd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11714578, 0.19426978, -2.9463177)
+
+[node name="ExplosiveCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="17" unique_id=1912501364 instance=ExtResource("10_yflit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28285432, 0.19426978, -3.3463173)
 
 [node name="FinishArea" parent="." index="13" unique_id=1430603686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15.639232)

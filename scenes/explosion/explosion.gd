@@ -4,7 +4,12 @@ extends CPUParticles3D
 
 const UID := "uid://o53lutrltpfc"
 
-@export_tool_button("Explode") var explode_action: Callable = play
+@export_tool_button(
+	"Explode"
+) var explode_action: Callable = func() -> void:
+	play()
+	for particle in particles:
+		particle.restart()
 
 var _particles_finished := 0
 

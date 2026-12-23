@@ -215,7 +215,7 @@ shadow_opacity = 0.95
 directional_shadow_max_distance = 59.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 1, -0.6999996)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 1, -16.699999)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("2_xk2qn")
@@ -227,11 +227,11 @@ curve = SubResource("Curve3D_pg7r4")
 transform = Transform3D(1, 0, 0, 0, 0.9998286, -0.018515347, 0, 0.018515347, 0.9998286, 0, 2, -1)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(1, 0, 0, 0, 0.9396286, 0.34199616, 0, -0.34199616, 0.9396286, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.93962836, 0.34199673, 0, -0.34199673, 0.93962836, 0, 0, 0)
 tween_resource = SubResource("Resource_23iga")
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.6999996)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18.699999)
 camera_preset = ExtResource("2_xk2qn")
 
 [node name="Start" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_0jhew")]
