@@ -3,8 +3,6 @@ extends GamePlayState
 
 
 func enter(_data := { }) -> void:
-	await game.level_loader.prepare_loading()
-
 	_load_hud(HUD.UID)
 	_load_systems()
 	await _setup_level()
@@ -12,9 +10,6 @@ func enter(_data := { }) -> void:
 
 
 func _load_systems() -> void:
-	# Load persistence data.
-	game.persistence_manager.load_persistence()
-
 	game.claim_manager.clear()
 	game.checkpoint_manager.clear()
 	game.crates_manager.reset_destroyable_crate_counts()

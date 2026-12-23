@@ -1,6 +1,8 @@
 class_name Game
 extends Node
 
+const UID := "uid://bni0yp1s2pckh"
+
 ## The order of levels to play.
 @export var levels: Array[LevelConfig.Level]
 @export_group("Debug")
@@ -29,7 +31,8 @@ var player: Player
 @onready var crates_manager: CratesManager = %CratesManager
 @onready var checkpoint_manager: CheckpointManager = %CheckpointManager
 @onready var claim_manager: ClaimManager = %ClaimManager
-@onready var level_loader: LevelLoader = $Systems/LevelLoader
+@onready var particles_manager: ParticlesManager = %ParticlesManager
+@onready var level_loader: LevelLoader = %LevelLoader
 @onready var fsm: StateMachine = $StateMachine
 
 
@@ -42,7 +45,7 @@ func _ready() -> void:
 		fsm.change_state(GameFinish, { "fade": GameFinish.NO_FADE })
 		return
 
-	fsm.change_state(GamePlaySetup)
+	fsm.change_state(GamePreload)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

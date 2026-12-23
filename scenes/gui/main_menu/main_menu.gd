@@ -1,7 +1,7 @@
 class_name MainMenu
 extends Control
 
-const GAME_UID := "uid://bni0yp1s2pckh"
+const UID := "uid://d0b07hmqa1wmt"
 
 @onready var continue_button: Button = %ContinueButton
 @onready var new_game_button: Button = %NewGameButton
@@ -18,7 +18,7 @@ func _check_continue() -> void:
 
 
 func _go_to_game() -> void:
-	get_tree().change_scene_to_file(GAME_UID)
+	get_tree().change_scene_to_file(Game.UID)
 
 
 func _on_continue_button_pressed() -> void:

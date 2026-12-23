@@ -28,6 +28,11 @@ func _connect_particles() -> void:
 		particle.finished.connect(_on_particle_finished)
 
 
+func _finish() -> void:
+	animation_player.play(&"RESET")
+	finished.emit()
+
+
 func _on_particle_finished() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -35,10 +40,8 @@ func _on_particle_finished() -> void:
 	_particles_finished += 1
 
 	if _particles_finished >= particles.size():
-		animation_player.play(&"RESET")
-		finished.emit()
+		_finish()
 
 
 func _on_visible_on_screen_enabler_3d_screen_exited() -> void:
-	animation_player.play(&"RESET")
-	finished.emit()
+	_finish()

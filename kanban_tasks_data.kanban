@@ -11,7 +11,7 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
+				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
 				"44efd528-a846-4646-8640-43b530afacec",
 				"bc260755-cf07-408b-8f71-3b09d7e7e014",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
@@ -21,20 +21,20 @@
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
 				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763",
-				"cfc56548-697d-45cf-9b2d-5e3de0693b65"
+				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
+				"287cd607-c4f3-4778-b2da-a586cad98f02"
 			]
 		},
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": [
-				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
 			"title": "Done",
 			"tasks": [
+				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
 				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
 				"9694e6ae-8f7f-4046-81ac-402d0bf3dd48",
@@ -861,6 +861,13 @@
 		{
 			"uuid": "bc260755-cf07-408b-8f71-3b09d7e7e014",
 			"title": "[Feat] Replace all levels with blender models",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "287cd607-c4f3-4778-b2da-a586cad98f02",
+			"title": "New task",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []

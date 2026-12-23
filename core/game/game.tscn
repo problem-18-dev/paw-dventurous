@@ -51,6 +51,7 @@ unique_name_in_owner = true
 spawn_target = NodePath("../../World/EffectsRoot")
 
 [node name="LevelLoader" type="Node" parent="Systems" unique_id=450312317 node_paths=PackedStringArray("game", "level_root", "loading_root")]
+unique_name_in_owner = true
 script = ExtResource("9_o7dow")
 game = NodePath("../..")
 level_root = NodePath("../../World/LevelRoot")

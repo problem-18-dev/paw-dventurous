@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dy3iu6vei5pf2"]
+
+[ext_resource type="Script" uid="uid://cx0jbhqr3xus2" path="res://scenes/preload/preload.gd" id="1_cou3q"]
+[ext_resource type="PackedScene" uid="uid://0y26aowje57c" path="res://scenes/pickuppable/models/life/life_model.tscn" id="2_18e3y"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_m0qs1"]
+[ext_resource type="PackedScene" uid="uid://psg68ajiatye" path="res://scenes/pickuppable/models/treat/treat_model.tscn" id="3_rvrth"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_sqg7g"]
+[ext_resource type="PackedScene" uid="uid://q6u6v5pp183v" path="res://scenes/enemy/enemy_model/mom/mom_model.tscn" id="4_301ty"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_l7wrg"]
+[ext_resource type="PackedScene" uid="uid://lgxfpinhu6wk" path="res://scenes/obstacle/knife_model/knife_model.tscn" id="5_m0qs1"]
+[ext_resource type="PackedScene" uid="uid://bv0jfd8vuedte" path="res://scenes/player/player_model/player_model.tscn" id="6_sqg7g"]
+[ext_resource type="PackedScene" uid="uid://dvkvs8tlo8utk" path="res://scenes/obstacle/spikes/assets/spikes_model.tscn" id="7_l7wrg"]
+[ext_resource type="PackedScene" uid="uid://cu8rxxtwmebfv" path="res://scenes/enemy/enemy_model/roomba/roomba_model.tscn" id="8_uypr0"]
+[ext_resource type="PackedScene" uid="uid://sum71i0o815l" path="res://scenes/pickuppable/models/tennis_ball/tennis_ball_model.tscn" id="9_lrmf4"]
+
+[sub_resource type="Resource" id="Resource_301ty"]
+script = ExtResource("4_l7wrg")
+
+[sub_resource type="Environment" id="Environment_m0qs1"]
+
+[node name="Preload" type="Node3D" unique_id=1920593284]
+script = ExtResource("1_cou3q")
+
+[node name="SpawnMarker" type="Marker3D" parent="." unique_id=541349925]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1056768518]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.6)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1844147825]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_m0qs1")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=426100751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 3.6)
+script = ExtResource("3_sqg7g")
+tween_resource = SubResource("Resource_301ty")
+tween_on_load = false
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="LifeModel" parent="." unique_id=4479407 instance=ExtResource("2_18e3y")]
+
+[node name="TreatModel" parent="." unique_id=57609890 instance=ExtResource("3_rvrth")]
+
+[node name="MomModel" parent="." unique_id=104553411 instance=ExtResource("4_301ty")]
+
+[node name="KnifeModel" parent="." unique_id=1853983746 instance=ExtResource("5_m0qs1")]
+
+[node name="PlayerModel" parent="." unique_id=46767332 instance=ExtResource("6_sqg7g")]
+
+[node name="SpikesModel" parent="." unique_id=278606099 instance=ExtResource("7_l7wrg")]
+
+[node name="RoombaModel" parent="." unique_id=741490238 instance=ExtResource("8_uypr0")]
+
+[node name="TennisBallModel" parent="." unique_id=2062601863 instance=ExtResource("9_lrmf4")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2060730701]
+environment = SubResource("Environment_m0qs1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1699318446]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.7, 0, 0)

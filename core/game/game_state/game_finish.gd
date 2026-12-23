@@ -31,7 +31,7 @@ func _continue() -> void:
 	await game.fade_transition.fade_out()
 
 	if game.has_next_level():
-		finished.emit(GamePlaySetup)
+		finished.emit(GamePreload)
 		return
 
 	GamePersistenceManager.clear_persistence()

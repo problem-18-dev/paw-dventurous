@@ -13,6 +13,7 @@ const PARTICLES_PER_TYPE := 5
 ## Which scenes to use for which type of particle.
 @export var scenes: Dictionary[Type, PackedScene]
 
+var _all_particles: Array[CPUParticles3D]
 var _available_particles: Dictionary[Type, Array]
 
 
@@ -39,6 +40,23 @@ func request_particle(type: Type, at: Vector3) -> void:
 	particle.play()
 
 
+## Plays all cached particles at given global position. Useful for preloading.
+func play_all(at: Vector3) -> void:
+	for particle in _all_particles:
+		if particle is not CPUParticles3D:
+			Log.err("Play all particles, yet one of them is not CPUParticles3D.")
+			continue
+
+		particle.global_position = at
+		particle.show()
+		particle.play()
+
+
+func hide_all() -> void:
+	for particle in _all_particles:
+		particle.hide()
+
+
 func _instantiate_scenes() -> void:
 	for type: Type in Type.values():
 		for p in PARTICLES_PER_TYPE:
@@ -47,6 +65,7 @@ func _instantiate_scenes() -> void:
 			spawn_target.add_child(particle)
 			particle.hide()
 
+			_all_particles.append(particle)
 			if _available_particles.has(type):
 				_available_particles[type].append(particle)
 			else:
