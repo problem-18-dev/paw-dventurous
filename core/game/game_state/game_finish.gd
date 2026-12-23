@@ -3,6 +3,7 @@ extends GameState
 
 const NO_FADE := false
 
+var _summary: SummaryLevel
 var _allow_input := false
 
 
@@ -30,6 +31,9 @@ func enter(data := { }) -> void:
 func _continue() -> void:
 	await game.fade_transition.fade_out()
 
+	_summary.queue_free()
+	_summary = null
+
 	if game.has_next_level():
 		finished.emit(GamePreload)
 		return
@@ -46,13 +50,11 @@ func _show_hud() -> void:
 
 
 func _show_summary() -> void:
-	await game.level_loader.prepare_loading()
-	await game.level_loader.load_level(LevelConfig.Level.LEVEL_SUMMARY)
-	await game.level_loader.level_loaded
-	(game.get_current_level() as Node as SummaryLevel).ready_to_continue.connect(
-		_on_ready_to_continue,
-		CONNECT_ONE_SHOT,
-	)
+	await game.level_loader.unload_level()
+	_summary = LevelConfig.get_packed_level(LevelConfig.Level.LEVEL_SUMMARY).instantiate()
+	game.level_root.add_child(_summary)
+
+	_summary.ready_to_continue.connect(_on_ready_to_continue, CONNECT_ONE_SHOT)
 
 	if is_instance_valid(game.player):
 		game.player.queue_free()

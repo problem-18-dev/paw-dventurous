@@ -26,6 +26,10 @@ var is_hussed := false
 @onready var huss_component: HussComponent = $HussComponent
 
 
+func _init() -> void:
+	add_to_group(GroupConfig.ENEMY)
+
+
 func _ready() -> void:
 	_apply_data()
 
@@ -68,6 +72,11 @@ func can_bounce() -> bool:
 ## Returns [code]true[/code] if the enemy has more than two positions to loop between.
 func can_move() -> bool:
 	return not positions.is_empty() or positions.size() > 1
+
+
+## Freezes the enemy permanently.
+func freeze() -> void:
+	fsm.change_state(EnemyFreeze)
 
 
 func _apply_data() -> void:

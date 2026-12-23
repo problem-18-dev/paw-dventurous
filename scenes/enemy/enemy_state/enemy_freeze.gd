@@ -1,0 +1,2 @@
+class_name EnemyFreeze
+extends EnemyState

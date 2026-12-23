@@ -3,6 +3,8 @@
 class_name GroupConfig
 extends Object
 
+const ENEMY := &"enemy"
+const FALLING_OBSTACLE := &"falling_obstacle"
 const PLAYER := &"player"
 const CRATE := &"crate"
 const CLAIM := &"claim"

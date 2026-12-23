@@ -16,8 +16,16 @@ var _previous_drop: Marker3D
 ]
 
 
+func _init() -> void:
+	add_to_group(GroupConfig.FALLING_OBSTACLE)
+
+
 func _ready() -> void:
 	_drop()
+
+
+func stop() -> void:
+	_spawn_timer.stop()
 
 
 func _drop() -> void:

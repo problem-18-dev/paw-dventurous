@@ -12,12 +12,13 @@
 			"title": "Todo",
 			"tasks": [
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
-				"44efd528-a846-4646-8640-43b530afacec",
-				"bc260755-cf07-408b-8f71-3b09d7e7e014",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
+				"bc260755-cf07-408b-8f71-3b09d7e7e014",
 				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"f5829c40-1d82-4bf4-964b-042b40b9c245",
+				"0ca76de3-890d-4d7b-b0c9-693d7784ed6f",
+				"2e9290d8-c7d7-4626-8e54-6decb3817b2d",
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
 				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763"
@@ -33,6 +34,7 @@
 			"title": "Done",
 			"tasks": [
 				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
+				"44efd528-a846-4646-8640-43b530afacec",
 				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
 				"ff2ac180-b4d9-4d77-9885-94bc113a81b9",
 				"fffd5ae4-b3e1-4bc0-85c9-56f2684a4b95",
@@ -615,7 +617,7 @@
 		},
 		{
 			"uuid": "0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
-			"title": "[Feat] Backwards level",
+			"title": "[Feat] Level Five (backwards)",
 			"description": "A level where the player runs away from something, backwards.\nThis level should occur when all crates in the game have been destroyed.",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []
@@ -860,6 +862,20 @@
 		{
 			"uuid": "bc260755-cf07-408b-8f71-3b09d7e7e014",
 			"title": "[Feat] Replace all levels with blender models",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "0ca76de3-890d-4d7b-b0c9-693d7784ed6f",
+			"title": "[Chore] Double check all camera angles, moving platforms and perspectives",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "2e9290d8-c7d7-4626-8e54-6decb3817b2d",
+			"title": "[Chore] Playtest for an hour",
 			"description": "",
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": []

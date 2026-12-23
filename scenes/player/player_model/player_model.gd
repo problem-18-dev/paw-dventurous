@@ -34,3 +34,7 @@ func die() -> void:
 
 func sit() -> void:
 	state_machine.travel(&"sit")
+
+
+func stop() -> void:
+	animation_tree.active = false

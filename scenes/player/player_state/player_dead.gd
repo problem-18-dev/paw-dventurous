@@ -23,8 +23,7 @@ func _die(cause: Cause) -> void:
 
 
 func _die_from_fall() -> void:
-	# Play death sound
-	player.model.fall()
+	finished.emit(PlayerFreeze)
 
 
 func _die_from_kill() -> void:

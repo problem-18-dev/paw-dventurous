@@ -31,7 +31,6 @@ func request_particle(type: Type, at: Vector3) -> void:
 	var available := _available_particles[type]
 
 	if available.is_empty():
-		Log.info("No available particles of type", type)
 		return
 
 	var particle: CPUParticles3D = available.pop_back()
