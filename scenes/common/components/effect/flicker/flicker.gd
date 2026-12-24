@@ -23,15 +23,20 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return []
 
 
-## Enables flicker.
-func enable() -> void:
+## Enables flicker. If [param duration] given, disables after it elapsed.
+func enable(duration := 0.0) -> void:
 	_kill_tween()
 	flicker_target.hide()
 	_tween = create_tween().set_loops()
 	_tween.tween_callback(flicker_target.show).set_delay(flicker_interval)
 	_tween.tween_callback(flicker_target.hide).set_delay(flicker_interval)
 
+	if duration:
+		await get_tree().create_timer(duration, false).timeout
+		disable()
 
+
+## Disables flicker. Emits [signal finished].
 func disable() -> void:
 	_kill_tween()
 	flicker_target.show()

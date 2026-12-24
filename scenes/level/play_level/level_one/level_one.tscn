@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="11_lw3m3"]
 [ext_resource type="PackedScene" uid="uid://e06bqtr02fdp" path="res://scenes/enemy/enemy.tscn" id="12_mb0mu"]
 [ext_resource type="Resource" uid="uid://cvi2m2m7fd716" path="res://resources/enemy_resource/flippable_roomba.tres" id="13_q1ia3"]
+[ext_resource type="Resource" uid="uid://dxi0lgsppnksf" path="res://resources/crate/crate_resource/malpka_crate.tres" id="14_oi112"]
 [ext_resource type="Resource" uid="uid://cyusu87bil55e" path="res://resources/enemy_resource/killable_roomba.tres" id="15_kb7m5"]
 
 [sub_resource type="Curve3D" id="Curve3D_08saw"]
@@ -105,7 +106,7 @@ shadow_opacity = 0.95
 directional_shadow_max_distance = 47.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -69.3)
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -1)
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("3_kdsd8")
@@ -121,7 +122,7 @@ transform = Transform3D(1, 0, 0, 0, 0.93969256, 0.3420201, 0, -0.3420201, 0.9396
 tween_resource = SubResource("Resource_08saw")
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -71.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 camera_preset = ExtResource("3_hvj3i")
 
 [node name="Start" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_wb8nf")]
@@ -535,20 +536,24 @@ drop_crate_data = ExtResource("8_qe351")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -1.1920929e-07, -9.6)
 drop_crate_data = ExtResource("8_qe351")
 
-[node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="15" unique_id=1609464930 instance=ExtResource("9_qe351")]
+[node name="DropCrate16" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="15" unique_id=1862187704 instance=ExtResource("7_p33bu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, -1.1920929e-07, -8.200001)
+drop_crate_data = ExtResource("14_oi112")
+
+[node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="16" unique_id=1609464930 instance=ExtResource("9_qe351")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -9.8)
 
-[node name="PointsCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="16" unique_id=247627779 instance=ExtResource("9_qe351")]
+[node name="PointsCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="17" unique_id=247627779 instance=ExtResource("9_qe351")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.4, -9.8)
 bounces = 4
 
-[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="17" unique_id=2143728494 instance=ExtResource("11_lw3m3")]
+[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="18" unique_id=2143728494 instance=ExtResource("11_lw3m3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -30.6)
 
-[node name="PointsCrate3" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="18" unique_id=353042201 instance=ExtResource("9_qe351")]
+[node name="PointsCrate3" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="19" unique_id=353042201 instance=ExtResource("9_qe351")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9604645e-08, -61.000004)
 
-[node name="PointsCrate4" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="19" unique_id=2009852853 instance=ExtResource("9_qe351")]
+[node name="PointsCrate4" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="20" unique_id=2009852853 instance=ExtResource("9_qe351")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -61)
 bounces = 4
 

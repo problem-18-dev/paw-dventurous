@@ -3,6 +3,7 @@ class_name Level
 extends Node3D
 
 signal intro_finished
+signal intro_skipped
 signal claimed(id: NodePath, category: ClaimConfig.Category)
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal crate_destroyed
@@ -18,6 +19,7 @@ const PLAY_AREA_HEIGHT := 4.0
 
 func _ready() -> void:
 	_connect_claims()
+	_level_start_camera.skipped.connect(intro_skipped.emit, CONNECT_ONE_SHOT)
 
 
 ## Calls every [ClaimComponent] in the [Level] and checks existing claim.
@@ -34,11 +36,8 @@ func handle_claimed(claimed_data: Dictionary[ClaimConfig.Category, ClaimManager.
 ## Starts the level's start camera tween (from end to spawn of level).
 ## Emits [signal intro_finished] when done.
 func start_intro() -> void:
-	if not _level_start_camera.is_valid():
-		Log.info("Level start camera is invalid, skipping intro.")
-	else:
-		_level_start_camera.tween_camera()
-		await _level_start_camera.finished
+	_level_start_camera.tween_camera()
+	await _level_start_camera.finished
 
 	intro_finished.emit()
 

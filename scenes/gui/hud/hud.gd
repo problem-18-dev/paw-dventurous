@@ -3,8 +3,9 @@ extends Control
 
 const UID := "uid://c5krkfgodfymr"
 
-@onready var lives_label: Label = %LivesLabel
-@onready var score_label: Label = %ScoreLabel
+@onready var _lives_label: Label = %LivesLabel
+@onready var _score_label: Label = %ScoreLabel
+@onready var _skip_panel: Panel = $SkipPanel
 
 
 func _init() -> void:
@@ -12,9 +13,14 @@ func _init() -> void:
 	GameManager.score_changed.connect(_on_score_changed)
 
 
+## Sets the visiblity of the skip prompt.
+func set_skip(value: bool) -> void:
+	_skip_panel.visible = value
+
+
 func _on_lives_changed(lives: int) -> void:
-	lives_label.text = "lives: %s" % lives
+	_lives_label.text = "lives: %s" % lives
 
 
 func _on_score_changed(score: int) -> void:
-	score_label.text = "score: %s" % score
+	_score_label.text = "score: %s" % score

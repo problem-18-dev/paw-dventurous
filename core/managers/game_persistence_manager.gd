@@ -7,6 +7,7 @@ const GAME_PERSISTENCE_FILE_PATH := &"user://game_persistence.cfg"
 const LEVEL_KEY := &"level"
 const LIVES_KEY := &"lives"
 const SCORE_KEY := &"score"
+const MALPKA_KEY := &"malpka"
 const PICKUPPABLES_KEY := &"pickuppables"
 const CRATES_KEY := &"crates"
 const GAME_SECTION := &"game"
@@ -34,12 +35,14 @@ func save_persistence(
 	level: LevelConfig.Level,
 	lives: int,
 	score: int,
+	malpka := false,
 	claim: Dictionary[ClaimConfig.Category, ClaimManager.ClaimList] = { },
 ) -> void:
 	var config := ConfigFile.new()
 	config.set_value(GAME_SECTION, LIVES_KEY, lives)
 	config.set_value(GAME_SECTION, SCORE_KEY, score)
 	config.set_value(GAME_SECTION, LEVEL_KEY, level)
+	config.set_value(GAME_SECTION, MALPKA_KEY, malpka)
 
 	var pickuppables: Array[NodePath]
 	if claim.has(ClaimConfig.Category.PICKUPPABLE):
@@ -57,7 +60,7 @@ func save_persistence(
 		Log.err("Saving persistence failed.")
 		return
 
-	_persistence_data = PersistData.new(level, lives, score, pickuppables, crates)
+	_persistence_data = PersistData.new(level, lives, score, malpka, pickuppables, crates)
 
 
 ## Loads game persistence data.
@@ -77,6 +80,7 @@ func load_persistence() -> void:
 	)
 	var lives: int = config.get_value(GAME_SECTION, LIVES_KEY, DefaultsConfig.DEFAULT_LIVES)
 	var score: int = config.get_value(GAME_SECTION, SCORE_KEY, DefaultsConfig.DEFAULT_SCORE)
+	var malpka: bool = config.get_value(GAME_SECTION, MALPKA_KEY, DefaultsConfig.DEFAULT_MALPKA)
 
 	var pickuppables: Array[NodePath] = []
 	if config.has_section_key(GAME_SECTION, PICKUPPABLES_KEY):
@@ -88,7 +92,7 @@ func load_persistence() -> void:
 		for p: NodePath in config.get_value(GAME_SECTION, CRATES_KEY, []):
 			crates.append(p)
 
-	_persistence_data = PersistData.new(level, lives, score, pickuppables, crates)
+	_persistence_data = PersistData.new(level, lives, score, malpka, pickuppables, crates)
 
 
 func get_persistence() -> PersistData:
@@ -99,6 +103,7 @@ class PersistData:
 	var level: LevelConfig.Level
 	var lives: int
 	var score: int
+	var malpka: bool
 	var pickuppables: Array[NodePath]
 	var crates: Array[NodePath]
 
@@ -107,12 +112,14 @@ class PersistData:
 		_level: LevelConfig.Level,
 		_lives: int,
 		_score: int,
+		_malpka: bool,
 		_pickuppables: Array[NodePath],
 		_crates: Array[NodePath],
 	) -> void:
 		_set_level(_level)
 		_set_lives(_lives)
 		_set_score(_score)
+		_set_malpka(_malpka)
 		_set_pickuppables(_pickuppables)
 		_set_crates(_crates)
 
@@ -144,6 +151,15 @@ class PersistData:
 			Log.debug("Persisted score is not valid, defaulting.")
 
 		score = _score if score_valid else DefaultsConfig.DEFAULT_SCORE
+
+
+	func _set_malpka(_malpka: bool) -> void:
+		var malpka_valid := _malpka is bool
+
+		if not malpka_valid:
+			Log.debug("Persisted malpka is not valid, defaulting.")
+
+		malpka = _malpka if malpka_valid else DefaultsConfig.DEFAULT_MALPKA
 
 
 	func _set_pickuppables(_pickuppables: Array[NodePath]) -> void:

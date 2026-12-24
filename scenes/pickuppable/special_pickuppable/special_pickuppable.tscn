@@ -7,9 +7,6 @@
 [node name="SpecialPickuppable" unique_id=554845804 instance=ExtResource("1_kkqna")]
 script = ExtResource("2_g2nfy")
 
-[node name="Pickup3D" parent="." index="3" unique_id=27983292]
-monitoring = true
-
 [node name="ClaimComponent" parent="." index="4" unique_id=206248230 instance=ExtResource("3_8ng6f")]
 category = 1
 

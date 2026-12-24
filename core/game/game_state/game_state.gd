@@ -21,12 +21,3 @@ func _load_hud(hud_uid: String) -> void:
 
 	game.current_hud = load(hud_uid).instantiate()
 	game.hud_root.add_child(game.current_hud)
-
-
-func _save_persistence(level: LevelConfig.Level) -> void:
-	game.persistence_manager.save_persistence(
-		level,
-		GameManager.lives,
-		GameManager.score,
-		game.claim_manager.get_claimed(),
-	)

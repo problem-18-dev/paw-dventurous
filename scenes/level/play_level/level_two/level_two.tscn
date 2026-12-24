@@ -59,6 +59,9 @@ _data = {
 }
 point_count = 6
 
+[sub_resource type="Resource" id="Resource_wx3hs"]
+script = ExtResource("4_nsv6c")
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_vj5eo"]
 size = Vector3(4.5, 4, 34.8)
 
@@ -160,7 +163,8 @@ curve = SubResource("Curve3D_mo117")
 transform = Transform3D(1, 0, 0, 0, 0.99998367, 0.005718377, 0, -0.005718377, 0.99998367, 0, 1.9868933, -0.5011592)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(0.9999661, 0, 0, 0, 0.940107, 0.34225747, 0, -0.34225747, 0.940107, 0, 0, 0)
+transform = Transform3D(0.9999661, 0, 0, 0, 0.94014364, 0.3421878, 0, -0.3421878, 0.94014364, 0, 0, 0)
+tween_resource = SubResource("Resource_wx3hs")
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3709068e-06, -2.900003)

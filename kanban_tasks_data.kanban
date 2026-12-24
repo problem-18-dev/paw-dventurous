@@ -11,7 +11,6 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"56b31168-05c4-48d0-9897-05489c6f9386",
 				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"bc260755-cf07-408b-8f71-3b09d7e7e014",
@@ -39,6 +38,7 @@
 			"title": "Done",
 			"tasks": [
 				"8266908b-848d-458b-b0d8-28b8213a79b8",
+				"56b31168-05c4-48d0-9897-05489c6f9386",
 				"e4874ffd-82e5-4695-9c1e-df943c2e160f",
 				"44efd528-a846-4646-8640-43b530afacec",
 				"cfc56548-697d-45cf-9b2d-5e3de0693b65",
@@ -1040,15 +1040,15 @@
 			"steps": [
 				{
 					"details": "Drops from crate",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Protects player from spike/enemy damage",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Doesn't protect from fall",
-					"done": false
+					"done": true
 				}
 			]
 		},

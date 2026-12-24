@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PickuppableResource" format=3 uid="uid://dk4pcqavl1xbf"]
+
+[ext_resource type="Script" uid="uid://diq83naydi7d3" path="res://resources/pickuppable_resource/pickuppable_resource.gd" id="1_ne0xr"]
+[ext_resource type="PackedScene" uid="uid://o0xjkomfg3i0" path="res://scenes/malpka/assets/malpka_model.tscn" id="1_xdopk"]
+
+[resource]
+script = ExtResource("1_ne0xr")
+type = 3
+name = &"Malpka"
+model = ExtResource("1_xdopk")
+metadata/_custom_type_script = "uid://diq83naydi7d3"

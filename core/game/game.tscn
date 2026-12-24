@@ -17,6 +17,9 @@
 process_mode = 3
 script = ExtResource("1_23swt")
 levels = Array[int]([0, 1, 2])
+skip_intro = true
+activate_override = true
+override_level = 2
 
 [node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("6_camtn")]
 
@@ -27,9 +30,10 @@ process_mode = 1
 unique_name_in_owner = true
 script = ExtResource("2_risx7")
 
-[node name="PickuppablesManager" type="Node" parent="Systems" unique_id=1672046746]
+[node name="PickuppablesManager" type="Node" parent="Systems" unique_id=1672046746 node_paths=PackedStringArray("game")]
 unique_name_in_owner = true
 script = ExtResource("3_slpoq")
+game = NodePath("../..")
 
 [node name="CratesManager" type="Node" parent="Systems" unique_id=1595352304]
 unique_name_in_owner = true

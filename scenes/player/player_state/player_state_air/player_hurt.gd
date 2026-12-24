@@ -13,6 +13,20 @@ func enter(data := { }) -> void:
 		finished.emit(PlayerAirFall)
 		return
 
+	_handle_hurt(hitbox)
+
+
+func _invincible() -> void:
+	player.invincibility_module.enable()
+	player.flicker.enable()
+
+
+func _handle_hurt(hitbox: Hitbox3D) -> void:
+	if not player.malpka_module.is_active():
+		finished.emit(PlayerDead, { "cause": PlayerDead.Cause.KILL })
+		return
+
+	player.malpka_module.deactivate()
 	_invincible()
 	var knockback_direction := hitbox.global_position.direction_to(player.global_position)
 	player.velocity.y = KNOCKBACK_FORCE
@@ -20,11 +34,6 @@ func enter(data := { }) -> void:
 	player.velocity.z = knockback_direction.z * PUSHBACK_FORCE
 
 	finished.emit(PlayerAirFall)
-
-
-func _invincible() -> void:
-	player.invincibility_module.enable()
-	player.flicker.enable()
 
 
 func _check_changes() -> void:

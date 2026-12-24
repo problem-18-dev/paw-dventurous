@@ -15,12 +15,13 @@ const UID := "uid://coj7g664wteod"
 @onready var hitbox: Hitbox3D = $Hitbox3D
 @onready var attack_module: PlayerAttackModule = %AttackModule
 @onready var invincibility_module: PlayerInvinciblityModule = %InvincibilityModule
+@onready var malpka_module: PlayerMalpkaModule = %MalpkaModule
 @onready var flicker: Flicker = %FlickerModule
 @onready var turn_toward: TurnToward3D = %TurnToward
 @onready var jump_input_buffer: InputBuffer = $JumpInputBuffer
 
 
-## Creates and spawns player at given global position.
+## Deferred creation and spawn of [Player] at given global position.
 static func spawn(at: Vector3) -> Player:
 	var instance: Player = load(UID).instantiate()
 
@@ -49,6 +50,11 @@ func finish_at(destination: Vector3) -> void:
 ## Makes player die from falling.
 func fall() -> void:
 	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
+
+
+## Activates malpka protection.
+func activate_malpka() -> void:
+	malpka_module.activate()
 
 
 func _on_player_attack_module_attack_requested() -> void:

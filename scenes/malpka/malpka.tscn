@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d2h42tf3esxno"]
+
+[ext_resource type="PackedScene" uid="uid://o0xjkomfg3i0" path="res://scenes/malpka/assets/malpka_model.tscn" id="1_cjtu0"]
+[ext_resource type="Script" uid="uid://domoyd7oqu0fw" path="res://scenes/malpka/malpka.gd" id="1_ufqxq"]
+[ext_resource type="PackedScene" uid="uid://b7dr7mml2kisr" path="res://scenes/common/components/effect/flicker/flicker.tscn" id="3_hciqa"]
+
+[node name="Malpka" type="Node3D" unique_id=971668177]
+script = ExtResource("1_ufqxq")
+
+[node name="MalpkaModel" parent="." unique_id=1044956236 instance=ExtResource("1_cjtu0")]
+
+[node name="Flicker" parent="." unique_id=1934246467 node_paths=PackedStringArray("flicker_target") instance=ExtResource("3_hciqa")]
+flicker_target = NodePath("../MalpkaModel")

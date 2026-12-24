@@ -6,7 +6,7 @@ const WAIT_TIME := 0.75
 
 func enter(_data := { }) -> void:
 	GameManager.take_life()
-	_save_persistence(game.get_current_level_id())
+	game.save_persistence(game.get_current_level_id())
 	await _handle_death_async()
 	_restart()
 

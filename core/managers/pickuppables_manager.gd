@@ -1,5 +1,14 @@
+@tool
 class_name PickuppablesManager
 extends Node
+
+@export var game: Game
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	if not game:
+		return ["No Game assigned."]
+	return []
 
 
 func handle_pick_up(type: PickuppableConfig.Type) -> void:
@@ -8,3 +17,8 @@ func handle_pick_up(type: PickuppableConfig.Type) -> void:
 			GameManager.add_life()
 		PickuppableConfig.Type.DOG_TREAT:
 			GameManager.add_score()
+		PickuppableConfig.Type.MALPKA:
+			if not is_instance_valid(game.player):
+				return
+
+			game.player.activate_malpka()

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b1eod3d2775ts" path="res://scenes/player/player_modules/player_invincibility_module/player_invincibility_module.tscn" id="8_h17s1"]
 [ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="8_qek5x"]
 [ext_resource type="PackedScene" uid="uid://b50gkybrkvf72" path="res://scenes/player/player_modules/player_attack_module/player_attack.tscn" id="9_je7p5"]
+[ext_resource type="Script" uid="uid://crbw2wqao5nse" path="res://scenes/player/player_modules/player_malpka_module/player_malpka_module.gd" id="10_gx1jg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gx1jg"]
 radius = 0.2
@@ -36,6 +37,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31877443, 0)
 shape = SubResource("CapsuleShape3D_gx1jg")
 
 [node name="Model" parent="." unique_id=46767332 instance=ExtResource("2_dovo2")]
+
+[node name="FollowMarker" type="Marker3D" parent="Model" unique_id=2006747957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.7, 0.20000002)
 
 [node name="BlobShadow" parent="." unique_id=1512808396 instance=ExtResource("8_qek5x")]
 ray_cast_mask = 50
@@ -69,6 +73,11 @@ flicker_target = NodePath("../../Model")
 [node name="InvincibilityModule" parent="Modules" unique_id=598091993 node_paths=PackedStringArray("hurtbox") instance=ExtResource("8_h17s1")]
 unique_name_in_owner = true
 hurtbox = NodePath("../../Hurtbox3D")
+
+[node name="MalpkaModule" type="Node" parent="Modules" unique_id=1661292826 node_paths=PackedStringArray("follow_marker")]
+unique_name_in_owner = true
+script = ExtResource("10_gx1jg")
+follow_marker = NodePath("../../Model/FollowMarker")
 
 [node name="TurnToward" parent="Modules" unique_id=1642116734 node_paths=PackedStringArray("target") instance=ExtResource("4_fm80t")]
 unique_name_in_owner = true

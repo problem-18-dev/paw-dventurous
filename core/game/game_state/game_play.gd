@@ -16,6 +16,14 @@ func _load_player() -> void:
 			else game.get_current_level().get_spawn_position()
 
 	game.player = Player.spawn(spawn_position)
+
+	var persistence := get_persistence()
+
+	# Wait one frame, player spawn is deferred.
+	if persistence and persistence.malpka:
+		await game.get_tree().process_frame
+		game.player.activate_malpka()
+
 	game.player.died.connect(_on_player_died, CONNECT_ONE_SHOT)
 	game.player.finished.connect(_on_player_finished, CONNECT_ONE_SHOT)
 

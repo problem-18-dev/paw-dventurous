@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://c5krkfgodfymr"]
 
 [ext_resource type="Script" uid="uid://t8j3ki72xqrf" path="res://scenes/gui/hud/hud.gd" id="1_ajapw"]
+[ext_resource type="Script" uid="uid://cfqiw2m0mmtiy" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="2_epyle"]
+
+[sub_resource type="Texture2D" id="Texture2D_o7dow"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("2_epyle")
+path = "jump"
+metadata/_custom_type_script = "uid://cfqiw2m0mmtiy"
+
+[sub_resource type="LabelSettings" id="LabelSettings_epyle"]
+font_size = 24
 
 [node name="HUD" type="Control" unique_id=2076257601]
 layout_mode = 3
@@ -38,3 +49,52 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Score:"
+
+[node name="SkipPanel" type="Panel" parent="." unique_id=409397177]
+visible = false
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -200.0
+offset_right = 80.0
+offset_bottom = -136.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SkipContainer" type="HBoxContainer" parent="SkipPanel" unique_id=479787871]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -31.0
+offset_right = 61.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="SkipPanel/SkipContainer" unique_id=509514898]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+texture = SubResource("Texture2D_o7dow")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="SkipPanel/SkipContainer" unique_id=1061851876]
+layout_mode = 2
+text = "Skip"
+label_settings = SubResource("LabelSettings_epyle")
+horizontal_alignment = 1
+vertical_alignment = 1

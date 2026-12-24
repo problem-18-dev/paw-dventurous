@@ -23,6 +23,8 @@ func _die(cause: Cause) -> void:
 
 
 func _die_from_fall() -> void:
+	# Play death sound
+	player.malpka_module.deactivate()
 	finished.emit(PlayerFreeze)
 
 

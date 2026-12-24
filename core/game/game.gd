@@ -48,9 +48,13 @@ func _ready() -> void:
 	fsm.change_state(GamePreload)
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_quit"):
 		get_tree().quit()
+
+	if event.is_action_pressed(&"pause"):
+		save_persistence(level_loader.current_level_id)
+		get_tree().change_scene_to_file(MainMenu.UID)
 
 
 ## Returns [code]true[/code] if there's a level after the current one
@@ -73,3 +77,14 @@ func get_current_level() -> Level:
 ## Returns the current level id appointed in the [LevelLoader].
 func get_current_level_id() -> LevelConfig.Level:
 	return level_loader.current_level_id
+
+
+## Save persistence helper.
+func save_persistence(level: LevelConfig.Level) -> void:
+	persistence_manager.save_persistence(
+		level,
+		GameManager.lives,
+		GameManager.score,
+		player.malpka_module.is_active(),
+		claim_manager.get_claimed(),
+	)

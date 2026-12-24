@@ -4,6 +4,8 @@ extends Node3D
 
 ## Emitted when the camera has finished tweening.
 signal finished
+## Emitted when the intro has been skipped.
+signal skipped
 
 const SPEED := 10.0
 const SKIP_SPEED_SCALE := 3.0
@@ -14,6 +16,7 @@ const SKIP_SPEED_SCALE := 3.0
 @export var trans_type := Tween.TransitionType.TRANS_EXPO
 
 var _tween: Tween
+var _skipped := false
 
 @onready var path: Path3D = $Path3D
 @onready var path_follow: PathFollow3D = $Path3D/PathFollow3D
@@ -46,6 +49,9 @@ func is_valid() -> bool:
 
 ## Tweens the camera from 1.0 to 0.0 of [member path]. Emits [signal finished] when done.
 func tween_camera() -> void:
+	if not is_valid():
+		return
+
 	camera.priority = CameraConfig.PRIORITY_INTRO
 
 	_tween = create_tween()
@@ -60,8 +66,13 @@ func tween_camera() -> void:
 
 ## Skips the intro tween by speeding up with [member SKIP_SPEED_SCALE] if valid.
 func _skip() -> void:
+	if _skipped:
+		return
+
 	if _tween and _tween.is_running():
+		_skipped = true
 		_tween.set_speed_scale(SKIP_SPEED_SCALE)
+		skipped.emit()
 
 
 func _setup_path_follow() -> void:
