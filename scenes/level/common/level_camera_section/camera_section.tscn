@@ -9,3 +9,4 @@ script = ExtResource("1_rtcm7")
 [node name="CameraSectionOffsetHandler" type="Node" parent="." unique_id=792277964 node_paths=PackedStringArray("camera_section")]
 script = ExtResource("2_wk3ui")
 camera_section = NodePath("..")
+offset_speed = 1.75

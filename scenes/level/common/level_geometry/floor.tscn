@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://r383tyr5qrys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15ns1"]
+albedo_color = Color(0.16470589, 0.11372549, 0.050980393, 1)
+
+[node name="Floor" type="Node3D" unique_id=839267247]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1847962378]
+size = Vector3(4.5, 0.2, 2)
+material = SubResource("StandardMaterial3D_15ns1")

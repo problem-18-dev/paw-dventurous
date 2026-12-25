@@ -1,11 +1,41 @@
-[gd_scene format=3 uid="uid://d3jj4chqo1pll"]
+[gd_scene format=4 uid="uid://d3jj4chqo1pll"]
 
 [ext_resource type="Script" uid="uid://chwdatalt47ed" path="res://scenes/level/common/level_fall_area/fall_area.gd" id="1_7glfw"]
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ge3q0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kkk1v"]
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_kkk1v"]
+_surfaces = [{
+"aabb": AABB(-2.5, -0.05, -75, 5, 0.1, 150),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"material": SubResource("StandardMaterial3D_kkk1v"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AAAgwM3MTL0AAJZCAAAgwM3MTL0AAJbCAAAgwM3MTD0AAJbCAAAgQM3MTL0AAJbCAAAgwM3MTL0AAJbCAAAgwM3MTL0AAJZCAAAgwM3MTD0AAJbCAAAgwM3MTL0AAJbCAAAgQM3MTL0AAJbCAAAgwM3MTD0AAJbCAAAgwM3MTD0AAJZCAAAgwM3MTL0AAJZCAAAgwM3MTL0AAJZCAAAgwM3MTD0AAJZCAAAgQM3MTD0AAJZCAAAgQM3MTD0AAJZCAAAgwM3MTD0AAJZCAAAgwM3MTD0AAJbCAAAgwM3MTL0AAJZCAAAgQM3MTL0AAJZCAAAgQM3MTL0AAJbCAAAgQM3MTD0AAJZCAAAgQM3MTL0AAJZCAAAgwM3MTL0AAJZCAAAgQM3MTL0AAJbCAAAgQM3MTL0AAJZCAAAgQM3MTD0AAJZCAAAgQM3MTL0AAJbCAAAgQM3MTD0AAJbCAAAgwM3MTD0AAJbCAAAgwM3MTD0AAJbCAAAgQM3MTD0AAJbCAAAgQM3MTD0AAJZCAAAgQM3MTD0AAJZCAAAgQM3MTD0AAJbCAAAgQM3MTL0AAJbCAAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
 [node name="FallArea" type="Area3D" unique_id=428960707]
 collision_layer = 0
+collision_mask = 33
 input_ray_pickable = false
 monitorable = false
 script = ExtResource("1_7glfw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=850816786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4, 0)
+shape = SubResource("WorldBoundaryShape3D_ge3q0")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1026636214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, -1.5, 0)
+mesh = SubResource("ArrayMesh_kkk1v")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

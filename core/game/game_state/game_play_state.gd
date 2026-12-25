@@ -21,3 +21,4 @@ func _connect_level_signals() -> void:
 	game.get_current_level().crate_destroyed.connect(game.crates_manager.destroy_crate)
 	game.get_current_level().checkpoint_reached.connect(game.checkpoint_manager.set_data)
 	game.get_current_level().intro_skipped.connect(game.current_hud.set_skip.bind(false))
+	game.get_current_level().intro_finished.connect(game.current_hud.set_skip.bind(false))

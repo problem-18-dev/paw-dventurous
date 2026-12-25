@@ -10,6 +10,7 @@ radius = 0.3
 height = 0.6
 
 [node name="HussPickuppable" unique_id=554845804 instance=ExtResource("1_14myx")]
+freeze = false
 script = ExtResource("2_pl4ux")
 
 [node name="Pickup3D" parent="." index="2" unique_id=27983292]

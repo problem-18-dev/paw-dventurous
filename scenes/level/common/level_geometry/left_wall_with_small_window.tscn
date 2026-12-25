@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://hh2bkhl4fia8"]
+
+[ext_resource type="Material" uid="uid://n50cr6tao7sd" path="res://scenes/level/common/level_geometry/assets/wall_material.tres" id="1_m8ed3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v601a"]
+albedo_color = Color(0.40784314, 0.29803923, 0.23529412, 1)
+
+[node name="LeftWallWithSmallWindow" type="Node3D" unique_id=1663406158]
+
+[node name="Wall" type="CSGCombiner3D" parent="." unique_id=652461952]
+use_collision = true
+collision_layer = 2
+collision_mask = 0
+
+[node name="Wall" type="CSGBox3D" parent="Wall" unique_id=1197496158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+size = Vector3(0.2, 6, 5)
+material = ExtResource("1_m8ed3")
+
+[node name="Window" type="CSGBox3D" parent="Wall" unique_id=1426970246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+operation = 2
+size = Vector3(1, 1, 1.1)
+
+[node name="PanelConnector" type="CSGBox3D" parent="." unique_id=151349492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.05, 0)
+size = Vector3(0.05, 0.1, 5)
+material = SubResource("StandardMaterial3D_v601a")

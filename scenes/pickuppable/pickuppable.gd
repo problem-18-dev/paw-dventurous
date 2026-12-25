@@ -31,12 +31,14 @@ func _apply_data() -> void:
 
 
 func _rotate() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	_animation_player.play(&"rotate", -1, signf(randf() - 0.5))
 
 
 func _float() -> void:
 	if Engine.is_editor_hint():
-		set_process(false)
 		return
 
 	var tween := create_tween().set_loops().set_trans(Tween.TRANS_SINE)

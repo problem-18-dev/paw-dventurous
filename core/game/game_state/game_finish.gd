@@ -9,12 +9,8 @@ var _summary: SummaryLevel
 func enter(data := { }) -> void:
 	await _fade(data.get("fade", true))
 	await _show_summary()
+	_save_and_remove_player()
 	_show_hud()
-
-	# Only save next level if one exists, otherwise the game is over and we save the last level.
-	var level_to_save := game.get_next_level() \
-			if game.has_next_level() else game.get_current_level_id()
-	game.save_persistence(level_to_save)
 	game.fade_transition.fade_in()
 
 
@@ -45,6 +41,14 @@ func _show_summary() -> void:
 	game.level_root.add_child(_summary)
 
 	_summary.ready_to_continue.connect(_continue, CONNECT_ONE_SHOT)
+
+
+func _save_and_remove_player() -> void:
+	# Only save next level if one exists, otherwise the game is over and we save the last level.
+	var level_to_save := game.get_next_level() \
+			if game.has_next_level() else game.get_current_level_id()
+
+	game.save_persistence(level_to_save)
 
 	if is_instance_valid(game.player):
 		game.player.queue_free()

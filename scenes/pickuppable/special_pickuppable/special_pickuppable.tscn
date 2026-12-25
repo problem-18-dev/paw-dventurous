@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://f2r2vmavvu3v" path="res://scenes/common/components/behavior/claim_component/claim_component.tscn" id="3_8ng6f"]
 
 [node name="SpecialPickuppable" unique_id=554845804 instance=ExtResource("1_kkqna")]
+gravity_scale = 0.0
 script = ExtResource("2_g2nfy")
 
 [node name="ClaimComponent" parent="." index="4" unique_id=206248230 instance=ExtResource("3_8ng6f")]
