@@ -64,6 +64,6 @@ func _arrive() -> void:
 	player.model.idle()
 	player.turn_toward.turn_toward(Vector3.BACK, TURN_SPEED, ANGLE_SNAP)
 	await player.turn_toward.finished
-	player.model.sit()
+	player.disable_input_and_movement()
 	await player.get_tree().create_timer(0.75, false).timeout
 	player.finished.emit()

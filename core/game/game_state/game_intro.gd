@@ -11,6 +11,6 @@ func _introduce_level() -> void:
 
 	if not game.skip_intro:
 		(game.current_hud as HUD).set_skip(true)
-		await game.get_current_level().start_intro()
+		await game.get_current_level().start_intro_async()
 
 	finished.emit(GamePlayPlay)

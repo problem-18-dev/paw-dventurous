@@ -140,6 +140,6 @@ libraries/ = SubResource("AnimationLibrary_cwlon")
 
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=10912032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-aabb = AABB(-2, -1, -2, 4, 2, 4)
+aabb = AABB(-2, -0.8, -2, 4, 1.6, 4)
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]

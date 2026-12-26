@@ -8,7 +8,7 @@ signal finished
 signal skipped
 
 const SPEED := 10.0
-const SKIP_SPEED_SCALE := 3.0
+const SKIP_SPEED_SCALE := 3.75
 
 @export var camera_config: CameraSectionConfigResource
 @export_group("Tween")
@@ -48,10 +48,8 @@ func is_valid() -> bool:
 
 
 ## Tweens the camera from 1.0 to 0.0 of [member path]. Emits [signal finished] when done.
-func tween_camera() -> void:
-	if not is_valid():
-		return
-
+## Returns [code]true[/code] if the tween is valid to begin with.
+func tween_camera_async() -> void:
 	camera.priority = CameraConfig.PRIORITY_INTRO
 
 	_tween = create_tween()

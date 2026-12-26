@@ -3,8 +3,4 @@ extends PlayerState
 
 
 func enter(_data := { }) -> void:
-	player.model.stop()
-	player.hurtbox.is_invincible = true
-	player.hitbox.disable()
-	player.attack_module.disable()
-	player.flicker.disable()
+	player.disable_input_and_movement()

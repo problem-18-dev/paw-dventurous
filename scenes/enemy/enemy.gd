@@ -101,7 +101,7 @@ func _apply_data() -> void:
 func _collect_positions() -> void:
 	var markers := find_children("*", "Marker3D")
 	for marker: Marker3D in markers:
-		positions.push_front(marker.global_position)
+		positions.append(marker.global_position)
 		marker.queue_free()
 
 

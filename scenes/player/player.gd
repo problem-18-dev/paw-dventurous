@@ -52,6 +52,14 @@ func fall() -> void:
 	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
 
 
+func disable_input_and_movement() -> void:
+	model.stop()
+	hurtbox.is_invincible = true
+	hitbox.disable()
+	attack_module.disable()
+	flicker.disable()
+
+
 ## Activates malpka protection.
 func activate_malpka() -> void:
 	malpka_module.activate()

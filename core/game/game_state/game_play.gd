@@ -3,6 +3,7 @@ extends GamePlayState
 
 
 func enter(_data := { }) -> void:
+	(game.current_hud as HUD).set_skip(false)
 	_load_player()
 
 

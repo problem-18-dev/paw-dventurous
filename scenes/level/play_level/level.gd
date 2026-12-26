@@ -4,6 +4,7 @@ extends Node3D
 
 signal intro_finished
 signal intro_skipped
+signal finish_reached
 signal claimed(id: NodePath, category: ClaimConfig.Category)
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal crate_destroyed
@@ -35,11 +36,8 @@ func handle_claimed(claimed_data: Dictionary[ClaimConfig.Category, ClaimManager.
 
 ## Starts the level's start camera tween (from end to spawn of level).
 ## Emits [signal intro_finished] when done.
-func start_intro() -> void:
-	_level_start_camera.tween_camera()
-	await _level_start_camera.finished
-
-	intro_finished.emit()
+func start_intro_async() -> void:
+	await _level_start_camera.tween_camera_async()
 
 
 ## Returns the level's current spawn position.
@@ -104,3 +102,7 @@ func _on_crates_child_entered_tree(node: Node) -> void:
 		return
 
 	crate.destroyed.connect(crate_destroyed.emit)
+
+
+func _on_finish_area_player_arrived() -> void:
+	finish_reached.emit()

@@ -18,7 +18,15 @@ func handle_pick_up(type: PickuppableConfig.Type) -> void:
 		PickuppableConfig.Type.DOG_TREAT:
 			GameManager.add_score()
 		PickuppableConfig.Type.MALPKA:
-			if not is_instance_valid(game.player):
-				return
+			_handle_malpka_pickup()
 
-			game.player.activate_malpka()
+
+func _handle_malpka_pickup() -> void:
+	if not is_instance_valid(game.player):
+		return
+
+	if game.player.malpka_module.is_active():
+		GameManager.add_score()
+		return
+
+	game.player.activate_malpka()

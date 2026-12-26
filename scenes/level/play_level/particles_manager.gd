@@ -51,9 +51,11 @@ func play_all(at: Vector3) -> void:
 		particle.play()
 
 
+## Hides all particles.
 func hide_all() -> void:
 	for particle in _all_particles:
 		particle.hide()
+		particle.stop()
 
 
 func _instantiate_scenes() -> void:

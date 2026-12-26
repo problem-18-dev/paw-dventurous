@@ -5,6 +5,7 @@ enum Level {
 	LEVEL_ONE,
 	LEVEL_TWO,
 	LEVEL_THREE,
+	LEVEL_FOUR,
 	LEVEL_SUMMARY,
 	TEST_LEVEL,
 	TEST_CHECKPOINT,
@@ -18,6 +19,7 @@ const LEVEL_UIDS := {
 	Level.LEVEL_ONE: "uid://cmkx1iadkv0aw",
 	Level.LEVEL_TWO: "uid://bn4as54incilb",
 	Level.LEVEL_THREE: "uid://j3lr6kj2qpgt",
+	Level.LEVEL_FOUR: "uid://bwdeli88an0di",
 	Level.LEVEL_SUMMARY: "uid://bbosawxjvbqhg",
 }
 
