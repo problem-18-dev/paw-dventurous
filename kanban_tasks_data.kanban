@@ -11,7 +11,8 @@
 			"uuid": "eaa0e386-fe39-4799-9d2a-a43397b8cd9d",
 			"title": "Todo",
 			"tasks": [
-				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc",
+				"b20132d8-2afc-4910-b9c8-e23c0b75c38f",
+				"d8a15f3f-add0-4432-a04a-4d42d7d06f41",
 				"0fc03072-1f28-4cf8-a8ea-d5ac1f686629",
 				"bc260755-cf07-408b-8f71-3b09d7e7e014",
 				"a2a8dda4-9cf8-41dc-ac2d-a021aba78e55",
@@ -25,13 +26,17 @@
 				"f9ed828c-bbed-4134-8bc1-d9d16b19ca9d",
 				"b83878fb-08d4-4eda-ae24-2319dd78f565",
 				"eb121ecb-b04c-4fcb-ab7a-4f540fe4f763",
+				"e987043b-6603-4f2d-a93d-f732b7b129f7",
+				"a4d0e518-16fa-4b65-83de-a970fdf17903",
 				"f5829c40-1d82-4bf4-964b-042b40b9c245"
 			]
 		},
 		{
 			"uuid": "7e6565ca-d0de-4825-aba2-3020d90d1aad",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"b84ec55d-0f3f-4a98-88ca-2f385f4c71bc"
+			]
 		},
 		{
 			"uuid": "8d19d83f-7fa8-42b9-8677-5fbf70a6b41b",
@@ -1091,6 +1096,34 @@
 					"done": false
 				}
 			]
+		},
+		{
+			"uuid": "a4d0e518-16fa-4b65-83de-a970fdf17903",
+			"title": "[Bug] The crate counter is wrong sometimes",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "e987043b-6603-4f2d-a93d-f732b7b129f7",
+			"title": "[Bug] Player sometimes dies on spawn",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "b20132d8-2afc-4910-b9c8-e23c0b75c38f",
+			"title": "[Feat] Save reached checkpoint and ALL destroyed crates",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
+		},
+		{
+			"uuid": "d8a15f3f-add0-4432-a04a-4d42d7d06f41",
+			"title": "[Feat] Skip intro camera if checkpoint active",
+			"description": "",
+			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
+			"steps": []
 		}
 	],
 	"layout": {

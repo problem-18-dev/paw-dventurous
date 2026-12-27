@@ -19,6 +19,7 @@ func _die(cause: Cause) -> void:
 		_:
 			_die_from_kill()
 
+	player.noise_emitter.emit()
 	player.died.emit()
 
 

@@ -43,6 +43,7 @@ _data = {
 
 [node name="VerticalMovingPlatform" type="Node3D" unique_id=1610650084]
 script = ExtResource("1_kvvs2")
+tween_up_trans = 4
 
 [node name="VerticalMovingPlatform" parent="." unique_id=671987701 instance=ExtResource("2_ylnl6")]
 

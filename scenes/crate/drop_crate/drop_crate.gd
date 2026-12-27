@@ -25,6 +25,9 @@ func attack() -> void:
 
 func _apply_data() -> void:
 	if not drop_crate_data:
+		if not Engine.is_editor_hint():
+			assert(false, "No drop crate data assigned.")
+
 		return
 
 	_mesh.mesh = drop_crate_data.mesh

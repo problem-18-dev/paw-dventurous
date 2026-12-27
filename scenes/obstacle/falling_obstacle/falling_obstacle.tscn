@@ -51,16 +51,16 @@ mesh = SubResource("ArrayMesh_7mgxa")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 
 [node name="Left" type="Marker3D" parent="SpawnMarkers" unique_id=369511249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.3, 0)
 
 [node name="MiddleLeft" type="Marker3D" parent="SpawnMarkers" unique_id=437872046]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 3.3, 0)
 
 [node name="MiddleRight" type="Marker3D" parent="SpawnMarkers" unique_id=1288781305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 3.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 3.3, 0)
 
 [node name="Right" type="Marker3D" parent="SpawnMarkers" unique_id=53701727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.3, 0)
 
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=872263222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

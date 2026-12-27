@@ -19,6 +19,7 @@ const UID := "uid://coj7g664wteod"
 @onready var flicker: Flicker = %FlickerModule
 @onready var turn_toward: TurnToward3D = %TurnToward
 @onready var jump_input_buffer: InputBuffer = $JumpInputBuffer
+@onready var noise_emitter: PhantomCameraNoiseEmitter3D = $NoiseEmitter3D
 
 
 ## Deferred creation and spawn of [Player] at given global position.
@@ -50,6 +51,14 @@ func finish_at(destination: Vector3) -> void:
 ## Makes player die from falling.
 func fall() -> void:
 	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
+
+
+func disable_input_and_movement() -> void:
+	model.stop()
+	hurtbox.is_invincible = true
+	hitbox.disable()
+	attack_module.disable()
+	flicker.disable()
 
 
 ## Activates malpka protection.

@@ -5,5 +5,4 @@
 [resource]
 script = ExtResource("1_3o78q")
 follow_offset = Vector3(0, 1, 2)
-rotation_degrees = Vector3(-20, 0, 0)
 metadata/_custom_type_script = "uid://1llh3gchltgf"

@@ -28,6 +28,11 @@ func play() -> void:
 	animation_player.play(&"explode")
 
 
+## Stops emitting without emitting [signal finished].
+func stop() -> void:
+	animation_player.play(&"RESET")
+
+
 func _connect_particles() -> void:
 	for particle in particles:
 		particle.finished.connect(_on_particle_finished)

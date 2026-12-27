@@ -33,6 +33,7 @@ func _handle_hurt(hitbox: Hitbox3D) -> void:
 	player.velocity.x = knockback_direction.x * PUSHBACK_FORCE
 	player.velocity.z = knockback_direction.z * PUSHBACK_FORCE
 
+	player.noise_emitter.emit()
 	finished.emit(PlayerAirFall)
 
 

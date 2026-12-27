@@ -2,7 +2,10 @@
 class_name TriggerCrate
 extends Crate
 
+## Emitted when the crate has been triggered.
 signal triggered
+## Emitted when the crate's trigger expired. Only useful if retriggerable.
+signal expired
 
 ## Whether the crate can be triggered again after [member trigger_duration].
 @export var retriggerable := false
@@ -46,3 +49,4 @@ func attack() -> void:
 func _reset_trigger() -> void:
 	_triggered = false
 	_time_labels.show()
+	expired.emit()

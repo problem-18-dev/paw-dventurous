@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_dcp4p"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_lfwne"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_0o11a"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_jawxp"]
 [ext_resource type="PackedScene" uid="uid://ccgiun6yxoea3" path="res://scenes/crate/drop_crate/drop_crate.tscn" id="5_yyk06"]
 [ext_resource type="PackedScene" uid="uid://bv0jfd8vuedte" path="res://scenes/player/player_model/player_model.tscn" id="6_1s4y2"]
+[ext_resource type="Resource" uid="uid://b0q6tl2du8n5h" path="res://resources/crate/crate_resource/normal_crate.tres" id="7_vup7m"]
 
 [sub_resource type="Environment" id="Environment_t08bl"]
 ambient_light_source = 2
@@ -19,6 +21,9 @@ adjustment_brightness = 1.09
 
 [sub_resource type="Resource" id="Resource_2132f"]
 script = ExtResource("4_0o11a")
+
+[sub_resource type="Resource" id="Resource_vup7m"]
+script = ExtResource("5_jawxp")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n340e"]
 albedo_color = Color(0.39321768, 0.5484829, 0.33381224, 1)
@@ -198,6 +203,7 @@ script = ExtResource("3_lfwne")
 tween_resource = SubResource("Resource_2132f")
 tween_on_load = false
 host_layers = 2
+camera_3d_resource = SubResource("Resource_vup7m")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Plateau" type="StaticBody3D" parent="." unique_id=138657298]
@@ -213,12 +219,15 @@ shape = SubResource("CylinderShape3D_3h8pk")
 
 [node name="DropCrate" parent="." unique_id=2116216175 instance=ExtResource("5_yyk06")]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -0.1, 0, 0)
+drop_crate_data = ExtResource("7_vup7m")
 
 [node name="DropCrate2" parent="." unique_id=2139545971 instance=ExtResource("5_yyk06")]
 transform = Transform3D(0.96592593, 0, -0.25881907, 0, 1, 0, 0.25881907, 0, 0.96592593, -0.59999996, 0, -0.10000001)
+drop_crate_data = ExtResource("7_vup7m")
 
 [node name="DropCrate3" parent="." unique_id=1782032215 instance=ExtResource("5_yyk06")]
 transform = Transform3D(0.86602545, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86602545, -0.4, 0.35, -0.10000001)
+drop_crate_data = ExtResource("7_vup7m")
 
 [node name="PlayerModel" parent="." unique_id=46767332 instance=ExtResource("6_1s4y2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8000001, 0, -0.7)

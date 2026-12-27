@@ -71,11 +71,13 @@ func _setup_camera() -> void:
 	camera.look_at_damping = config_resource.look_at_damping
 	camera.look_at_damping_value = config_resource.look_at_damping_value
 	camera.look_at_mode = config_resource.look_at_mode
-
 	camera.look_at_offset = config_resource.look_at_offset
 
 	# Rotation
 	camera.rotation_degrees = config_resource.rotation_degrees
+
+	# Noise
+	camera.set_noise_emitter_layer_value(1, true)
 
 
 func _setup_area() -> void:

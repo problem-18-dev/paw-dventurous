@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cqt2brq32ejgc" path="res://scenes/triggers/door/door.tscn" id="1_bbe6e"]
 [ext_resource type="Script" uid="uid://0opq6f107i4u" path="res://scenes/level/common/level_checkpoint/level_checkpoint.gd" id="1_q48j6"]
+[ext_resource type="Resource" uid="uid://d1y120tc58bw6" path="res://resources/camera_resource/spawn_camera_config.tres" id="2_hacsy"]
 [ext_resource type="PackedScene" uid="uid://btjk27atu3vep" path="res://scenes/level/common/level_spawn/spawn.tscn" id="3_ab0q5"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ab0q5"]
@@ -20,6 +21,7 @@ _surfaces = [{
 
 [node name="LevelCheckpoint" type="Node3D" unique_id=2020642077]
 script = ExtResource("1_q48j6")
+camera_preset = ExtResource("2_hacsy")
 
 [node name="Door" parent="." unique_id=84499702 instance=ExtResource("1_bbe6e")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

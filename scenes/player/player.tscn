@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://ccg6mrbc2vyf5" path="res://scenes/common/components/effect/blob_shadow_3d/blob_shadow_compat_3d.tscn" id="8_qek5x"]
 [ext_resource type="PackedScene" uid="uid://b50gkybrkvf72" path="res://scenes/player/player_modules/player_attack_module/player_attack.tscn" id="9_je7p5"]
 [ext_resource type="Script" uid="uid://crbw2wqao5nse" path="res://scenes/player/player_modules/player_malpka_module/player_malpka_module.gd" id="10_gx1jg"]
+[ext_resource type="Script" uid="uid://ccmiitq0sdh7j" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_3d.gd" id="14_fcs02"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="15_myrg7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gx1jg"]
 radius = 0.2
@@ -25,6 +27,14 @@ height = 0.63750005
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fm80t"]
 radius = 0.4
 height = 0.8
+
+[sub_resource type="Resource" id="Resource_o7dow"]
+script = ExtResource("15_myrg7")
+amplitude = 1.0
+frequency = 5.0
+noise_seed = 512
+positional_multiplier_z = 0.0
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
 
 [node name="Player" type="CharacterBody3D" unique_id=1638800477]
 process_mode = 1
@@ -88,6 +98,13 @@ target = NodePath("../..")
 [node name="JumpInputBuffer" parent="." unique_id=228862818 instance=ExtResource("4_lvxji")]
 action_name = &"jump"
 buffer_time = 0.1
+
+[node name="NoiseEmitter3D" type="Node3D" parent="." unique_id=88668489]
+script = ExtResource("14_fcs02")
+noise = SubResource("Resource_o7dow")
+duration = 0.25
+decay_time = 0.1
+metadata/_custom_type_script = "uid://ccmiitq0sdh7j"
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]
 [connection signal="area_exited" from="Hitbox3D" to="Hitbox3D" method="_on_area_exited"]
