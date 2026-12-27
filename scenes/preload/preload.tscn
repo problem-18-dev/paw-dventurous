@@ -14,9 +14,15 @@
 [ext_resource type="PackedScene" uid="uid://cu8rxxtwmebfv" path="res://scenes/enemy/enemy_model/roomba/roomba_model.tscn" id="8_uypr0"]
 [ext_resource type="PackedScene" uid="uid://sum71i0o815l" path="res://scenes/pickuppable/models/tennis_ball/tennis_ball_model.tscn" id="9_lrmf4"]
 [ext_resource type="BoxMesh" uid="uid://6xx8q4ylnrhx" path="res://resources/crate/crate_mesh/life_crate_mesh.tres" id="14_l7wrg"]
+[ext_resource type="PackedScene" uid="uid://o0xjkomfg3i0" path="res://scenes/malpka/assets/malpka_model.tscn" id="14_p3u36"]
 [ext_resource type="BoxMesh" uid="uid://dcar5xsr47yhc" path="res://resources/crate/crate_mesh/normal_crate_mesh.tres" id="15_uypr0"]
 [ext_resource type="BoxMesh" uid="uid://vxfxppqjmhc1" path="res://resources/crate/crate_mesh/random_crate_mesh.tres" id="16_lrmf4"]
 [ext_resource type="BoxMesh" uid="uid://bw62r53ek5u04" path="res://resources/crate/crate_mesh/trigger_crate_mesh.tres" id="17_06i6v"]
+[ext_resource type="PackedScene" uid="uid://d3gilogtbvtis" path="res://scenes/level/common/level_geometry/ceiling.tscn" id="18_65ylj"]
+[ext_resource type="BoxMesh" uid="uid://dp5hyhoaxweg5" path="res://resources/crate/crate_mesh/malpka_crate_mesh.tres" id="19_4qix1"]
+[ext_resource type="PackedScene" uid="uid://7mq84h1gckn3" path="res://scenes/level/common/level_geometry/right_wall_with_small_window.tscn" id="19_lj5a0"]
+[ext_resource type="PackedScene" uid="uid://hh2bkhl4fia8" path="res://scenes/level/common/level_geometry/left_wall_with_small_window.tscn" id="20_y4j80"]
+[ext_resource type="PackedScene" uid="uid://dtqy0yvnejolr" path="res://scenes/level/common/level_platforms/moving_platform/moving_platform.tscn" id="22_uv36k"]
 
 [sub_resource type="Resource" id="Resource_301ty"]
 script = ExtResource("4_l7wrg")
@@ -74,18 +80,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.8)
 [node name="TennisBallModel" parent="." unique_id=2062601863 instance=ExtResource("9_lrmf4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
 
+[node name="MalpkaModel" parent="." unique_id=1044956236 instance=ExtResource("14_p3u36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -0.2)
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1922690129]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -0.6)
 mesh = ExtResource("14_l7wrg")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=95128229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -0.6)
 mesh = ExtResource("15_uypr0")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1521028845]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90000004, 0, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -0.6)
 mesh = ExtResource("16_lrmf4")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=980316335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0999999, 0, -0.6)
 mesh = ExtResource("17_06i6v")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1870579727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -0.6)
+mesh = ExtResource("19_4qix1")
+
+[node name="Ceiling" parent="." unique_id=180525583 instance=ExtResource("18_65ylj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, -1.1, 0)
+
+[node name="RightWallWithSmallWindow" parent="." unique_id=1663406158 instance=ExtResource("19_lj5a0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3000001, -4.8, 0)
+
+[node name="LeftWallWithSmallWindow" parent="." unique_id=947045182 instance=ExtResource("20_y4j80")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, -4.8, 0)
+
+[node name="VerticalMovingPlatform" parent="." unique_id=1610650084 instance=ExtResource("22_uv36k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -3.7, 0)
