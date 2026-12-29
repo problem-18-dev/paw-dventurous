@@ -37,6 +37,13 @@ var _warn_tween: Tween
 @onready var _movement_height: float = _shape.shape.height
 
 
+func _init() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	Juice.time_scale_changed.connect(_on_juice_time_scale_changed)
+
+
 func _ready() -> void:
 	stop(true)
 
@@ -54,7 +61,7 @@ func _ready() -> void:
 func start() -> void:
 	stop()
 
-	await get_tree().create_timer(start_delay, false).timeout
+	await get_tree().create_timer(start_delay, false, false, false).timeout
 
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_loops(move_loops)
 
@@ -88,3 +95,7 @@ func stop(reset := false) -> void:
 	if reset:
 		_platform.position = Vector3.ZERO
 		reset_physics_interpolation()
+
+
+func _on_juice_time_scale_changed(time_scale: float) -> void:
+	_animation_player.speed_scale = time_scale

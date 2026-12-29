@@ -369,7 +369,7 @@ size = Vector3(1, 0.2, 5)
 material = ExtResource("4_dqvom")
 
 [node name="InvisibleWall" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="1" unique_id=1924441614 instance=ExtResource("5_24syi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/InvisibleWall" index="0" unique_id=996185943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -1064,7 +1064,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15000015, -66)
 max_drop_interval = 1.0
 
 [node name="FollowingEnemy" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="1" unique_id=928144651 instance=ExtResource("22_i7wg5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 curve = SubResource("Curve3D_i7wg5")
 
 [node name="FollowingEnemy2" parent="Enemies" parent_id_path=PackedInt32Array(1669078308) index="2" unique_id=1574475449 instance=ExtResource("22_i7wg5")]

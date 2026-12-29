@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d0rp3ccno3aet"]
+
+[ext_resource type="PackedScene" uid="uid://ohidgxr5alji" path="res://scenes/crate/points_crate/points_crate.tscn" id="1_02ddj"]
+
+[node name="PointsCratePair" type="Node3D" unique_id=89271957]
+
+[node name="PointsCrate" parent="." unique_id=2116216175 instance=ExtResource("1_02ddj")]
+
+[node name="PointsCrate2" parent="." unique_id=75501125 instance=ExtResource("1_02ddj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+bounces = 3

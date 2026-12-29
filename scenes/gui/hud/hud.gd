@@ -19,7 +19,7 @@ func set_skip(value: bool) -> void:
 
 
 func _on_lives_changed(lives: int) -> void:
-	_lives_label.text = "lives: %s" % lives
+	_lives_label.text = "lives: %s" % maxi(0, lives)
 
 
 func _on_score_changed(score: int) -> void:

@@ -6,7 +6,7 @@ const WAIT_TIME := 0.75
 
 func enter(_data := { }) -> void:
 	GameManager.take_life()
-
+	game.particles_manager.hide_all()
 	if GameManager.lives < 0:
 		_restart_at_start()
 	else:
@@ -24,7 +24,6 @@ func _clear_managers() -> void:
 	game.claim_manager.clear_for_level(game.get_current_level_id())
 	game.crates_manager.reset_destroyable_crate_counts()
 	game.checkpoint_manager.clear()
-	game.particles_manager.hide_all()
 
 
 func _save_death() -> void:

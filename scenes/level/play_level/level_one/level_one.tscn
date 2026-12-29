@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://cwu5imt73klx3" path="res://resources/pickuppable_resource/dog_treat_data.tres" id="8_t2gqo"]
 [ext_resource type="PackedScene" uid="uid://buo66kidrscn5" path="res://scenes/pickuppable/huss_pickuppable/huss_pickuppable.tscn" id="9_p33bu"]
 [ext_resource type="Resource" uid="uid://be4qtfp0ldev7" path="res://resources/crate/crate_resource/life_crate.tres" id="9_pok3k"]
-[ext_resource type="PackedScene" uid="uid://ohidgxr5alji" path="res://scenes/crate/points_crate/points_crate.tscn" id="9_qe351"]
 [ext_resource type="PackedScene" uid="uid://bowbv2yvb3rdu" path="res://scenes/obstacle/spikes/spikes.tscn" id="10_08saw"]
 [ext_resource type="Resource" uid="uid://lhrc4ey0q2r7" path="res://resources/camera_resource/default_left_rotated_camera_config.tres" id="11_8pxxp"]
 [ext_resource type="PackedScene" uid="uid://cu281g0eexg7e" path="res://scenes/crate/random_crate/random_crate.tscn" id="11_lw3m3"]
@@ -32,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://cy0r34nqlorpw" path="res://resources/pickuppable_resource/tennis_ball_data.tres" id="20_unamn"]
 [ext_resource type="PackedScene" uid="uid://cu8rxxtwmebfv" path="res://scenes/enemy/enemy_model/roomba/roomba_model.tscn" id="21_gb57c"]
 [ext_resource type="Resource" uid="uid://beqgo12l8n0ma" path="res://resources/pickuppable_resource/life_data.tres" id="21_ldy11"]
+[ext_resource type="PackedScene" uid="uid://d0rp3ccno3aet" path="res://scenes/crate/points_crate/points_crate_pair/points_crate_pair.tscn" id="22_2vblo"]
 [ext_resource type="Script" uid="uid://bk58wm7iaaktw" path="res://resources/enemy_resource/enemy_resource.gd" id="22_jsf3k"]
 
 [sub_resource type="Curve3D" id="Curve3D_csmfl"]
@@ -49,7 +49,7 @@ script = ExtResource("5_ujjkk")
 
 [sub_resource type="Curve3D" id="Curve3D_fqfqm"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 0.203, 0, 0, 0, 0, 0, 0, 0, 2, -30.006, 0, 0, 0, 0, 0, 0, 0, 3.3, -30, 0, 0, 1, 0, 0, -1, 0, 3.3, -47, 0, 0, 1, 0, 0, -1, 0, 2, -58, 0, 0, 0, 0, 0, 0, 0, 2, -74),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 2, 0.203, 0, 0, 0, 0, 0, 0, 0, 2, -30.006, 0, 0, 0, 0, 0, 0, 0, 3.3, -30, 0, 0, 1, 0, 0, -1, 0, 3.3, -47, 0, 0, 1, 0, 0, -1, 0, 2, -47, 0, 0, 0, 0, 0, 0, 0, 2, -74),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
 }
 point_count = 6
@@ -87,7 +87,7 @@ _data = {
 point_count = 2
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vgr6k"]
-size = Vector3(5.5, 5.4, 12)
+size = Vector3(5.5, 5.4, 10)
 
 [sub_resource type="Curve3D" id="Curve3D_unamn"]
 _data = {
@@ -205,7 +205,7 @@ curve = SubResource("Curve3D_csmfl")
 transform = Transform3D(0.99999756, 0, 0, 0, 1.000001, 0, 0, 0, 1, 0, 2, 2)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(1.0000172, 0, 0, 0, 0.964641, 0.3435661, 0, -0.35089928, 0.9431804, 0, 0, 0)
+transform = Transform3D(1.0000172, 0, 0, 0, 0.9666658, 0.34374622, 0, -0.35182714, 0.94397897, 0, 0, 0)
 tween_resource = SubResource("Resource_08saw")
 camera_3d_resource = SubResource("Resource_gb57c")
 
@@ -286,7 +286,7 @@ input_ray_pickable = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sections/Downhill/Area3D" index="0" unique_id=173925338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -54)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -53)
 shape = SubResource("BoxShape3D_vgr6k")
 
 [node name="PhantomCamera3D" type="Node3D" parent="Sections/Downhill" index="3" unique_id=73410733 node_paths=PackedStringArray("follow_path")]
@@ -515,6 +515,7 @@ size = Vector3(4.5, 0.2, 9)
 material = ExtResource("12_csmfl")
 
 [node name="RightWall" type="Node3D" parent="Geometry" parent_id_path=PackedInt32Array(560264427) index="2" unique_id=316558534]
+visible = false
 
 [node name="RightWallWithSmallWindow" parent="Geometry/RightWall" index="0" unique_id=1663406158 instance=ExtResource("12_vgr6k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -4.5)
@@ -736,24 +737,14 @@ drop_crate_data = ExtResource("8_qe351")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.34999967, -8.6)
 drop_crate_data = ExtResource("14_oi112")
 
-[node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="17" unique_id=1609464930 instance=ExtResource("9_qe351")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -8.8)
-bounces = 4
-
-[node name="PointsCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="18" unique_id=247627779 instance=ExtResource("9_qe351")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.5, -8.8)
-bounces = 4
-
-[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="19" unique_id=2143728494 instance=ExtResource("11_lw3m3")]
+[node name="RandomCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="17" unique_id=2143728494 instance=ExtResource("11_lw3m3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -26.300001)
 
-[node name="PointsCrate3" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="20" unique_id=353042201 instance=ExtResource("9_qe351")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -5.9604645e-08, -60.2)
-bounces = 4
+[node name="PointsCratePair" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="18" unique_id=89271957 instance=ExtResource("22_2vblo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3000001, 0, -8.6)
 
-[node name="PointsCrate4" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="21" unique_id=2009852853 instance=ExtResource("9_qe351")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.4, -60.2)
-bounces = 4
+[node name="PointsCratePair2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="19" unique_id=1607608268 instance=ExtResource("22_2vblo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -60.199997)
 
 [node name="HussPickuppable" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=554845804 instance=ExtResource("9_p33bu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024999827, -4)
@@ -876,7 +867,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0000001, 0.45649028, -54.79
 data = ExtResource("8_t2gqo")
 
 [node name="HussPickuppable47" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="30" unique_id=1986312067 instance=ExtResource("9_p33bu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2000002, 1.8249998, -60.199997)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2000002, 1.9249998, -60.199997)
 data = ExtResource("21_ldy11")
 
 [node name="HussPickuppable28" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="31" unique_id=255092137 instance=ExtResource("9_p33bu")]

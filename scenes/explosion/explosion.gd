@@ -51,7 +51,3 @@ func _on_particle_finished() -> void:
 
 	if _particles_finished >= _particles.size():
 		_finish()
-
-
-func _on_visible_on_screen_enabler_3d_screen_exited() -> void:
-	_finish()

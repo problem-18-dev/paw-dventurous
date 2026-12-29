@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://bk58wm7iaaktw" path="res://resources/enemy_resource/enemy_resource.gd" id="22_4qgm0"]
 [ext_resource type="PackedScene" uid="uid://corcgafbqd22v" path="res://scenes/pickuppable/special_pickuppable/special_pickuppable.tscn" id="25_5gtqy"]
 [ext_resource type="PackedScene" uid="uid://bowbv2yvb3rdu" path="res://scenes/obstacle/spikes/spikes.tscn" id="25_23iga"]
+[ext_resource type="PackedScene" uid="uid://d0rp3ccno3aet" path="res://scenes/crate/points_crate/points_crate_pair/points_crate_pair.tscn" id="25_m6onh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_risx7"]
 sky_top_color = Color(0.67378753, 0.8211952, 0.98309, 1)
@@ -226,7 +227,6 @@ directional_shadow_max_distance = 59.0
 
 [node name="Camera3D" parent="CameraDirector" parent_id_path=PackedInt32Array(1366490039) index="0" unique_id=1863474677]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 2, -52)
-fov = 75.0
 
 [node name="LevelStartCamera" parent="." index="3" unique_id=605746209]
 camera_config = ExtResource("2_xk2qn")
@@ -260,6 +260,7 @@ tween_resource = SubResource("Resource_cwxw3")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_ml0o7")
 follow_offset = Vector3(0, 0, 2)
+noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Area3D" type="Area3D" parent="Sections/Start" index="3" unique_id=1212978400]
@@ -287,7 +288,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 curve = SubResource("Curve3D_d0bcb")
 
 [node name="PhantomCamera3D" type="Node3D" parent="Sections/Checkpoint" index="2" unique_id=998976917 node_paths=PackedStringArray("follow_path")]
-transform = Transform3D(0.9659256, 0.08852128, -0.24321024, 0, 0.93969214, 0.34201998, 0.25881898, -0.3303659, 0.907673, 0, 0, 0)
+transform = Transform3D(0.9659255, 0.08852128, -0.24321024, 0, 0.93969214, 0.34201998, 0.25881895, -0.3303659, 0.907673, 0, 0, 0)
 script = ExtResource("3_xk2qn")
 follow_mode = 4
 follow_path = NodePath("../Path3D")
@@ -295,6 +296,7 @@ tween_resource = SubResource("Resource_cwxw3")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_eyu4e")
 follow_offset = Vector3(0, 0, 2)
+noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Area3D" type="Area3D" parent="Sections/Checkpoint" index="3" unique_id=1263769341]
@@ -323,6 +325,7 @@ tween_resource = SubResource("Resource_cwxw3")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_5gtqy")
 follow_offset = Vector3(0, 0, 2)
+noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Area3D" type="Area3D" parent="Sections/SplitRight" index="3" unique_id=1546936289]
@@ -351,6 +354,7 @@ tween_resource = SubResource("Resource_cwxw3")
 tween_on_load = false
 camera_3d_resource = SubResource("Resource_m6onh")
 follow_offset = Vector3(0, 0, 2)
+noise_emitter_layer = 1
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="Area3D" type="Area3D" parent="Sections/SplitLeft" index="3" unique_id=393574762]
@@ -1025,85 +1029,85 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -20.9)
 
 [node name="ExplosiveCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="38" unique_id=1006582603 instance=ExtResource("10_th38f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0999999, 0, -21.3)
+trigger_duration = 3.0
 
 [node name="ExplosiveCrate5" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="39" unique_id=754557498 instance=ExtResource("10_th38f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.3, -105.100006)
+trigger_duration = 3.0
 
 [node name="ExplosiveCrate4" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="40" unique_id=422515292 instance=ExtResource("10_th38f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.049999982, -107.1)
+trigger_duration = 3.0
 
 [node name="ExplosiveCrate3" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="41" unique_id=451821161 instance=ExtResource("10_th38f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, -5.9604645e-08, -102.50001)
+trigger_duration = 3.0
 
-[node name="PointsCrate" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="42" unique_id=423285120 instance=ExtResource("13_0l378")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -70.1)
-
-[node name="PointsCrate16" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="43" unique_id=826954851 instance=ExtResource("13_0l378")]
+[node name="PointsCrate16" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="42" unique_id=826954851 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44999987, -2.3841858e-07, -102.5)
 
-[node name="PointsCrate17" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="44" unique_id=1344285078 instance=ExtResource("13_0l378")]
+[node name="PointsCrate17" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="43" unique_id=1344285078 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44999987, 0.34999976, -102.50001)
 
-[node name="PointsCrate19" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="45" unique_id=1601510807 instance=ExtResource("13_0l378")]
+[node name="PointsCrate19" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="44" unique_id=1601510807 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2499999, 0.34999976, -102.50001)
 
-[node name="PointsCrate20" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="46" unique_id=302769351 instance=ExtResource("13_0l378")]
+[node name="PointsCrate20" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="45" unique_id=302769351 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0, -102.5)
 
-[node name="PointsCrate7" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="47" unique_id=65842144 instance=ExtResource("13_0l378")]
+[node name="PointsCrate7" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="46" unique_id=65842144 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -105.50001)
 
-[node name="PointsCrate8" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="48" unique_id=1032548711 instance=ExtResource("13_0l378")]
+[node name="PointsCrate8" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="47" unique_id=1032548711 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -103.50001)
 bounces = 1
 
-[node name="PointsCrate9" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="49" unique_id=1085949720 instance=ExtResource("13_0l378")]
+[node name="PointsCrate9" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="48" unique_id=1085949720 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -103.90001)
 bounces = 1
 
-[node name="PointsCrate10" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="50" unique_id=2080589543 instance=ExtResource("13_0l378")]
+[node name="PointsCrate10" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="49" unique_id=2080589543 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -104.30001)
 bounces = 1
 
-[node name="PointsCrate11" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="51" unique_id=1579424213 instance=ExtResource("13_0l378")]
+[node name="PointsCrate11" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="50" unique_id=1579424213 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -104.70001)
 bounces = 1
 
-[node name="PointsCrate12" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="52" unique_id=629884255 instance=ExtResource("13_0l378")]
+[node name="PointsCrate12" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="51" unique_id=629884255 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -105.90001)
 bounces = 1
 
-[node name="PointsCrate13" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="53" unique_id=1869354194 instance=ExtResource("13_0l378")]
+[node name="PointsCrate13" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="52" unique_id=1869354194 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -106.30001)
 bounces = 1
 
-[node name="PointsCrate14" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="54" unique_id=1418956504 instance=ExtResource("13_0l378")]
+[node name="PointsCrate14" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="53" unique_id=1418956504 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -106.70001)
 bounces = 1
 
-[node name="PointsCrate15" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="55" unique_id=1582481788 instance=ExtResource("13_0l378")]
+[node name="PointsCrate15" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="54" unique_id=1582481788 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -107.10001)
 bounces = 1
 
-[node name="PointsCrate18" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="56" unique_id=630349693 instance=ExtResource("13_0l378")]
+[node name="PointsCrate18" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="55" unique_id=630349693 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -107.50001)
 bounces = 1
 
-[node name="PointsCrate21" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="57" unique_id=818798436 instance=ExtResource("13_0l378")]
+[node name="PointsCrate21" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="56" unique_id=818798436 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -107.90001)
 bounces = 1
 
-[node name="PointsCrate22" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="58" unique_id=315158804 instance=ExtResource("13_0l378")]
+[node name="PointsCrate22" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="57" unique_id=315158804 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -108.30001)
 bounces = 1
 
-[node name="PointsCrate23" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="59" unique_id=1064952803 instance=ExtResource("13_0l378")]
+[node name="PointsCrate23" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="58" unique_id=1064952803 instance=ExtResource("13_0l378")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99999994, -0.3, -108.70001)
 bounces = 1
 
-[node name="PointsCrate2" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="60" unique_id=9438070 instance=ExtResource("13_0l378")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.5, -70.1)
-bounces = 4
+[node name="PointsCratePair" parent="Crates" parent_id_path=PackedInt32Array(1025310524) index="59" unique_id=89271957 instance=ExtResource("25_m6onh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -1.1920929e-07, -70.1)
 
 [node name="SpecialPickuppable" parent="Pickuppables" parent_id_path=PackedInt32Array(2143827071) index="0" unique_id=554845804 instance=ExtResource("25_5gtqy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -27)
