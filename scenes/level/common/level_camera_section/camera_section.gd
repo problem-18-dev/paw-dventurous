@@ -79,6 +79,8 @@ func _setup_camera() -> void:
 	# Noise
 	camera.set_noise_emitter_layer_value(1, true)
 
+	camera.reset_physics_interpolation()
+
 
 func _setup_area() -> void:
 	_area.collision_layer = 0

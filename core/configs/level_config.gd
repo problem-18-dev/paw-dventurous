@@ -6,6 +6,7 @@ enum Level {
 	LEVEL_TWO,
 	LEVEL_THREE,
 	LEVEL_FOUR,
+	LEVEL_FIVE,
 	LEVEL_SUMMARY,
 	TEST_LEVEL,
 	TEST_CHECKPOINT,
@@ -20,6 +21,7 @@ const LEVEL_UIDS := {
 	Level.LEVEL_TWO: "uid://bn4as54incilb",
 	Level.LEVEL_THREE: "uid://j3lr6kj2qpgt",
 	Level.LEVEL_FOUR: "uid://bwdeli88an0di",
+	Level.LEVEL_FIVE: "uid://b0mvjcqjvkvxq",
 	Level.LEVEL_SUMMARY: "uid://bbosawxjvbqhg",
 }
 
@@ -29,6 +31,7 @@ const LEVEL_STRINGS: Dictionary[LevelConfig.Level, StringName] = {
 	Level.LEVEL_TWO: &"LevelTwo",
 	Level.LEVEL_THREE: &"LevelThree",
 	Level.LEVEL_FOUR: &"LevelFour",
+	Level.LEVEL_FIVE: &"LevelFive",
 }
 
 

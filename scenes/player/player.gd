@@ -3,10 +3,12 @@ extends CharacterBody3D
 
 ## Emitted when the player has died from any cause.
 signal died
-## Emitted when the player has finished when calling [method finish at].
+## Emitted when the player has finished when calling [method finish_at].
 signal finished
 
 const UID := "uid://coj7g664wteod"
+
+var reversed_movement := false
 
 @onready var fsm: StateMachine = $StateMachine
 @onready var shape: CollisionShape3D = $Shape
@@ -23,6 +25,7 @@ const UID := "uid://coj7g664wteod"
 
 
 ## Deferred creation and spawn of [Player] at given global position.
+## If [param reverse_movement] is [code]true[/code], forward and backwards axis are reversed.
 static func spawn(at: Vector3) -> Player:
 	var instance: Player = load(UID).instantiate()
 
@@ -53,6 +56,7 @@ func fall() -> void:
 	fsm.change_state(PlayerDead, { "cause": PlayerDead.Cause.FALL })
 
 
+## Disables all input and movement of the player.
 func disable_input_and_movement() -> void:
 	model.stop()
 	hurtbox.is_invincible = true
@@ -64,6 +68,10 @@ func disable_input_and_movement() -> void:
 ## Activates malpka protection.
 func activate_malpka() -> void:
 	malpka_module.activate()
+
+
+func reverse_movement() -> void:
+	reversed_movement = true
 
 
 func _on_player_attack_module_attack_requested() -> void:

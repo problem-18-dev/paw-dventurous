@@ -50,7 +50,6 @@ class ClaimData:
 		var category_exists := claims.has(category)
 		var path_exists := category_exists and claims[category].has(path)
 		if path_exists:
-			Log.warn("Claiming what's already claimed, skipping.", category, claims, path)
 			return
 
 		if category_exists:

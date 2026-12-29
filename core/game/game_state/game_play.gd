@@ -25,6 +25,9 @@ func _load_player() -> void:
 		await game.get_tree().process_frame
 		game.player.activate_malpka()
 
+	if game.get_current_level().reverse_player_movement:
+		game.player.reverse_movement()
+
 	game.player.died.connect(_on_player_died, CONNECT_ONE_SHOT)
 	game.player.finished.connect(_on_player_finished, CONNECT_ONE_SHOT)
 

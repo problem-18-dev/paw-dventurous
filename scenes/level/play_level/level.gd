@@ -13,6 +13,9 @@ signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
 const PLAY_AREA_WIDTH := 4.5
 const PLAY_AREA_HEIGHT := 4.0
 
+## Whether the player's forward and backward movement axis should be reversed.
+@export var reverse_player_movement := false
+
 @onready var _level_start_camera: LevelStartCamera = $LevelStartCamera
 @onready var _spawn: Spawn = $Spawn
 @onready var _crates: Node3D = $Crates
