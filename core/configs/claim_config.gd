@@ -4,4 +4,5 @@ extends Object
 enum Category {
 	CRATE,
 	PICKUPPABLE,
+	SPECIAL,
 }

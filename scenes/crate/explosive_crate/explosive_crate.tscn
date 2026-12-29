@@ -41,6 +41,18 @@ _data = {
 
 [node name="ExplosiveCrate" unique_id=1006582603 instance=ExtResource("1_xcris")]
 script = ExtResource("2_2fkr6")
+trigger_duration = Object(Node,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"script": Resource("res://scenes/common/components/behavior/claim_component/claim_component.gd"),
+"category": 0
+)
 
 [node name="Mesh" parent="." index="0" unique_id=469406888]
 mesh = SubResource("BoxMesh_1uoja")
@@ -79,3 +91,4 @@ libraries/crate_animations = ExtResource("2_qoow7")
 
 [connection signal="hit_taken" from="Hurtbox3D" to="." method="_on_hurtbox_3d_hit_taken"]
 [connection signal="timeout" from="TriggerTimer" to="." method="_on_trigger_timer_timeout"]
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

@@ -10,25 +10,25 @@ func enter(_data := { }) -> void:
 
 
 func _load_systems() -> void:
-	game.claim_manager.clear()
 	game.checkpoint_manager.clear()
 	game.crates_manager.reset_destroyable_crate_counts()
 
 	var persistence := get_persistence()
-	if not persistence:
-		return
 
-	# Update GameManager.
+	# Update GameManager.`
 	var lives := persistence.lives
 	var score := persistence.score
 	GameManager.set_lives(lives)
 	GameManager.set_score(score)
 
 	# Update ClaimManager.
-	var claimed_pickuppables := persistence.pickuppables
-	var claimed_crates := persistence.crates
-	game.claim_manager.set_category_claims(claimed_pickuppables, ClaimConfig.Category.PICKUPPABLE)
-	game.claim_manager.set_category_claims(claimed_crates, ClaimConfig.Category.CRATE)
+	var claimed := persistence.get_claims()
+	game.claim_manager.set_claimed(claimed)
+
+	# Update CheckpointManager.
+	var checkpoint := persistence.get_checkpoint()
+	if checkpoint.is_valid():
+		game.checkpoint_manager.set_data(checkpoint)
 
 
 func _setup_level() -> void:
@@ -40,5 +40,5 @@ func _setup_level() -> void:
 		level_to_load = game.override_level
 
 	await _load_level(level_to_load)
-	_prepare_level()
 	_connect_level_signals()
+	_prepare_level()

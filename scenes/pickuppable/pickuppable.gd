@@ -12,6 +12,7 @@ const FLOAT_DURATION := 5.0
 
 @onready var _model: Node3D = $Model
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _claim_component: ClaimComponent = $ClaimComponent
 
 
 func _ready() -> void:
@@ -47,5 +48,10 @@ func _float() -> void:
 
 
 func _on_pickup_3d_picked_up() -> void:
+	_claim_component.claim()
 	picked_up.emit(data.type)
+	queue_free()
+
+
+func _on_claim_component_already_claimed() -> void:
 	queue_free()

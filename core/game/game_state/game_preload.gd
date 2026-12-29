@@ -8,7 +8,6 @@ var _preloader: Preload
 
 func enter(_data := { }) -> void:
 	await game.level_loader.prepare_loading()
-	game.persistence_manager.load_persistence()
 	await _warm_up()
 	finished.emit(GamePlaySetup)
 

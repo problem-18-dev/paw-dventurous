@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://craa8jr8air4j" path="res://scenes/pickuppable/pickuppable.gd" id="1_ansm5"]
 [ext_resource type="PackedScene" uid="uid://b5dppqesdtr1k" path="res://scenes/common/components/interaction/pickup_3d/pickup_3d.tscn" id="1_oylgv"]
+[ext_resource type="PackedScene" uid="uid://f2r2vmavvu3v" path="res://scenes/common/components/behavior/claim_component/claim_component.tscn" id="3_wvnve"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wf5cs"]
 size = Vector3(0.3, 0.3, 0.3)
@@ -77,4 +78,8 @@ shape = SubResource("CapsuleShape3D_xudlx")
 libraries/ = SubResource("AnimationLibrary_ejiuq")
 autoplay = &"rotate"
 
+[node name="ClaimComponent" parent="." unique_id=206248230 instance=ExtResource("3_wvnve")]
+category = 1
+
 [connection signal="picked_up" from="Pickup3D" to="." method="_on_pickup_3d_picked_up"]
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

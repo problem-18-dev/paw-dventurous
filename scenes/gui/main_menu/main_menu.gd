@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func _check_continue() -> void:
-	var should_continue := GamePersistenceManager.game_persistence_exists()
+	var should_continue := GamePersistenceManager.persistence_exists()
 	continue_button.visible = should_continue
 	continue_button.disabled = not should_continue
 	continue_button.grab_focus.call_deferred()

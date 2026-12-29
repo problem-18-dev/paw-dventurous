@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c24pmgimlw623"]
 
+[ext_resource type="PackedScene" uid="uid://f2r2vmavvu3v" path="res://scenes/common/components/behavior/claim_component/claim_component.tscn" id="2_j1jke"]
 [ext_resource type="Script" uid="uid://ftnulhj1u5l7" path="res://scenes/common/components/interaction/hurtbox_3d/hurtbox_3d.gd" id="2_ssudb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jnb3u"]
@@ -37,3 +38,5 @@ debug_fill = false
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="." unique_id=721396050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 aabb = AABB(-0.4, -0.3, -0.4, 0.8, 0.6, 0.8)
+
+[node name="ClaimComponent" parent="." unique_id=206248230 instance=ExtResource("2_j1jke")]

@@ -53,7 +53,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().quit()
 
 	if event.is_action_pressed(&"pause"):
-		save_persistence(level_loader.current_level_id)
 		get_tree().change_scene_to_file(MainMenu.UID)
 
 
@@ -79,12 +78,45 @@ func get_current_level_id() -> LevelConfig.Level:
 	return level_loader.current_level_id
 
 
-## Save persistence helper.
-func save_persistence(level: LevelConfig.Level) -> void:
-	persistence_manager.save_persistence(
-		level,
+## Saves (and persists) checkpoint data, saves claims, saves player and malpka.
+func save_checkpoint_reach(checkpoint_data: LevelCheckpoint.Data) -> void:
+	var saved := checkpoint_manager.set_data(checkpoint_data)
+
+	if not saved:
+		return
+
+	save_claims()
+	persistence_manager.save_checkpoint(checkpoint_data)
+	persistence_manager.save_player(
 		GameManager.lives,
 		GameManager.score,
-		player.malpka_module.is_active(),
-		claim_manager.get_claimed(),
+		player.malpka_module.is_active() if is_instance_valid(player) else false,
 	)
+
+
+## Saves claims from [ClaimManager] to persistence.
+func save_claims() -> void:
+	var claimed := claim_manager.get_claimed()
+	persistence_manager.save_claims(claimed)
+
+
+## Saves lives, score, and checks whether malpka is active.
+func save_player() -> void:
+	persistence_manager.save_player(
+		GameManager.lives,
+		GameManager.score,
+		player.malpka_module.is_active() if is_instance_valid(player) else false,
+	)
+
+
+## Saves lives, score and sets malpka to false in persistence.
+func save_death() -> void:
+	persistence_manager.save_player(GameManager.lives, GameManager.score, false)
+
+
+## Resets and clears all managers (for current level).
+func clear_managers() -> void:
+	claim_manager.clear_for_level(get_current_level_id())
+	crates_manager.reset_destroyable_crate_counts()
+	checkpoint_manager.clear()
+	particles_manager.hide_all()

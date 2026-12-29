@@ -23,6 +23,14 @@ const LEVEL_UIDS := {
 	Level.LEVEL_SUMMARY: "uid://bbosawxjvbqhg",
 }
 
+## Name of the level's root node. Important for persistence.
+const LEVEL_STRINGS: Dictionary[LevelConfig.Level, StringName] = {
+	Level.LEVEL_ONE: &"LevelOne",
+	Level.LEVEL_TWO: &"LevelTwo",
+	Level.LEVEL_THREE: &"LevelThree",
+	Level.LEVEL_FOUR: &"LevelFour",
+}
+
 
 ## Returns UID for [param level].
 static func get_level_uid(level: LevelConfig.Level) -> String:

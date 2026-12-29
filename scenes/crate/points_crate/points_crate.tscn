@@ -7,10 +7,11 @@
 
 [node name="PointsCrate" unique_id=2116216175 instance=ExtResource("1_jm0co")]
 script = ExtResource("2_bp15i")
-bounces = 5
 
 [node name="Mesh" parent="." index="0" unique_id=469406888]
 mesh = ExtResource("3_bp15i")
 
 [node name="MeshBounce" parent="." index="3" unique_id=2129359367 node_paths=PackedStringArray("target") instance=ExtResource("2_csx05")]
 target = NodePath("../Mesh")
+
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

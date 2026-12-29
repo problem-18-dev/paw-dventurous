@@ -5,7 +5,7 @@ extends Node3D
 signal intro_finished
 signal intro_skipped
 signal finish_reached
-signal claimed(id: NodePath, category: ClaimConfig.Category)
+signal claimed(category: ClaimConfig.Category, path: NodePath)
 signal pickuppable_picked_up(type: PickuppableConfig.Type)
 signal crate_destroyed
 signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
@@ -13,23 +13,25 @@ signal checkpoint_reached(checkpoint_data: LevelCheckpoint.Data)
 const PLAY_AREA_WIDTH := 4.5
 const PLAY_AREA_HEIGHT := 4.0
 
-@onready var _spawn: Spawn = $Spawn
 @onready var _level_start_camera: LevelStartCamera = $LevelStartCamera
+@onready var _spawn: Spawn = $Spawn
 @onready var _crates: Node3D = $Crates
+@onready var _checkpoints: Node3D = $Checkpoints
 
 
 func _ready() -> void:
 	_connect_claims()
+	_connect_checkpoints()
 	_level_start_camera.skipped.connect(intro_skipped.emit, CONNECT_ONE_SHOT)
 
 
 ## Calls every [ClaimComponent] in the [Level] and checks existing claim.
-func handle_claimed(claimed_data: Dictionary[ClaimConfig.Category, ClaimManager.ClaimList]) -> void:
+func handle_claimed(claimed_data: ClaimManager.ClaimData) -> void:
 	for node: ClaimComponent in get_tree().get_nodes_in_group(GroupConfig.CLAIM):
 		var claim_component := node as ClaimComponent
 
-		for category: ClaimConfig.Category in claimed_data:
-			var claims: Array[NodePath] = claimed_data[category].claims
+		for category: ClaimConfig.Category in claimed_data.claims:
+			var claims: Array = claimed_data.claims[category]
 			for node_path in claims:
 				claim_component.check_already_claimed(node_path, category)
 
@@ -64,13 +66,27 @@ func get_destroyable_crates_count() -> int:
 
 
 func _connect_claims() -> void:
-	# Getting parent will always result in the path starting from the level's name/
+	# Getting parent will always result in the path starting from the level's name.
 	var parent: Node = get_parent()
 
 	for claim_component: ClaimComponent in get_tree().get_nodes_in_group(GroupConfig.CLAIM):
 		var node_path := parent.get_path_to(claim_component)
-		claim_component.set_id(node_path)
+		claim_component.set_path(node_path)
 		claim_component.claimed.connect(claimed.emit, CONNECT_ONE_SHOT)
+
+
+func _connect_checkpoints() -> void:
+	var parent: Node = get_parent()
+
+	for node in _checkpoints.get_children():
+		if node is not LevelCheckpoint:
+			Log.err("[Base level]", "Connecting checkpoint but is not LevelCheckpoint.")
+			continue
+
+		var checkpoint := node as LevelCheckpoint
+		var node_path := parent.get_path_to(checkpoint)
+		checkpoint.set_path(node_path)
+		checkpoint.checkpoint_reached.connect(checkpoint_reached.emit, CONNECT_ONE_SHOT)
 
 
 func _on_pickuppables_child_entered_tree(node: Node) -> void:
@@ -80,15 +96,6 @@ func _on_pickuppables_child_entered_tree(node: Node) -> void:
 
 	var pickuppable := node as Pickuppable
 	pickuppable.picked_up.connect(pickuppable_picked_up.emit, CONNECT_ONE_SHOT)
-
-
-func _on_checkpoints_child_entered_tree(node: Node) -> void:
-	if node is not LevelCheckpoint:
-		Log.err("[Base Level]", "Child in Checkpoints container is not a LevelCheckpoint.")
-		return
-
-	var checkpoint := node as LevelCheckpoint
-	checkpoint.checkpoint_reached.connect(checkpoint_reached.emit, CONNECT_ONE_SHOT)
 
 
 func _on_crates_child_entered_tree(node: Node) -> void:

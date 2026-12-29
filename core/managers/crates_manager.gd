@@ -21,6 +21,11 @@ func destroy_crate() -> void:
 	_destroyed_crates_count += 1
 
 
+## Sets the count of the level's [b]destroyed[/b] crates.
+func set_destroyed_crate_count(count: int) -> void:
+	_destroyed_crates_count = count
+
+
 ## Returns amount of crates destroyed.
 func get_destroyed_crate_count() -> int:
 	return _destroyed_crates_count

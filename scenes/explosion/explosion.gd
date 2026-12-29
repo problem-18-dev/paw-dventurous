@@ -8,13 +8,14 @@ const UID := "uid://o53lutrltpfc"
 	"Explode"
 ) var explode_action: Callable = func() -> void:
 	play()
-	for particle in particles:
+	for particle in _particles:
 		particle.restart()
 
 var _particles_finished := 0
 
-@onready var particles: Array[CPUParticles3D] = [$FireParticles, $SparkParticles, $SmokeParticles]
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _particles: Array[CPUParticles3D] = [$FireParticles, $SparkParticles, $SmokeParticles]
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _hitbox: Hitbox3D = $Hitbox3D
 
 
 func _ready() -> void:
@@ -25,21 +26,21 @@ func _ready() -> void:
 
 
 func play() -> void:
-	animation_player.play(&"explode")
+	_animation_player.play(&"explode")
 
 
 ## Stops emitting without emitting [signal finished].
 func stop() -> void:
-	animation_player.play(&"RESET")
+	_animation_player.play(&"RESET")
 
 
 func _connect_particles() -> void:
-	for particle in particles:
+	for particle in _particles:
 		particle.finished.connect(_on_particle_finished)
 
 
 func _finish() -> void:
-	animation_player.play(&"RESET")
+	_animation_player.play(&"RESET")
 	finished.emit()
 
 
@@ -49,7 +50,7 @@ func _on_particle_finished() -> void:
 
 	_particles_finished += 1
 
-	if _particles_finished >= particles.size():
+	if _particles_finished >= _particles.size():
 		_finish()
 
 

@@ -7,7 +7,7 @@ var _summary: SummaryLevel
 
 
 func enter(data := { }) -> void:
-	await _fade(data.get("fade", true))
+	await _hide_visuals(data.get("fade", true))
 	await _show_summary()
 	_save_and_remove_player()
 	_show_hud()
@@ -24,7 +24,6 @@ func _continue() -> void:
 		finished.emit(GamePreload)
 		return
 
-	GamePersistenceManager.clear_persistence()
 	game.get_tree().change_scene_to_file(Credits.UID)
 
 
@@ -48,15 +47,18 @@ func _save_and_remove_player() -> void:
 	var level_to_save := game.get_next_level() \
 			if game.has_next_level() else game.get_current_level_id()
 
-	game.save_persistence(level_to_save)
+	game.persistence_manager.clear_checkpoint()
+	game.save_claims()
+	game.persistence_manager.save_level(level_to_save)
+	game.save_player()
 
 	if is_instance_valid(game.player):
 		game.player.queue_free()
 		game.player = null
 
 
-func _fade(should_fade: bool) -> void:
-	if not should_fade:
-		return
+func _hide_visuals(should_fade: bool) -> void:
+	if should_fade:
+		await game.fade_transition.fade_out()
 
-	await game.fade_transition.fade_out()
+	game.particles_manager.hide_all()
