@@ -20,24 +20,35 @@ func _handle_death_async() -> void:
 	await game.fade_transition.fade_out()
 
 
+func _clear_managers() -> void:
+	game.claim_manager.clear_for_level(game.get_current_level_id())
+	game.crates_manager.reset_destroyable_crate_counts()
+	game.checkpoint_manager.clear()
+	game.particles_manager.hide_all()
+
+
+func _save_death() -> void:
+	game.persistence_manager.save_player(GameManager.lives, GameManager.score, false)
+
+
 func _restart_at_start() -> void:
 	# Fade out and reset the game manager.
 	await _handle_death_async()
 	GameManager.reset()
 
 	# Clear managers (and thus current level claims), save claims afterwards.
-	game.clear_managers()
-	game.save_claims()
+	_clear_managers()
+	_save_claims()
 	game.persistence_manager.clear_checkpoint()
 
 	# Save lives, score, and malpka => restart.
-	game.save_death()
+	_save_death()
 	_restart()
 
 
 func _restart_at_checkpoint() -> void:
 	await _handle_death_async()
-	game.save_death()
+	_save_death()
 	game.claim_manager.set_claimed(get_persistence().get_claims())
 	game.crates_manager.reset_destroyable_crate_counts()
 

@@ -48,13 +48,21 @@ func _save_and_remove_player() -> void:
 			if game.has_next_level() else game.get_current_level_id()
 
 	game.persistence_manager.clear_checkpoint()
-	game.save_claims()
+	_save_claims()
 	game.persistence_manager.save_level(level_to_save)
-	game.save_player()
+	_save_player()
 
 	if is_instance_valid(game.player):
 		game.player.queue_free()
 		game.player = null
+
+
+func _save_player() -> void:
+	game.persistence_manager.save_player(
+		GameManager.lives,
+		GameManager.score,
+		game.player.malpka_module.is_active() if is_instance_valid(game.player) else false,
+	)
 
 
 func _hide_visuals(should_fade: bool) -> void:

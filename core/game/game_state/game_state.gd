@@ -9,6 +9,11 @@ func set_parent(new_parent: Node) -> void:
 	game = new_parent
 
 
+func _save_claims() -> void:
+	var claimed := game.claim_manager.get_claimed()
+	game.persistence_manager.save_claims(claimed)
+
+
 func _load_level(level: LevelConfig.Level) -> void:
 	await game.level_loader.load_level(level)
 	await game.level_loader.level_loaded
