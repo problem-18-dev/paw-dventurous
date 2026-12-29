@@ -7,6 +7,7 @@ extends StaticBody3D
 signal destroyed
 
 @onready var _hurtbox: Hurtbox3D = $Hurtbox3D
+@onready var _claim_component: ClaimComponent = $ClaimComponent
 
 
 func _init() -> void:
@@ -40,9 +41,14 @@ func _destroy() -> void:
 	if not can_be_destroyed():
 		return
 
+	_claim_component.claim()
 	destroyed.emit()
 	queue_free()
 
 
 func _on_hurtbox_hit_taken(_hitbox: Hitbox3D) -> void:
 	attack()
+
+
+func _on_claim_component_already_claimed() -> void:
+	_destroy()

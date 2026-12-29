@@ -6,9 +6,11 @@ const WAIT_TIME := 0.75
 
 func enter(_data := { }) -> void:
 	GameManager.take_life()
-	game.save_persistence(game.get_current_level_id())
-	await _handle_death_async()
-	_restart()
+
+	if GameManager.lives < 0:
+		_restart_at_start()
+	else:
+		_restart_at_checkpoint()
 
 
 func _handle_death_async() -> void:
@@ -18,13 +20,37 @@ func _handle_death_async() -> void:
 	await game.fade_transition.fade_out()
 
 
-func _restart() -> void:
+func _restart_at_start() -> void:
+	# Fade out and reset the game manager.
+	await _handle_death_async()
+	GameManager.reset()
+
+	# Clear managers (and thus current level claims), save claims afterwards.
+	game.clear_managers()
+	game.save_claims()
+	game.persistence_manager.clear_checkpoint()
+
+	# Save lives, score, and malpka => restart.
+	game.save_death()
+	_restart()
+
+
+func _restart_at_checkpoint() -> void:
+	await _handle_death_async()
+	game.save_death()
+	game.claim_manager.set_claimed(get_persistence().get_claims())
 	game.crates_manager.reset_destroyable_crate_counts()
 
+	var claimed := game.claim_manager.get_claimed_for_level(game.get_current_level_id())
+	game.crates_manager.set_destroyed_crate_count(claimed.get_crates().size())
+	_restart()
+
+
+func _restart() -> void:
 	await game.level_loader.reload()
 	await game.level_loader.level_loaded
-	_prepare_level()
 	_connect_level_signals()
+	_prepare_level()
 	game.fade_transition.fade_in()
 
 	finished.emit(GamePlayPlay)

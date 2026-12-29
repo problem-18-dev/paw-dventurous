@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bni0yp1s2pckh"]
 
 [ext_resource type="Script" uid="uid://ddaedv536jp6s" path="res://core/game/game.gd" id="1_23swt"]
-[ext_resource type="Script" uid="uid://frfpvrb376yr" path="res://core/managers/game_persistence_manager.gd" id="2_risx7"]
+[ext_resource type="Script" uid="uid://dt3044l4btn46" path="res://core/managers/game_persistence_manager.gd" id="3_o7dow"]
 [ext_resource type="Script" uid="uid://38frycv56gdc" path="res://core/managers/checkpoint_manager.gd" id="3_risx7"]
 [ext_resource type="Script" uid="uid://bwf1c80udtmjy" path="res://core/managers/pickuppables_manager.gd" id="3_slpoq"]
 [ext_resource type="Script" uid="uid://cysynxc6y08i2" path="res://core/managers/crates_manager.gd" id="4_00x87"]
@@ -17,8 +17,7 @@
 process_mode = 3
 script = ExtResource("1_23swt")
 levels = Array[int]([0, 1, 2, 3])
-activate_override = true
-override_level = 3
+skip_intro = true
 
 [node name="StateMachine" parent="." unique_id=1762997490 instance=ExtResource("6_camtn")]
 
@@ -27,7 +26,7 @@ process_mode = 1
 
 [node name="GamePersistenceManager" type="Node" parent="Systems" unique_id=740730369]
 unique_name_in_owner = true
-script = ExtResource("2_risx7")
+script = ExtResource("3_o7dow")
 
 [node name="PickuppablesManager" type="Node" parent="Systems" unique_id=1672046746 node_paths=PackedStringArray("game")]
 unique_name_in_owner = true
@@ -42,9 +41,10 @@ script = ExtResource("4_00x87")
 unique_name_in_owner = true
 script = ExtResource("3_risx7")
 
-[node name="ClaimManager" type="Node" parent="Systems" unique_id=1187106757]
+[node name="ClaimManager" type="Node" parent="Systems" unique_id=1187106757 node_paths=PackedStringArray("game")]
 unique_name_in_owner = true
 script = ExtResource("7_camtn")
+game = NodePath("../..")
 
 [node name="ParticlesManager" parent="Systems" unique_id=1878848107 node_paths=PackedStringArray("spawn_target") instance=ExtResource("8_edoqx")]
 unique_name_in_owner = true

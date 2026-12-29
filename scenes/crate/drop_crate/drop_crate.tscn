@@ -9,3 +9,5 @@ script = ExtResource("2_hodoj")
 
 [node name="Mesh" parent="." index="0" unique_id=469406888]
 mesh = ExtResource("4_d8ky0")
+
+[connection signal="already_claimed" from="ClaimComponent" to="." method="_on_claim_component_already_claimed"]

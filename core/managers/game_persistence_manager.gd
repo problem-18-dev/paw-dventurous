@@ -2,169 +2,206 @@
 class_name GamePersistenceManager
 extends Node
 
-const GAME_PERSISTENCE_FILE_PATH := &"user://game_persistence.cfg"
+var _current_data: GamePersistenceResource
+var _config := ConfigFile.new()
 
-const LEVEL_KEY := &"level"
-const LIVES_KEY := &"lives"
-const SCORE_KEY := &"score"
-const MALPKA_KEY := &"malpka"
-const PICKUPPABLES_KEY := &"pickuppables"
-const CRATES_KEY := &"crates"
-const GAME_SECTION := &"game"
 
-var _persistence_data: PersistData
+func _ready() -> void:
+	_load_data()
 
 
 ## Returns [code]true[/code] if game persistence exists. Useful for stuff like "continue".
-static func game_persistence_exists() -> bool:
-	return FileAccess.file_exists(GAME_PERSISTENCE_FILE_PATH)
+static func persistence_exists() -> bool:
+	return FileAccess.file_exists(PersistenceConfig.PERSISTENCE_FILE_PATH)
 
 
 ## Clears any game persistence, does nothing if it doesn't exist.
 static func clear_persistence() -> void:
-	if not game_persistence_exists():
+	if not persistence_exists():
 		return
 
-	var err := DirAccess.remove_absolute(GAME_PERSISTENCE_FILE_PATH)
+	var err := DirAccess.remove_absolute(PersistenceConfig.PERSISTENCE_FILE_PATH)
 	if err != OK:
 		Log.err("Clearing persistence failed", error_string(err))
 
 
-## Saves game persistence data.
-func save_persistence(
-	level: LevelConfig.Level,
-	lives: int,
-	score: int,
-	malpka := false,
-	claim: Dictionary[ClaimConfig.Category, ClaimManager.ClaimList] = { },
-) -> void:
-	var config := ConfigFile.new()
-	config.set_value(GAME_SECTION, LIVES_KEY, lives)
-	config.set_value(GAME_SECTION, SCORE_KEY, score)
-	config.set_value(GAME_SECTION, LEVEL_KEY, level)
-	config.set_value(GAME_SECTION, MALPKA_KEY, malpka)
+## Returns loaded persist data.
+func get_persistence() -> GamePersistenceResource:
+	return _current_data
 
-	var pickuppables: Array[NodePath]
-	if claim.has(ClaimConfig.Category.PICKUPPABLE):
-		pickuppables = claim.get(ClaimConfig.Category.PICKUPPABLE).claims
-		config.set_value(GAME_SECTION, PICKUPPABLES_KEY, pickuppables)
 
-	var crates: Array[NodePath]
-	if claim.has(ClaimConfig.Category.CRATE):
-		crates = claim.get(ClaimConfig.Category.CRATE).claims
-		config.set_value(GAME_SECTION, CRATES_KEY, crates)
+## Saves player to persist data.
+func save_player(lives: int, score: int, malpka: bool) -> void:
+	_config.set_value(PersistenceConfig.PLAYER_SECTION, PersistenceConfig.LIVES_KEY, lives)
+	_config.set_value(PersistenceConfig.PLAYER_SECTION, PersistenceConfig.SCORE_KEY, score)
+	_config.set_value(PersistenceConfig.PLAYER_SECTION, PersistenceConfig.MALPKA_KEY, malpka)
+	_config.save(PersistenceConfig.PERSISTENCE_FILE_PATH)
 
-	var persisted := config.save(GAME_PERSISTENCE_FILE_PATH)
+	var data := _get_or_load_data()
+	data.lives = lives
+	data.score = score
+	data.malpka = malpka
 
-	if persisted != OK:
-		Log.err("Saving persistence failed.")
+
+## Saves level to persist data.
+func save_level(level: LevelConfig.Level) -> void:
+	_config.set_value(PersistenceConfig.LEVEL_SECTION, PersistenceConfig.LEVEL_KEY, level)
+	_config.save(PersistenceConfig.PERSISTENCE_FILE_PATH)
+
+	var data := _get_or_load_data()
+	data.level = level
+
+
+## Saves claims to persist data.
+func save_claims(claim_data: Dictionary[LevelConfig.Level, ClaimManager.ClaimData]) -> void:
+	var crates := []
+	var pickuppables := []
+	var specials := []
+	var data := _get_or_load_data()
+
+	for level in claim_data:
+		var level_claim_data := claim_data[level]
+
+		if level_claim_data.has_crates():
+			crates.append_array(claim_data[level].claims[ClaimConfig.Category.CRATE])
+
+		if level_claim_data.has_pickuppables():
+			pickuppables.append_array(claim_data[level].claims[ClaimConfig.Category.PICKUPPABLE])
+
+		if level_claim_data.has_specials():
+			specials.append_array(claim_data[level].claims[ClaimConfig.Category.SPECIAL])
+
+	var is_empty := crates.is_empty() and pickuppables.is_empty() and specials.is_empty()
+	if is_empty and _config.has_section(PersistenceConfig.CLAIMS_SECTION):
+		_config.erase_section(PersistenceConfig.CLAIMS_SECTION)
+	else:
+		_config.set_value(
+			PersistenceConfig.CLAIMS_SECTION,
+			PersistenceConfig.CLAIMS_CRATES_KEY,
+			crates,
+		)
+		_config.set_value(
+			PersistenceConfig.CLAIMS_SECTION,
+			PersistenceConfig.CLAIMS_PICKUPPABLES_KEY,
+			pickuppables,
+		)
+		_config.set_value(
+			PersistenceConfig.CLAIMS_SECTION,
+			PersistenceConfig.CLAIMS_SPECIALS_KEY,
+			specials,
+		)
+	_config.save(PersistenceConfig.PERSISTENCE_FILE_PATH)
+
+	data.claimed_crates = crates
+	data.claimed_pickuppables = pickuppables
+	data.claimed_specials = specials
+
+
+## Saves checkpoint to persist data.
+func save_checkpoint(checkpoint: LevelCheckpoint.Data) -> void:
+	_config.set_value(
+		PersistenceConfig.CHECKPOINT_SECTION,
+		PersistenceConfig.CHECKPOINT_POSITION_KEY,
+		checkpoint.get_spawn_position(),
+	)
+	_config.set_value(
+		PersistenceConfig.CHECKPOINT_SECTION,
+		PersistenceConfig.CHECKPOINT_PATH_KEY,
+		checkpoint.get_path(),
+	)
+
+	_config.save(PersistenceConfig.PERSISTENCE_FILE_PATH)
+
+	var data := _get_or_load_data()
+	data.checkpoint_position = checkpoint.get_spawn_position()
+	data.checkpoint_path = checkpoint.get_path()
+
+
+## Clears any checkpoint data if it exists.
+func clear_checkpoint() -> void:
+	if not _config.has_section(PersistenceConfig.CHECKPOINT_SECTION):
 		return
 
-	_persistence_data = PersistData.new(level, lives, score, malpka, pickuppables, crates)
+	_config.erase_section(PersistenceConfig.CHECKPOINT_SECTION)
+	_config.save(PersistenceConfig.PERSISTENCE_FILE_PATH)
+
+	var data := _get_or_load_data()
+	data.checkpoint_path = DefaultsConfig.DEFAULT_CHECKPOINT_PATH
+	data.checkpoint_position = DefaultsConfig.DEFAULT_CHECKPOINT_POSITION
 
 
-## Loads game persistence data.
-func load_persistence() -> void:
-	var config := ConfigFile.new()
-	var loaded := config.load(GAME_PERSISTENCE_FILE_PATH)
+func _get_or_load_data() -> GamePersistenceResource:
+	if not _current_data or not is_instance_valid(_current_data):
+		_load_data()
+
+	return _current_data
+
+
+func _load_data() -> void:
+	var loaded := _config.load(PersistenceConfig.PERSISTENCE_FILE_PATH)
+
+	var loaded_data := GamePersistenceResource.new()
 
 	if loaded != OK:
-		_persistence_data = null
-		Log.info("No persistence file found.")
+		Log.pr("No pre-existing persistence data, defaulting.")
+		_current_data = loaded_data
 		return
 
-	var level: LevelConfig.Level = config.get_value(
-		GAME_SECTION,
-		LEVEL_KEY,
+	var lives: int = _config.get_value(
+		PersistenceConfig.PLAYER_SECTION,
+		PersistenceConfig.LIVES_KEY,
+		DefaultsConfig.DEFAULT_LIVES,
+	)
+	var score: int = _config.get_value(
+		PersistenceConfig.PLAYER_SECTION,
+		PersistenceConfig.SCORE_KEY,
+		DefaultsConfig.DEFAULT_SCORE,
+	)
+	var malpka: bool = _config.get_value(
+		PersistenceConfig.PLAYER_SECTION,
+		PersistenceConfig.MALPKA_KEY,
+		DefaultsConfig.DEFAULT_MALPKA,
+	)
+	var level: LevelConfig.Level = _config.get_value(
+		PersistenceConfig.LEVEL_SECTION,
+		PersistenceConfig.LEVEL_KEY,
 		DefaultsConfig.DEFAULT_LEVEL,
 	)
-	var lives: int = config.get_value(GAME_SECTION, LIVES_KEY, DefaultsConfig.DEFAULT_LIVES)
-	var score: int = config.get_value(GAME_SECTION, SCORE_KEY, DefaultsConfig.DEFAULT_SCORE)
-	var malpka: bool = config.get_value(GAME_SECTION, MALPKA_KEY, DefaultsConfig.DEFAULT_MALPKA)
+	var checkpoint_position: Vector3 = _config.get_value(
+		PersistenceConfig.CHECKPOINT_SECTION,
+		PersistenceConfig.CHECKPOINT_POSITION_KEY,
+		DefaultsConfig.DEFAULT_CHECKPOINT_POSITION,
+	)
+	var checkpoint_path: NodePath = _config.get_value(
+		PersistenceConfig.CHECKPOINT_SECTION,
+		PersistenceConfig.CHECKPOINT_PATH_KEY,
+		DefaultsConfig.DEFAULT_CHECKPOINT_PATH,
+	)
+	var claimed_crates: Array = _config.get_value(
+		PersistenceConfig.CLAIMS_SECTION,
+		PersistenceConfig.CLAIMS_CRATES_KEY,
+		DefaultsConfig.DEFAULT_CLAIMED_CRATES,
+	)
+	var claimed_pickuppables: Array = _config.get_value(
+		PersistenceConfig.CLAIMS_SECTION,
+		PersistenceConfig.CLAIMS_PICKUPPABLES_KEY,
+		DefaultsConfig.DEFAULT_CLAIMED_PICKUPPABLES,
+	)
+	var claimed_specials: Array = _config.get_value(
+		PersistenceConfig.CLAIMS_SECTION,
+		PersistenceConfig.CLAIMS_SPECIALS_KEY,
+		DefaultsConfig.DEFAULT_CLAIMED_SPECIALS,
+	)
 
-	var pickuppables: Array[NodePath] = []
-	if config.has_section_key(GAME_SECTION, PICKUPPABLES_KEY):
-		for p: NodePath in config.get_value(GAME_SECTION, PICKUPPABLES_KEY, []):
-			pickuppables.append(p)
+	loaded_data.lives = lives
+	loaded_data.score = score
+	loaded_data.malpka = malpka
+	loaded_data.level = level
+	loaded_data.checkpoint_position = checkpoint_position
+	loaded_data.checkpoint_path = checkpoint_path
+	loaded_data.claimed_crates = claimed_crates
+	loaded_data.claimed_pickuppables = claimed_pickuppables
+	loaded_data.claimed_specials = claimed_specials
 
-	var crates: Array[NodePath] = []
-	if config.has_section_key(GAME_SECTION, CRATES_KEY):
-		for p: NodePath in config.get_value(GAME_SECTION, CRATES_KEY, []):
-			crates.append(p)
-
-	_persistence_data = PersistData.new(level, lives, score, malpka, pickuppables, crates)
-
-
-func get_persistence() -> PersistData:
-	return _persistence_data
-
-
-class PersistData:
-	var level: LevelConfig.Level
-	var lives: int
-	var score: int
-	var malpka: bool
-	var pickuppables: Array[NodePath]
-	var crates: Array[NodePath]
-
-
-	func _init(
-		_level: LevelConfig.Level,
-		_lives: int,
-		_score: int,
-		_malpka: bool,
-		_pickuppables: Array[NodePath],
-		_crates: Array[NodePath],
-	) -> void:
-		_set_level(_level)
-		_set_lives(_lives)
-		_set_score(_score)
-		_set_malpka(_malpka)
-		_set_pickuppables(_pickuppables)
-		_set_crates(_crates)
-
-
-	func _set_level(_level: LevelConfig.Level) -> void:
-		var level_valid := (
-			_level is LevelConfig.Level and _level >= 0 and _level < LevelConfig.Level.size()
-		)
-
-		if not level_valid:
-			Log.debug("Persisted level is not valid, defaulting.")
-
-		level = _level if level_valid else LevelConfig.Level.LEVEL_ONE
-
-
-	func _set_lives(_lives: int) -> void:
-		var lives_valid := _lives >= 0 and _lives < 10000
-
-		if not lives_valid:
-			Log.debug("Persisted lives are not valid, defaulting.")
-
-		lives = _lives if lives_valid else DefaultsConfig.DEFAULT_LIVES
-
-
-	func _set_score(_score: int) -> void:
-		var score_valid := _score >= 0 and _score < 100
-
-		if not score_valid:
-			Log.debug("Persisted score is not valid, defaulting.")
-
-		score = _score if score_valid else DefaultsConfig.DEFAULT_SCORE
-
-
-	func _set_malpka(_malpka: bool) -> void:
-		var malpka_valid := _malpka is bool
-
-		if not malpka_valid:
-			Log.debug("Persisted malpka is not valid, defaulting.")
-
-		malpka = _malpka if malpka_valid else DefaultsConfig.DEFAULT_MALPKA
-
-
-	func _set_pickuppables(_pickuppables: Array[NodePath]) -> void:
-		pickuppables = _pickuppables
-
-
-	func _set_crates(_crates: Array[NodePath]) -> void:
-		crates = _crates
+	Log.pr("Loaded pre-existing data", loaded_data)
+	_current_data = loaded_data
