@@ -46,6 +46,8 @@ func _check_landing() -> void:
 	if not player.is_on_floor():
 		return
 
+	player.model.squash()
+
 	if player.jump_input_buffer.is_buffered():
 		finished.emit(PlayerAirJump)
 		return

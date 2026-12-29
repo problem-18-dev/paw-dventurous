@@ -17,7 +17,6 @@
 				"93a98852-4854-423d-84c0-3e34f7ee20ac",
 				"f23550a5-90e9-4c19-8e87-93e9f955c395",
 				"6caa7717-de5c-4041-b7d1-e7257caf4af6",
-				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"23ec312f-e5dd-436f-a80e-bfd5a08bd090",
 				"0ca76de3-890d-4d7b-b0c9-693d7784ed6f",
 				"2e9290d8-c7d7-4626-8e54-6decb3817b2d",
@@ -38,6 +37,7 @@
 			"tasks": [
 				"8266908b-848d-458b-b0d8-28b8213a79b8",
 				"a4d0e518-16fa-4b65-83de-a970fdf17903",
+				"61399d34-6f3e-4560-8e9d-e3dd43224f94",
 				"e987043b-6603-4f2d-a93d-f732b7b129f7",
 				"56b31168-05c4-48d0-9897-05489c6f9386",
 				"b20132d8-2afc-4910-b9c8-e23c0b75c38f",
@@ -705,16 +705,16 @@
 			"category": "26929272-0dbe-4941-9cf2-829cf0257dce",
 			"steps": [
 				{
-					"details": "Enemies mesh flash on attack",
-					"done": false
-				},
-				{
 					"details": "Better crates juice on attack",
-					"done": false
+					"done": true
 				},
 				{
 					"details": "Player model stretch/squash",
-					"done": false
+					"done": true
+				},
+				{
+					"details": "Impacts",
+					"done": true
 				}
 			]
 		},

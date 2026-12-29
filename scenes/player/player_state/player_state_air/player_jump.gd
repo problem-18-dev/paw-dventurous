@@ -60,5 +60,6 @@ func _should_fall() -> bool:
 
 
 func _jump(force_strength: float) -> void:
+	player.model.stretch()
 	force_strength = clampf(force_strength, WEAK_BOUNCE_FORCE, STRONG_BOUNCE_FORCE)
 	player.velocity.y = sqrt(2 * _get_gravity().length() * JUMP_HEIGHT * force_strength)

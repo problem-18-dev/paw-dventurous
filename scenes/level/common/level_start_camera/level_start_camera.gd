@@ -8,7 +8,7 @@ signal finished
 signal skipped
 
 const SPEED := 10.0
-const SKIP_SPEED_SCALE := 3.75
+const SKIP_SPEED_SCALE := 5.0
 
 @export var camera_config: CameraSectionConfigResource
 @export_group("Tween")

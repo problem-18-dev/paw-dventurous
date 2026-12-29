@@ -79,7 +79,7 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-230, -21)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_00c23"]
-graph_offset = Vector2(-497.47696, 307.6749)
+graph_offset = Vector2(-560.5488, 363.0395)
 nodes/output/position = Vector2(680, 620)
 nodes/Locomotion/node = SubResource("AnimationNodeStateMachine_edheo")
 nodes/Locomotion/position = Vector2(40, 520)
@@ -92,13 +92,14 @@ node_connections = [&"output", 0, &"Attack", &"Attack", 0, &"Locomotion", &"Atta
 [node name="PlayerModel" unique_id=46767332 instance=ExtResource("1_54w00")]
 script = ExtResource("2_rrbr8")
 
-[node name="character-alien" parent="." index="0" unique_id=1901227811]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+[node name="Skeleton3D" parent="character-alien" parent_id_path=PackedInt32Array(662524640) index="0" unique_id=397430879]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
 
-[node name="body-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(779915223) index="0" unique_id=1393446376]
+[node name="body-mesh" parent="character-alien/Skeleton3D" index="0" unique_id=2124947433]
 surface_material_override/0 = SubResource("StandardMaterial3D_rrbr8")
 
-[node name="head-mesh" parent="character-alien/Skeleton3D" parent_id_path=PackedInt32Array(779915223) index="1" unique_id=2050265671]
+[node name="head-mesh" parent="character-alien/Skeleton3D" index="1" unique_id=1871811987]
 surface_material_override/0 = SubResource("StandardMaterial3D_wgf84")
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1925683002]

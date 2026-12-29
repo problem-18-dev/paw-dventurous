@@ -10,6 +10,7 @@ func enter(data := { }) -> void:
 		finished.emit(EnemyTurn)
 		return
 
+	Juice.slow_down_async()
 	_huss(hitbox)
 
 

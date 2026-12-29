@@ -205,12 +205,12 @@ curve = SubResource("Curve3D_csmfl")
 transform = Transform3D(0.99999756, 0, 0, 0, 1.000001, 0, 0, 0, 1, 0, 2, 2)
 
 [node name="PhantomCamera3D" parent="LevelStartCamera/Path3D/PathFollow3D" index="0" unique_id=1678451660]
-transform = Transform3D(1.0000172, 0, 0, 0, 0.9666658, 0.3499997, 0, -0.34373397, 0.94071096, 0, 0, 0)
+transform = Transform3D(1.0000172, 0, 0, 0, 0.964641, 0.3435661, 0, -0.35089928, 0.9431804, 0, 0, 0)
 tween_resource = SubResource("Resource_08saw")
 camera_3d_resource = SubResource("Resource_gb57c")
 
 [node name="Spawn" parent="." index="4" unique_id=1663944582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7000004, -34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="Default" parent="Sections" parent_id_path=PackedInt32Array(349135863) index="0" unique_id=1997999844 instance=ExtResource("2_wb8nf")]
 config_resource = ExtResource("3_kdsd8")

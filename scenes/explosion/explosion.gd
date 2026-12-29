@@ -15,7 +15,6 @@ var _particles_finished := 0
 
 @onready var _particles: Array[CPUParticles3D] = [$FireParticles, $SparkParticles, $SmokeParticles]
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
-@onready var _hitbox: Hitbox3D = $Hitbox3D
 
 
 func _ready() -> void:
